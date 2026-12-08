@@ -38,6 +38,9 @@ pnpm gate        # lint, typecheck, test, build: the check command
 3. **Every request sets `num_ctx`.** Ollama's default window silently drops long history. Enforced by `src/routes/api/chat/server.test.ts`.
 4. **Model output never reaches the DOM unsanitized.** Raw HTML is escaped, links are limited to http, https and mailto, and every `{@html}` carries a comment saying why its content is trusted. Enforced by `src/lib/utils/markdown.test.ts` for the markdown path; check `{@html}` sites by hand.
 5. **One bad stream line does not end a reply.** Enforced by `src/lib/utils/stream.test.ts`.
+6. **Local-only is enforced, not assumed.** There are no accounts, so `src/hooks.server.ts` is the trust boundary: every request must name a loopback `Host` (blocks LAN access and DNS rebinding), and any non-GET with an `Origin` must come from a loopback origin. `pnpm start` binds `127.0.0.1`. Never widen either without a decision record. Enforced by `src/lib/server/boundary.test.ts`.
+7. **`/api/chat` is capped and only runs installed models.** 2 MB body, 500 messages, 200,000 characters per message, and the model must appear in Ollama's list, so a request can never make Ollama pull a model. Enforced by `src/lib/server/chat-validation.test.ts` and `src/routes/api/chat/server.test.ts`.
+8. **CSP stays nonce-based for scripts.** `vite.config.ts` sets `kit.csp`; `'unsafe-inline'` is allowed for styles only (Shiki and the icon sprite emit style attributes), never for scripts. Not enforced by a test: check the `content-security-policy` header with `curl -I` after changing it.
 
 ## Decisions already made
 

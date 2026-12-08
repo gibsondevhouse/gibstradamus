@@ -4,6 +4,7 @@ import { readChatStream } from '#lib/utils/stream';
 
 const chat = vi.fn();
 const abort = vi.fn();
+const getOllamaStatus = vi.fn();
 
 vi.mock('#lib/server/ollama', () => ({
 	getOllamaConfig: () => ({
@@ -11,7 +12,8 @@ vi.mock('#lib/server/ollama', () => ({
 		defaultModel: 'test-model',
 		numCtx: 65536
 	}),
-	createOllamaClient: () => ({ chat })
+	createOllamaClient: () => ({ chat }),
+	getOllamaStatus: () => getOllamaStatus()
 }));
 
 const { POST } = await import('./+server');
@@ -58,6 +60,13 @@ const hello = { messages: [{ role: 'user', content: 'Hi' }] };
 beforeEach(() => {
 	chat.mockReset();
 	abort.mockReset();
+	getOllamaStatus.mockReset();
+	getOllamaStatus.mockResolvedValue({
+		ok: true,
+		host: 'http://127.0.0.1:11434',
+		defaultModel: 'test-model',
+		models: ['test-model', 'other-model']
+	});
 });
 
 describe('POST /api/chat', () => {
@@ -139,6 +148,40 @@ describe('POST /api/chat', () => {
 		expect(
 			(await post({ messages: [{ role: 'assistant', content: '' }] })).status
 		).toBe(400);
+		expect(chat).not.toHaveBeenCalled();
+	});
+
+	it('rejects a model that is not installed, without calling chat', async () => {
+		const response = await post({ ...hello, model: 'evil/pull-me' });
+		expect(response.status).toBe(400);
+		expect(chat).not.toHaveBeenCalled();
+	});
+
+	it('accepts another installed model', async () => {
+		chat.mockResolvedValue(ollamaStream([{ done: true }]));
+		await events(await post({ ...hello, model: 'other-model' }));
+		expect(chat).toHaveBeenCalledWith(
+			expect.objectContaining({ model: 'other-model' })
+		);
+	});
+
+	it('returns 502 when Ollama cannot list models', async () => {
+		getOllamaStatus.mockResolvedValue({
+			ok: false,
+			host: '',
+			defaultModel: 'test-model',
+			models: []
+		});
+		expect((await post(hello)).status).toBe(502);
+		expect(chat).not.toHaveBeenCalled();
+	});
+
+	it('rejects a body over the size cap with 413', async () => {
+		const huge = 'x'.repeat(2 * 1024 * 1024 + 1);
+		const response = await post({
+			messages: [{ role: 'user', content: huge }]
+		});
+		expect(response.status).toBe(413);
 		expect(chat).not.toHaveBeenCalled();
 	});
 });

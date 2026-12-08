@@ -1,7 +1,14 @@
 import { json } from '@sveltejs/kit';
 import type { AbortableAsyncIterator, ChatResponse } from 'ollama';
-import { validateChatRequest } from '#lib/server/chat-validation';
-import { createOllamaClient, getOllamaConfig } from '#lib/server/ollama';
+import {
+	MAX_BODY_BYTES,
+	validateChatRequest
+} from '#lib/server/chat-validation';
+import {
+	createOllamaClient,
+	getOllamaConfig,
+	getOllamaStatus
+} from '#lib/server/ollama';
 import type { ChatStreamEvent } from '#lib/types';
 import type { RequestHandler } from './$types';
 
@@ -12,9 +19,19 @@ function encodeEvent(event: ChatStreamEvent): Uint8Array {
 }
 
 export const POST: RequestHandler = async ({ request }) => {
+	const declaredLength = Number(request.headers.get('content-length') ?? 0);
+	if (declaredLength > MAX_BODY_BYTES) {
+		return json({ error: 'Request is too large.' }, { status: 413 });
+	}
+
 	let body: unknown;
 	try {
-		body = await request.json();
+		const text = await request.text();
+		// Content-Length can be absent (chunked); check the real size too.
+		if (new TextEncoder().encode(text).byteLength > MAX_BODY_BYTES) {
+			return json({ error: 'Request is too large.' }, { status: 413 });
+		}
+		body = JSON.parse(text);
 	} catch {
 		return json({ error: 'Invalid JSON request body.' }, { status: 400 });
 	}
@@ -26,6 +43,20 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	const { host, defaultModel, numCtx } = getOllamaConfig();
 	const model = validated.data.model ?? defaultModel;
+
+	// Only models already installed may run: a request must not make Ollama
+	// pull or load anything the owner did not put there.
+	const status = await getOllamaStatus();
+	if (!status.ok) {
+		return json({ error: 'Ollama is not reachable.' }, { status: 502 });
+	}
+	if (!status.models.includes(model)) {
+		return json(
+			{ error: `Model "${model}" is not installed in Ollama.` },
+			{ status: 400 }
+		);
+	}
+
 	const client = createOllamaClient(host);
 
 	let ollamaStream: AbortableAsyncIterator<ChatResponse>;

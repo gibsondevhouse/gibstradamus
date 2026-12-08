@@ -107,6 +107,7 @@ async function handleCopy() {
 	<div class="sm-code-block-content" data-code-block-content="true">
 		<div>
 			{#if highlightedHtml}
+				<!-- Trusted: Shiki output passed through sanitizeRenderedHtml (src/lib/utils/shiki.ts). -->
 				{@html highlightedHtml}
 			{:else}
 				<pre

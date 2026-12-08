@@ -84,7 +84,7 @@ function createMarkdownInstance(): Marked {
 
 const markedInstance = createMarkdownInstance();
 
-function sanitizeRenderedHtml(html: string): string {
+export function sanitizeRenderedHtml(html: string): string {
 	if (typeof window === 'undefined') {
 		return html;
 	}

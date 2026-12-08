@@ -3,6 +3,7 @@ import type {
 	Highlighter,
 	ThemeRegistration
 } from 'shiki/bundle/web';
+import { sanitizeRenderedHtml } from '#lib/utils/markdown';
 import { browser } from '$app/env';
 
 const CSS_VARS_THEME: ThemeRegistration = {
@@ -117,10 +118,14 @@ export async function highlightCode(
 			}
 			await highlighter.loadLanguage(normalized as BundledLanguage);
 		}
-		return highlighter.codeToHtml(code, {
-			lang: normalized,
-			theme: 'css-variables'
-		});
+		// Shiki escapes the code it tokenizes; sanitizing anyway keeps every
+		// path from model output to {@html} behind the same DOMPurify config.
+		return sanitizeRenderedHtml(
+			highlighter.codeToHtml(code, {
+				lang: normalized,
+				theme: 'css-variables'
+			})
+		);
 	} catch {
 		return null;
 	}

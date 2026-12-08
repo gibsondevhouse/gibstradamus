@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { validateChatRequest } from './chat-validation';
+import {
+	MAX_CONTENT_CHARS,
+	MAX_MESSAGES,
+	validateChatRequest
+} from './chat-validation';
 
 describe('validateChatRequest', () => {
 	it('accepts valid messages and optional model', () => {
@@ -39,6 +43,29 @@ describe('validateChatRequest', () => {
 	it('rejects blank model string', () => {
 		const result = validateChatRequest({
 			model: '  ',
+			messages: [{ role: 'user', content: 'hi' }]
+		});
+		expect(result.ok).toBe(false);
+	});
+
+	it('rejects more messages than the cap', () => {
+		const messages = Array.from({ length: MAX_MESSAGES + 1 }, () => ({
+			role: 'user',
+			content: 'hi'
+		}));
+		expect(validateChatRequest({ messages }).ok).toBe(false);
+	});
+
+	it('rejects a message over the length cap', () => {
+		const result = validateChatRequest({
+			messages: [{ role: 'user', content: 'x'.repeat(MAX_CONTENT_CHARS + 1) }]
+		});
+		expect(result.ok).toBe(false);
+	});
+
+	it('rejects an overlong model name', () => {
+		const result = validateChatRequest({
+			model: 'm'.repeat(201),
 			messages: [{ role: 'user', content: 'hi' }]
 		});
 		expect(result.ok).toBe(false);

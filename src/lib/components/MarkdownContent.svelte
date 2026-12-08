@@ -21,6 +21,7 @@ const segments = $derived(splitMarkdownSegments(content));
 				isStreaming={isStreaming && index === segments.length - 1}
 			/>
 		{:else}
+			<!-- Trusted: marked output with raw HTML escaped, links allowlisted, then DOMPurify (src/lib/utils/markdown.ts). -->
 			{@html segment.html}
 		{/if}
 	{/each}
