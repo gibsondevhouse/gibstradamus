@@ -1,6 +1,9 @@
 <script lang="ts">
 import CodeBlock from '#lib/components/CodeBlock.svelte';
-import { splitMarkdownSegments } from '#lib/utils/markdown';
+import {
+	createStreamingMarkdown,
+	splitMarkdownSegments
+} from '#lib/utils/markdown';
 
 interface Props {
 	content: string;
@@ -11,7 +14,12 @@ interface Props {
 
 let { content, isStreaming = false, variant = 'default' }: Props = $props();
 
-const segments = $derived(splitMarkdownSegments(content));
+// While text is arriving, finished blocks are rendered once and kept; the
+// finished reply gets one exact render.
+const streaming = createStreamingMarkdown();
+const segments = $derived(
+	isStreaming ? streaming.render(content) : splitMarkdownSegments(content)
+);
 </script>
 
 <div

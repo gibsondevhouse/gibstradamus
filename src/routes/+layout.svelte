@@ -1,4 +1,7 @@
 <script lang="ts">
+// The design system as one bundled, minified, hashed stylesheet. Its source
+// stays in static/design-system/ as 277 files; this import is the only loader.
+import '../../static/design-system/skill-monger.css';
 import type { Snippet } from 'svelte';
 import { tick } from 'svelte';
 import { appState } from '#lib/chat/app-state.svelte';

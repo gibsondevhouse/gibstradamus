@@ -16,7 +16,7 @@ A single-user, local-only AI chat app. SvelteKit (Svelte 5 runes) and strict Typ
 - `src/lib/server/`: Ollama config and client, request validation, the SQLite database (`db.ts`, migrations) and session queries (`sessions.ts`). Server only.
 - `.data/`: the local session database (gitignored; `GIBSTRADAMUS_DB` moves it).
 - `src/lib/utils/`: NDJSON parser, markdown pipeline, Shiki, time formatting.
-- `static/design-system/`: vendored copy of Skill Monger from `gdh-dev/apps/desktop/ui/design-system/`. Do not edit it by hand; use its classes.
+- `static/design-system/`: vendored copy of Skill Monger from `gdh-dev/apps/desktop/ui/design-system/`. Do not edit it by hand; use its classes. Its CSS is loaded once, by the import in `src/routes/+layout.svelte`, which the build bundles into one hashed, compressed file; do not add a `<link>` to it. Its two scripts load deferred from `src/app.html`.
 - Tests sit next to the code as `*.test.ts` (Vitest, node environment).
 
 ## Run and verify
@@ -50,6 +50,7 @@ pnpm gate        # lint, typecheck, test, build: the check command
 12. **Retry and Regenerate replace the last reply; they never add a turn.** `/api/chat` with `regenerate` deletes the session's last reply and answers the same history again, and refuses when the session does not end in a reply. Enforced by `src/routes/api/chat/server.test.ts`.
 13. **A silent reply ends.** If Ollama sends nothing for `OLLAMA_IDLE_TIMEOUT` seconds the request is aborted and the reply is saved as an error. Enforced by `src/routes/api/chat/server.test.ts`.
 14. **The transcript is not a live region; one announcer is.** A finished reply is spoken once through the polite status region in `ChatView.svelte` (`toAnnouncement`), failures through `role="alert"`, and "Working" once per turn. Never put `aria-live` or `role="log"` on streaming text. Every message has a visually hidden heading, and every control has a name. `toAnnouncement` is enforced by `src/lib/utils/turn.test.ts`; the rest is checked by hand with the keyboard and a screen reader.
+15. **A streaming reply does not redo finished work.** Tokens are applied once per frame (`coalesceEvents`), and settled markdown blocks are rendered once and kept (`createStreamingMarkdown`); the finished reply gets one exact render. The streamed result must match a full render at every step. Enforced by `src/lib/utils/markdown.test.ts` and `src/lib/chat/batch.test.ts`.
 
 ## Decisions already made
 

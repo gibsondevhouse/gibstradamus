@@ -244,6 +244,7 @@ function handleRenameKeydown(event: KeyboardEvent) {
 // ---- Delete --------------------------------------------------------------
 
 let deleteDialog = $state<HTMLDialogElement | undefined>();
+let deleteCancel = $state<HTMLButtonElement | undefined>();
 let deleteTarget = $state<SessionSummary | null>(null);
 let deleting = $state(false);
 let deleteError = $state<string | null>(null);
@@ -255,6 +256,8 @@ function askDelete() {
 	deleteTarget = target;
 	deleteError = null;
 	deleteDialog?.showModal();
+	// The safe choice gets focus, not the first control in the dialog.
+	deleteCancel?.focus();
 }
 
 function closeDelete() {
@@ -744,12 +747,11 @@ function isRunning(session: SessionSummary): boolean {
 			</div>
 		</div>
 		<div class="sm-modal-footer">
-			<!-- svelte-ignore a11y_autofocus -->
 			<button
 				type="button"
 				class="sm-button sm-button-outline sm-button-md"
+				bind:this={deleteCancel}
 				disabled={deleting}
-				autofocus
 				onclick={closeDelete}
 			>
 				Cancel

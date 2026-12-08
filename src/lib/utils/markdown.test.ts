@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { splitMarkdownSegments } from './markdown';
+import {
+	createStreamingMarkdown,
+	type MarkdownSegment,
+	splitMarkdownSegments
+} from './markdown';
 
 describe('splitMarkdownSegments', () => {
 	it('splits prose and fenced code blocks cleanly', () => {
@@ -85,5 +89,89 @@ describe('accessible names', () => {
 		);
 		const [link] = splitMarkdownSegments('[docs](https://example.com)');
 		expect(link.kind === 'html' && link.html).toContain('(opens in a new tab)');
+	});
+});
+
+describe('createStreamingMarkdown', () => {
+	const reply = `Intro line with **bold** and \`code\`.
+
+## Steps
+
+- [x] First item
+- [ ] Second item
+  continues here
+
+1. One
+2. Two
+
+   Loose paragraph in the list.
+
+| Day | Minutes |
+| --- | --- |
+| Mon | 30 |
+| Wed | 45 |
+
+> A quote
+> over two lines.
+
+\`\`\`ts
+const x = 1;
+
+const y = 2;
+\`\`\`
+
+Setext heading
+--------------
+
+Final paragraph with a [link](https://example.com).
+`;
+
+	/** Adjacent html segments are one run of DOM; compare them joined. */
+	const flatten = (segments: MarkdownSegment[]) =>
+		segments
+			.reduce<string[]>((out, segment) => {
+				const text =
+					segment.kind === 'html'
+						? segment.html
+						: `\u0000code:${segment.lang}:${segment.code}\u0000`;
+				const last = out.at(-1);
+				if (segment.kind === 'html' && last && !last.startsWith('\u0000')) {
+					out[out.length - 1] = last + text;
+				} else {
+					out.push(text);
+				}
+				return out;
+			}, [])
+			.map((part) => part.replace(/\s+/g, ' ').trim());
+
+	it('matches a full render at every step of a streamed reply', () => {
+		const streaming = createStreamingMarkdown();
+		for (let end = 1; end <= reply.length; end += 3) {
+			const prefix = reply.slice(0, end);
+			expect(flatten(streaming.render(prefix)), `at ${end}`).toEqual(
+				flatten(splitMarkdownSegments(prefix))
+			);
+		}
+		expect(flatten(streaming.render(reply))).toEqual(
+			flatten(splitMarkdownSegments(reply))
+		);
+	});
+
+	it('keeps settled segments identical between renders', () => {
+		const streaming = createStreamingMarkdown();
+		const early = streaming.render(reply.slice(0, 260));
+		const later = streaming.render(reply.slice(0, 400));
+		// The first segment is settled blocks; the rest is the open tail.
+		expect(early.length).toBeGreaterThan(1);
+		expect(later.length).toBeGreaterThan(early.length);
+		expect(later[0]).toBe(early[0]);
+	});
+
+	it('starts over when the text is not a continuation', () => {
+		const streaming = createStreamingMarkdown();
+		streaming.render(reply);
+		expect(flatten(streaming.render('Something else.'))).toEqual(
+			flatten(splitMarkdownSegments('Something else.'))
+		);
 	});
 });

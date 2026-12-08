@@ -120,10 +120,7 @@ export function sanitizeRenderedHtml(html: string): string {
 	});
 }
 
-export function splitMarkdownSegments(markdown: string): MarkdownSegment[] {
-	if (!markdown) return [];
-
-	const tokens = markedInstance.lexer(markdown);
+function segmentsFromTokens(tokens: Token[]): MarkdownSegment[] {
 	const segments: MarkdownSegment[] = [];
 	let buffer: Token[] = [];
 
@@ -153,4 +150,55 @@ export function splitMarkdownSegments(markdown: string): MarkdownSegment[] {
 
 	flushBuffer();
 	return segments;
+}
+
+export function splitMarkdownSegments(markdown: string): MarkdownSegment[] {
+	if (!markdown) return [];
+	return segmentsFromTokens(markedInstance.lexer(markdown));
+}
+
+/** Blocks kept open at the tail: a later line can still change how they parse. */
+const OPEN_BLOCKS = 2;
+
+export interface StreamingMarkdown {
+	render(markdown: string): MarkdownSegment[];
+}
+
+/**
+ * Renders a reply as it grows without redoing finished work. Top-level blocks
+ * that can no longer change are parsed and sanitized once and kept; only the
+ * last few blocks are re-rendered as text arrives. Settled segments keep their
+ * position and identity, so the DOM for them is never touched again.
+ *
+ * It is exact for everything except reference-style links defined later in
+ * the text, so the finished reply is rendered once more with
+ * splitMarkdownSegments.
+ */
+export function createStreamingMarkdown(): StreamingMarkdown {
+	let settledText = '';
+	let settled: MarkdownSegment[] = [];
+
+	return {
+		render(markdown: string): MarkdownSegment[] {
+			if (!markdown.startsWith(settledText)) {
+				// Not a continuation of what was rendered before: start over.
+				settledText = '';
+				settled = [];
+			}
+			const tokens = markedInstance.lexer(markdown.slice(settledText.length));
+			const count = Math.max(0, tokens.length - OPEN_BLOCKS);
+			if (count > 0) {
+				const done = tokens.slice(0, count);
+				const consumed = done.map((token) => token.raw).join('');
+				// Only settle when the blocks' source is exactly the text consumed;
+				// otherwise the next render could not pick up where this one ended.
+				if (markdown.startsWith(consumed, settledText.length)) {
+					settled = [...settled, ...segmentsFromTokens(done)];
+					settledText += consumed;
+					return [...settled, ...segmentsFromTokens(tokens.slice(count))];
+				}
+			}
+			return [...settled, ...segmentsFromTokens(tokens)];
+		}
+	};
 }

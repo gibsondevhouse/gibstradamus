@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
 	plugins: [
 		sveltekit({
-			adapter: adapter(),
+			adapter: adapter({ precompress: true }),
 			// Model output is rendered as HTML, so scripts are locked to this
 			// origin plus SvelteKit's per-request nonces. Styles allow inline
 			// because Shiki and the icon sprite emit style attributes; inline

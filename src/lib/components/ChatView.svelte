@@ -1,11 +1,13 @@
 <script lang="ts">
 import { tick, untrack } from 'svelte';
 import { appState, streamingSessions } from '#lib/chat/app-state.svelte';
+import { coalesceEvents } from '#lib/chat/batch';
 import { applyStreamEvent, settleStream } from '#lib/chat/reducer';
 import ChatMessage from '#lib/components/ChatMessage.svelte';
 import Composer from '#lib/components/Composer.svelte';
 import type {
 	ChatMessage as ChatMessageType,
+	ChatStreamEvent,
 	SessionDetail,
 	SessionSummary
 } from '#lib/types';
@@ -292,6 +294,24 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 	// The server has taken the turn and will save it, whatever happens next.
 	let accepted = false;
 
+	// Events waiting for the next frame, applied together by flush().
+	let queued: ChatStreamEvent[] = [];
+	let frame: number | undefined;
+	const flush = () => {
+		if (frame !== undefined) cancelAnimationFrame(frame);
+		frame = undefined;
+		if (queued.length === 0) return;
+		const events = coalesceEvents(queued);
+		queued = [];
+		updateAssistantMessage(assistantId, (msg) =>
+			events.reduce((next, event) => applyStreamEvent(next, event), msg)
+		);
+		if (events.some((e) => e.type === 'thinking' || e.type === 'content')) {
+			ollamaOk = true;
+			void scrollToBottom();
+		}
+	};
+
 	try {
 		const response = await fetch('/api/chat', {
 			method: 'POST',
@@ -338,18 +358,21 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 			if (event.type === 'error') {
 				ollamaOk = !/not reachable/i.test(event.error);
 			}
-			updateAssistantMessage(assistantId, (msg) =>
-				applyStreamEvent(msg, event)
-			);
+			queued.push(event);
 			if (event.type === 'thinking' || event.type === 'content') {
-				ollamaOk = true;
-				void scrollToBottom();
+				// Tokens can arrive faster than the screen redraws: apply a
+				// frame's worth at once.
+				frame ??= requestAnimationFrame(flush);
+			} else {
+				flush();
 			}
 		}
+		flush();
 
 		// Guard against an abrupt EOF without an explicit done event.
 		updateAssistantMessage(assistantId, (msg) => settleStream(msg));
 	} catch (error) {
+		flush();
 		if (controller.signal.aborted) {
 			updateAssistantMessage(assistantId, (msg) => ({
 				...msg,
@@ -394,7 +417,9 @@ function updateAssistantMessage(
 	id: string,
 	updater: (current: ChatMessageType) => ChatMessageType
 ) {
-	messages = messages.map((msg) => (msg.id === id ? updater(msg) : msg));
+	// Replace the one message in place; the rest of the list is untouched.
+	const index = messages.findLastIndex((msg) => msg.id === id);
+	if (index !== -1) messages[index] = updater(messages[index]);
 }
 
 const pendingReply: ChatMessageType = {

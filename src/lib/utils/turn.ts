@@ -20,7 +20,8 @@ function plainLines(markdown: string): string[] {
  * that says something, skipping labels like "Analyze the request:".
  */
 export function thinkingSummary(thinking: string, streaming: boolean): string {
-	const lines = plainLines(thinking);
+	// While streaming only the newest line shows, so only the tail is read.
+	const lines = plainLines(streaming ? thinking.slice(-600) : thinking);
 	if (lines.length === 0) return '';
 	if (streaming) return lines[lines.length - 1];
 	const telling = lines.find(
