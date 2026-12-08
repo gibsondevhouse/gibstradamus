@@ -194,6 +194,12 @@ export function appendMessage(
 	};
 }
 
+/** Removes one message, as when a reply is regenerated. */
+export function deleteMessage(db: DatabaseSync, id: string): boolean {
+	const result = db.prepare('DELETE FROM messages WHERE id = ?').run(id);
+	return Number(result.changes) > 0;
+}
+
 /** Returns false when the session does not exist. */
 export function renameSession(
 	db: DatabaseSync,

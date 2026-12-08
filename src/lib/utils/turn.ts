@@ -55,15 +55,21 @@ export function describeTurnError(raw: string): TurnError {
 	) {
 		return {
 			title: 'Ollama isn’t reachable',
-			message: 'Start Ollama, then send your message again.',
+			message: 'Start Ollama, then retry.',
 			detail: /^Ollama is not reachable\.?$/i.test(text) ? undefined : text
+		};
+	}
+	if (/stopped responding/i.test(text)) {
+		return {
+			title: 'Ollama stopped responding',
+			message:
+				'It may be loading a large model or out of memory. Retry in a moment.'
 		};
 	}
 	if (/not installed|model .* not found|pull/i.test(text)) {
 		return {
 			title: 'Model not available',
-			message:
-				'Pick an installed model in the composer, or pull this one with Ollama.',
+			message: 'Pick an installed model in the composer, then retry.',
 			detail: text
 		};
 	}
@@ -78,7 +84,7 @@ export function describeTurnError(raw: string): TurnError {
 	}
 	return {
 		title: 'The reply failed',
-		message: 'Send your message again to retry.',
+		message: 'Retry, or send a new message.',
 		detail: text || undefined
 	};
 }

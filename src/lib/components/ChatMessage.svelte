@@ -11,9 +11,11 @@ import {
 interface Props {
 	message: ChatMessage;
 	isLatest?: boolean;
+	/** Present on the latest reply: retry a failure or regenerate the reply. */
+	onRetry?: () => void;
 }
 
-let { message, isLatest = false }: Props = $props();
+let { message, isLatest = false, onRetry }: Props = $props();
 
 let copied = $state(false);
 let thinkingOpen = $state(false);
@@ -59,11 +61,13 @@ $effect(() => {
 	const timer = setInterval(tick, 1000);
 	return () => clearInterval(timer);
 });
-const runningLabel = $derived(
-	elapsedSeconds >= 2
-		? `Working for ${formatDuration(elapsedSeconds * 1000)}`
-		: 'Working'
-);
+const runningLabel = $derived.by(() => {
+	if (elapsedSeconds < 2) return 'Working';
+	const time = formatDuration(elapsedSeconds * 1000);
+	// Nothing back yet after a few seconds usually means the model is loading.
+	const waiting = elapsedSeconds >= 5 && !hasThinking && !message.content;
+	return waiting ? `Waiting for Ollama for ${time}` : `Working for ${time}`;
+});
 
 async function handleCopy() {
 	const textToCopy = message.content || message.thinking || '';
@@ -243,6 +247,15 @@ async function handleCopy() {
 					<span class="sm-chat-message-item-turn-error-title">{failure.title}</span>
 					<span class="sm-chat-message-item-turn-error-message">{failure.message}</span>
 				</div>
+				{#if onRetry}
+					<button
+						type="button"
+						class="sm-button sm-button-outline sm-button-sm retry-action"
+						onclick={onRetry}
+					>
+						Retry
+					</button>
+				{/if}
 				{#if failure.detail}
 					<code class="sm-chat-message-item-turn-error-code error-detail" title={failure.detail}>
 						{failure.detail}
@@ -321,6 +334,19 @@ async function handleCopy() {
 							</svg>
 						</button>
 					{/if}
+					{#if onRetry && message.status !== 'error'}
+						<button
+							type="button"
+							class="sm-chat-message-icon-actions-action"
+							aria-label="Regenerate reply"
+							title="Regenerate"
+							onclick={onRetry}
+						>
+							<svg class="sm-icon" width="16" height="16" aria-hidden="true">
+								<use href="#sm-icon-refresh-outline-regular" />
+							</svg>
+						</button>
+					{/if}
 					<span class="sm-chat-message-icon-actions-end-info tail-info">
 						{#if message.status === 'stopped'}
 							<span class="sm-chat-message-icon-actions-time-end">Stopped</span>
@@ -395,6 +421,13 @@ async function handleCopy() {
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	/* Beside the title line; the row's own 20px line sets the rhythm. */
+	.retry-action {
+		grid-column: 3;
+		grid-row: 1;
+		margin-block: -4px;
 	}
 
 	.tail-info {

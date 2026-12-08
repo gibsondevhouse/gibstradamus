@@ -15,13 +15,16 @@ import { readChatStream } from '#lib/utils/stream';
 const chat = vi.fn();
 const abort = vi.fn();
 const getOllamaStatus = vi.fn();
+let idleMs = 60_000;
+const idleTimeoutMs = () => idleMs;
 let db: DatabaseSync;
 
 vi.mock('#lib/server/ollama', () => ({
 	getOllamaConfig: () => ({
 		host: 'http://127.0.0.1:11434',
 		defaultModel: 'test-model',
-		numCtx: 65536
+		numCtx: 65536,
+		idleTimeoutMs: idleTimeoutMs()
 	}),
 	createOllamaClient: () => ({ chat }),
 	getOllamaStatus: () => getOllamaStatus()
@@ -78,6 +81,7 @@ beforeEach(() => {
 	db = openDatabase(':memory:');
 	chat.mockReset();
 	abort.mockReset();
+	idleMs = 60_000;
 	getOllamaStatus.mockReset();
 	getOllamaStatus.mockResolvedValue({
 		ok: true,
@@ -114,6 +118,8 @@ describe('POST /api/chat', () => {
 		expect(first.type).toBe('session');
 		if (first.type !== 'session') return;
 		expect(first.session).toMatchObject({ title: 'Hi there', running: true });
+		// The summary only: never the session's whole history.
+		expect(first.session).not.toHaveProperty('messages');
 		expect(streamed.slice(1)).toEqual([
 			{ type: 'thinking', delta: 'Hmm' },
 			{ type: 'content', delta: 'Hello' },
@@ -293,6 +299,105 @@ describe('POST /api/chat', () => {
 			'done',
 			'error'
 		]);
+	});
+
+	it('regenerates the last reply in place, from the same history', async () => {
+		const session = createSession(db, 'Q1');
+		appendMessage(db, session.id, {
+			role: 'user',
+			content: 'Q1',
+			status: 'done'
+		});
+		appendMessage(db, session.id, {
+			role: 'assistant',
+			content: 'A1',
+			status: 'done'
+		});
+		appendMessage(db, session.id, {
+			role: 'user',
+			content: 'Q2',
+			status: 'done'
+		});
+		appendMessage(db, session.id, {
+			role: 'assistant',
+			content: '',
+			status: 'error',
+			error: 'boom'
+		});
+		chat.mockResolvedValue(
+			ollamaStream([{ message: { content: 'A2' } }, { done: true }])
+		);
+
+		await events(await post({ regenerate: true, sessionId: session.id }));
+		await settle();
+
+		expect(chat).toHaveBeenCalledWith(
+			expect.objectContaining({
+				messages: [
+					{ role: 'user', content: 'Q1' },
+					{ role: 'assistant', content: 'A1' },
+					{ role: 'user', content: 'Q2' }
+				]
+			})
+		);
+		expect(
+			getSession(db, session.id)?.messages.map((m) => [
+				m.role,
+				m.content,
+				m.status
+			])
+		).toEqual([
+			['user', 'Q1', 'done'],
+			['assistant', 'A1', 'done'],
+			['user', 'Q2', 'done'],
+			['assistant', 'A2', 'done']
+		]);
+	});
+
+	it('refuses to regenerate when the session does not end in a reply', async () => {
+		const session = createSession(db, 'Q1');
+		appendMessage(db, session.id, {
+			role: 'user',
+			content: 'Q1',
+			status: 'done'
+		});
+		const response = await post({ regenerate: true, sessionId: session.id });
+		expect(response.status).toBe(409);
+		expect(chat).not.toHaveBeenCalled();
+	});
+
+	it('ends a reply that goes silent, saving it as an error', async () => {
+		idleMs = 30;
+		let release: () => void = () => {};
+		const gate = new Promise<void>((resolve) => {
+			release = resolve;
+		});
+		chat.mockResolvedValue({
+			abort: () => {
+				abort();
+				release();
+			},
+			async *[Symbol.asyncIterator]() {
+				yield { message: { content: 'Start' } };
+				await gate;
+			}
+		});
+
+		const streamed = await events(await post({ message: 'Hi' }));
+		await settle();
+
+		expect(abort).toHaveBeenCalled();
+		expect(streamed.at(-1)).toEqual({
+			type: 'error',
+			error: 'Ollama stopped responding.'
+		});
+		const [session] = listSessions(db);
+		expect(session.running).toBe(false);
+		expect(getSession(db, session.id)?.messages[1]).toMatchObject({
+			status: 'error',
+			content: 'Start',
+			error: 'Ollama stopped responding.'
+		});
 	});
 
 	it('returns 404 for a session that does not exist', async () => {

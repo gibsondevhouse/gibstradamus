@@ -10,6 +10,8 @@ export interface OllamaConfig {
 	host: string;
 	defaultModel: string;
 	numCtx: number;
+	/** How long a reply may go without any output before it is ended. */
+	idleTimeoutMs: number;
 }
 
 export interface OllamaStatus {
@@ -24,8 +26,18 @@ export function getOllamaConfig(): OllamaConfig {
 	return {
 		host: process.env.OLLAMA_HOST?.trim() || DEFAULT_OLLAMA_HOST,
 		defaultModel: process.env.OLLAMA_MODEL?.trim() || DEFAULT_OLLAMA_MODEL,
-		numCtx: parseNumCtx(process.env.OLLAMA_NUM_CTX)
+		numCtx: parseNumCtx(process.env.OLLAMA_NUM_CTX),
+		idleTimeoutMs: parseIdleTimeout(process.env.OLLAMA_IDLE_TIMEOUT)
 	};
+}
+
+/**
+ * Seconds of silence allowed, default 180: long enough for a cold load of a
+ * large model, short enough that a hung Ollama does not spin forever.
+ */
+export function parseIdleTimeout(raw: string | undefined): number {
+	const seconds = Number.parseInt(raw?.trim() ?? '', 10);
+	return (Number.isFinite(seconds) && seconds >= 5 ? seconds : 180) * 1000;
 }
 
 export function parseNumCtx(raw: string | undefined): number {

@@ -39,7 +39,7 @@ describe('describeTurnError', () => {
 	it('explains an unreachable Ollama without repeating itself', () => {
 		expect(describeTurnError('Ollama is not reachable.')).toEqual({
 			title: 'Ollama isn’t reachable',
-			message: 'Start Ollama, then send your message again.',
+			message: 'Start Ollama, then retry.',
 			detail: undefined
 		});
 		expect(describeTurnError('TypeError: fetch failed').detail).toBe(
@@ -47,10 +47,16 @@ describe('describeTurnError', () => {
 		);
 	});
 
+	it('explains a reply that timed out', () => {
+		expect(describeTurnError('Ollama stopped responding.').title).toBe(
+			'Ollama stopped responding'
+		);
+	});
+
 	it('keeps an unknown cause as the detail', () => {
 		expect(describeTurnError('model crashed')).toEqual({
 			title: 'The reply failed',
-			message: 'Send your message again to retry.',
+			message: 'Retry, or send a new message.',
 			detail: 'model crashed'
 		});
 	});

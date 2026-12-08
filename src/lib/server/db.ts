@@ -54,6 +54,12 @@ const MIGRATIONS: string[] = [
 	CREATE TRIGGER messages_ai AFTER INSERT ON messages WHEN new.content <> '' BEGIN
 		INSERT INTO search (session_id, ref, kind, body) VALUES (new.session_id, new.id, 'message', new.content);
 	END;
+	`,
+	`
+	-- Regenerating a reply deletes the old one; keep search in step.
+	CREATE TRIGGER messages_ad AFTER DELETE ON messages BEGIN
+		DELETE FROM search WHERE ref = old.id AND kind = 'message';
+	END;
 	`
 ];
 

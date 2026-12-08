@@ -14,11 +14,13 @@ import {
 import {
 	appendMessage,
 	createSession,
+	deleteMessage,
 	getSession,
 	isRunning,
 	markRunning
 } from '#lib/server/sessions';
 import type {
+	ChatPayloadMessage,
 	ChatStreamEvent,
 	ChatTurnStats,
 	SessionSummary
@@ -53,7 +55,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	if (!validated.ok) {
 		return json({ error: validated.error }, { status: 400 });
 	}
-	const { message, sessionId } = validated.data;
+	const { message, sessionId, regenerate } = validated.data;
 
 	const db = getDatabase();
 	const existing = sessionId ? getSession(db, sessionId) : null;
@@ -67,7 +69,22 @@ export const POST: RequestHandler = async ({ request }) => {
 		);
 	}
 
-	const { host, defaultModel, numCtx } = getOllamaConfig();
+	// Regenerate replaces the session's last reply, which must answer a user
+	// message; anything else has nothing to regenerate.
+	const saved = existing?.messages ?? [];
+	const lastReply = saved.at(-1);
+	const lastPrompt = saved.at(-2);
+	if (
+		regenerate &&
+		(lastReply?.role !== 'assistant' || lastPrompt?.role !== 'user')
+	) {
+		return json(
+			{ error: 'There is no reply to regenerate in this session.' },
+			{ status: 409 }
+		);
+	}
+
+	const { host, defaultModel, numCtx, idleTimeoutMs } = getOllamaConfig();
 	const model = validated.data.model ?? defaultModel;
 
 	// Only models already installed may run: a request must not make Ollama
@@ -83,33 +100,43 @@ export const POST: RequestHandler = async ({ request }) => {
 	// From here the turn is saved: the user's message first, the reply's
 	// outcome (done, stopped or error) when the stream ends.
 	const session: SessionSummary = existing ?? createSession(db, message);
-	const history = buildPayload([
-		...(existing?.messages ?? []),
-		{
-			id: 'pending',
+	let history: ChatPayloadMessage[];
+	let userMessageId: string;
+	if (regenerate && lastReply && lastPrompt) {
+		deleteMessage(db, lastReply.id);
+		history = buildPayload(saved.slice(0, -1));
+		userMessageId = lastPrompt.id;
+	} else {
+		history = buildPayload([
+			...saved,
+			{
+				id: 'pending',
+				role: 'user',
+				content: message,
+				status: 'done',
+				createdAt: Date.now()
+			}
+		]);
+		userMessageId = appendMessage(db, session.id, {
 			role: 'user',
 			content: message,
-			status: 'done',
-			createdAt: Date.now()
-		}
-	]);
-	const userMessage = appendMessage(db, session.id, {
-		role: 'user',
-		content: message,
-		status: 'done'
-	});
+			status: 'done'
+		}).id;
+	}
 	const assistantMessageId = randomUUID();
 
 	const client = createOllamaClient(host);
-	let abortOllama: (() => void) | null = null;
+	// Until the stream exists (the model may still be loading), aborting the
+	// client is the only way to stop the request.
+	let abortOllama: () => void = () => client.abort?.();
 	let cancelled = false;
 	// Set by POST /api/sessions/<id>/stop, from any view of this session.
 	let stopRequested = false;
 	markRunning(session.id, true, () => {
 		stopRequested = true;
-		abortOllama?.();
+		abortOllama();
 	});
-	const onAbort = () => abortOllama?.();
+	const onAbort = () => abortOllama();
 	request.signal.addEventListener('abort', onAbort, { once: true });
 
 	const stream = new ReadableStream<Uint8Array>({
@@ -125,6 +152,17 @@ export const POST: RequestHandler = async ({ request }) => {
 			let stats: ChatTurnStats | undefined;
 			let error: string | undefined;
 			let finished = false;
+
+			// Ends the reply when Ollama goes silent for too long.
+			let timedOut = false;
+			let idleTimer: ReturnType<typeof setTimeout> | undefined;
+			const touch = () => {
+				clearTimeout(idleTimer);
+				idleTimer = setTimeout(() => {
+					timedOut = true;
+					abortOllama();
+				}, idleTimeoutMs);
+			};
 			let thinkingStart: number | undefined;
 			let thinkingMs: number | undefined;
 			const closeThinking = () => {
@@ -135,8 +173,14 @@ export const POST: RequestHandler = async ({ request }) => {
 
 			send({
 				type: 'session',
-				session: { ...session, running: true },
-				userMessageId: userMessage.id,
+				session: {
+					id: session.id,
+					title: session.title,
+					titleSource: session.titleSource,
+					updatedAt: session.updatedAt,
+					running: true
+				},
+				userMessageId,
 				assistantMessageId
 			});
 
@@ -144,6 +188,7 @@ export const POST: RequestHandler = async ({ request }) => {
 				if (!status.ok) {
 					throw new Error('Ollama is not reachable.');
 				}
+				touch();
 				const ollamaStream = await client.chat({
 					model,
 					messages: history,
@@ -151,10 +196,11 @@ export const POST: RequestHandler = async ({ request }) => {
 					options: { num_ctx: numCtx }
 				});
 				abortOllama = () => ollamaStream.abort();
-				if (stopped()) ollamaStream.abort();
+				if (stopped() || timedOut) ollamaStream.abort();
 
 				for await (const chunk of ollamaStream) {
-					if (stopped()) break;
+					if (stopped() || timedOut) break;
+					touch();
 
 					const thinkingDelta = chunk.message?.thinking;
 					if (thinkingDelta) {
@@ -186,13 +232,18 @@ export const POST: RequestHandler = async ({ request }) => {
 					}
 				}
 			} catch (caught) {
-				if (!stopped()) {
+				if (!stopped() && !timedOut) {
 					error =
 						caught instanceof Error ? caught.message : 'Ollama stream failed.';
 					send({ type: 'error', error });
 				}
 			} finally {
+				clearTimeout(idleTimer);
 				request.signal.removeEventListener('abort', onAbort);
+				if (timedOut && !finished) {
+					error = 'Ollama stopped responding.';
+					send({ type: 'error', error });
+				}
 				const outcome = error
 					? 'error'
 					: stopped() && !finished
@@ -228,7 +279,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		},
 		cancel() {
 			cancelled = true;
-			abortOllama?.();
+			abortOllama();
 		}
 	});
 

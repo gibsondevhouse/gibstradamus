@@ -1,5 +1,5 @@
 <script lang="ts">
-import { tick } from 'svelte';
+import { tick, untrack } from 'svelte';
 import { appState, streamingSessions } from '#lib/chat/app-state.svelte';
 import { applyStreamEvent, settleStream } from '#lib/chat/reducer';
 import ChatMessage from '#lib/components/ChatMessage.svelte';
@@ -77,11 +77,14 @@ $effect(() => {
 // this tab may still be reading the reply, but it is not on screen.
 const replyingElsewhere = $derived(Boolean(session?.running) && !isStreaming);
 
+// Take the saved copy only when the server sends a new one. Re-running this
+// when a stream ends would put the stale copy back over the turn just shown.
+// svelte-ignore state_referenced_locally
+let adopted = session;
 $effect(() => {
-	// Take the saved copy whenever the server sends a fresh one, unless this
-	// view is streaming its own reply into the list.
 	const saved = session;
-	if (saved && !isStreaming) {
+	if (saved && saved !== adopted && !untrack(() => isStreaming)) {
+		adopted = saved;
 		messages = saved.messages;
 	}
 });
@@ -139,6 +142,16 @@ function handleScroll() {
 	const distanceFromBottom =
 		scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight;
 	followTail = distanceFromBottom < 48;
+}
+
+function backToBottom() {
+	if (!scrollEl) return;
+	followTail = true;
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	scrollEl.scrollTo({
+		top: scrollEl.scrollHeight,
+		behavior: reduce ? 'auto' : 'smooth'
+	});
 }
 
 async function scrollToBottom() {
@@ -201,21 +214,37 @@ async function requestTitle(id: string) {
 	void invalidate('app:sessions');
 }
 
+/**
+ * Failed turns the server never saved (it rejected the request before the
+ * stream began). Retrying one resends the message; any other turn is
+ * regenerated in place on the server.
+ */
+const unsavedTurns = new Set<string>();
+
 async function handleSend() {
 	const prompt = draft.trim();
 	if (!prompt || isStreaming || replyingElsewhere) return;
-
 	draft = '';
-	followTail = true;
-	const isFirstTurn = messages.length === 0;
+	await runTurn({ prompt });
+}
 
-	const userMessage: ChatMessageType = {
-		id: nextId('user'),
-		role: 'user',
-		content: prompt,
-		createdAt: Date.now(),
-		status: 'done'
-	};
+/** Retry after a failure, or Regenerate the latest reply. */
+async function handleRetry() {
+	if (isStreaming || replyingElsewhere) return;
+	const reply = messages.at(-1);
+	const prompt = messages.at(-2);
+	if (reply?.role !== 'assistant' || prompt?.role !== 'user') return;
+	if (unsavedTurns.delete(reply.id)) {
+		messages = messages.slice(0, -2);
+		await runTurn({ prompt: prompt.content });
+	} else {
+		messages = messages.slice(0, -1);
+		await runTurn({ regenerate: true });
+	}
+}
+
+async function runTurn(turn: { prompt: string } | { regenerate: true }) {
+	followTail = true;
 
 	const assistantId = nextId('assistant');
 	const assistantMessage: ChatMessageType = {
@@ -227,20 +256,33 @@ async function handleSend() {
 		status: 'streaming'
 	};
 
-	messages = [...messages, userMessage, assistantMessage];
+	if ('prompt' in turn) {
+		const userMessage: ChatMessageType = {
+			id: nextId('user'),
+			role: 'user',
+			content: turn.prompt,
+			createdAt: Date.now(),
+			status: 'done'
+		};
+		messages = [...messages, userMessage, assistantMessage];
+	} else {
+		messages = [...messages, assistantMessage];
+	}
 	isStreaming = true;
 	await scrollToBottom();
 
 	const controller = new AbortController();
 	activeController = controller;
 	let streamedId: string | null = sessionId;
+	// The server has taken the turn and will save it, whatever happens next.
+	let accepted = false;
 
 	try {
 		const response = await fetch('/api/chat', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({
-				message: prompt,
+				...('prompt' in turn ? { message: turn.prompt } : { regenerate: true }),
 				model: selectedModel,
 				sessionId: sessionId ?? undefined
 			}),
@@ -260,11 +302,13 @@ async function handleSend() {
 				status: 'error',
 				error: errorMessage
 			}));
+			unsavedTurns.add(assistantId);
 			return;
 		}
 
 		for await (const event of readChatStream(response.body)) {
 			if (event.type === 'session') {
+				accepted = true;
 				streamedId = event.session.id;
 				streamingSessions.add(streamedId);
 				if (!sessionId) {
@@ -300,6 +344,7 @@ async function handleSend() {
 		} else {
 			const message =
 				error instanceof Error ? error.message : 'Unable to reach server.';
+			if (!accepted) unsavedTurns.add(assistantId);
 			updateAssistantMessage(assistantId, (msg) => ({
 				...msg,
 				status: 'error',
@@ -316,7 +361,9 @@ async function handleSend() {
 			// Refresh the list now so the row stops showing as replying; the
 			// title request refreshes it again when the name arrives.
 			void invalidate('app:sessions');
-			if (isFirstTurn) void requestTitle(streamedId);
+			// Name the session after its first exchange; the server ignores
+			// the request once a title exists.
+			if (messages.length <= 2) void requestTitle(streamedId);
 		}
 		await scrollToBottom();
 	}
@@ -449,9 +496,13 @@ const pendingReply: ChatMessageType = {
 							<div class="sm-chat-view-scroll">
 								<div class="sm-chat-view-column" data-chat-flow="">
 									{#each messages as message, index (message.id)}
+										{@const isLast = index === messages.length - 1 && !replyingElsewhere}
 										<ChatMessage
 											{message}
-											isLatest={index === messages.length - 1 && !replyingElsewhere}
+											isLatest={isLast}
+											onRetry={isLast && message.role === 'assistant' && !isStreaming
+												? handleRetry
+												: undefined}
 										/>
 									{/each}
 									{#if replyingElsewhere}
@@ -460,6 +511,21 @@ const pendingReply: ChatMessageType = {
 								</div>
 							</div>
 						</div>
+					<!-- After the transcript in flow, so its sticky offset holds it above the composer. -->
+						{#if !followTail}
+							<div class="sm-chat-view-to-bottom-slot">
+								<button
+									type="button"
+									class="sm-chat-view-to-bottom"
+									aria-label="Back to bottom"
+									onclick={backToBottom}
+								>
+									<svg class="sm-icon" width="16" height="16" aria-hidden="true">
+										<use href="#sm-icon-chevron-down-outline-regular" />
+									</svg>
+								</button>
+							</div>
+						{/if}
 					</div>
 				</div>
 

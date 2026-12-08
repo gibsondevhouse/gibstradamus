@@ -47,6 +47,8 @@ pnpm gate        # lint, typecheck, test, build: the check command
 9. **Every turn is saved, whatever happens.** The user message is saved before Ollama is called; the reply is saved as done, stopped or error when the stream ends, including when Ollama is unreachable. Enforced by `src/routes/api/chat/server.test.ts`.
 10. **Schema changes are new migrations.** Append a step to `MIGRATIONS` in `src/lib/server/db.ts`; never edit a shipped one. All SQL uses placeholders; search input goes through `toFtsQuery`, which quotes every word. Enforced by `src/lib/server/sessions.test.ts`.
 11. **A model title never replaces the owner's.** Titles start as the first message, the model may replace that once, and a rename always wins. Enforced by `src/lib/server/sessions.test.ts` and `src/routes/api/sessions/sessions.test.ts`.
+12. **Retry and Regenerate replace the last reply; they never add a turn.** `/api/chat` with `regenerate` deletes the session's last reply and answers the same history again, and refuses when the session does not end in a reply. Enforced by `src/routes/api/chat/server.test.ts`.
+13. **A silent reply ends.** If Ollama sends nothing for `OLLAMA_IDLE_TIMEOUT` seconds the request is aborted and the reply is saved as an error. Enforced by `src/routes/api/chat/server.test.ts`.
 
 ## Decisions already made
 
@@ -65,7 +67,7 @@ pnpm gate        # lint, typecheck, test, build: the check command
 
 ## Secrets
 
-None are needed. `.env` holds only `OLLAMA_HOST`, `OLLAMA_MODEL`, `OLLAMA_NUM_CTX` and `GIBSTRADAMUS_DB`; it is gitignored, and `.env.example` lists every variable.
+None are needed. `.env` holds only `OLLAMA_HOST`, `OLLAMA_MODEL`, `OLLAMA_NUM_CTX`, `OLLAMA_IDLE_TIMEOUT` and `GIBSTRADAMUS_DB`; it is gitignored, and `.env.example` lists every variable.
 
 ## Docs to update with a change
 

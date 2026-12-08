@@ -21,6 +21,7 @@ Optional overrides in `.env` (defaults shown in `.env.example`):
 
 - `OLLAMA_HOST=http://127.0.0.1:11434`
 - `OLLAMA_MODEL=gemma4:e4b-it-qat`
+- `OLLAMA_IDLE_TIMEOUT=180` (seconds a reply may go silent before it is ended as failed; raise it for slow model loads)
 - `GIBSTRADAMUS_DB=.data/gibstradamus.db` (where sessions are saved; the folder is gitignored)
 - `OLLAMA_NUM_CTX=131072` (context window sent to Ollama; its own default is far smaller and silently drops long history)
 

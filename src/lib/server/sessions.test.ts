@@ -4,6 +4,7 @@ import { openDatabase } from './db';
 import {
 	appendMessage,
 	createSession,
+	deleteMessage,
 	deleteSession,
 	getSession,
 	listSessions,
@@ -152,6 +153,20 @@ describe('searchSessions', () => {
 		expect(() => searchSessions(db, '" OR * NEAR( -')).not.toThrow();
 		expect(toFtsQuery('" OR *')).toBe('"or"*');
 		expect(toFtsQuery('  ')).toBeNull();
+	});
+
+	it('forgets a deleted message', () => {
+		const session = createSession(db, 'Baking');
+		appendMessage(
+			db,
+			session.id,
+			{ role: 'assistant', content: 'Use a banneton.', status: 'done' },
+			'reply-1'
+		);
+		expect(searchSessions(db, 'banneton')).toHaveLength(1);
+		expect(deleteMessage(db, 'reply-1')).toBe(true);
+		expect(searchSessions(db, 'banneton')).toEqual([]);
+		expect(deleteMessage(db, 'reply-1')).toBe(false);
 	});
 
 	it('follows renames', () => {

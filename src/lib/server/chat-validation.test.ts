@@ -20,6 +20,7 @@ describe('validateChatRequest', () => {
 			data: {
 				message: 'Hello there',
 				model: 'gemma4:e4b-it-qat',
+				regenerate: false,
 				sessionId: undefined
 			}
 		});
@@ -48,6 +49,23 @@ describe('validateChatRequest', () => {
 			validateChatRequest({ message: 'hi', sessionId: "x' OR 1=1 --" }).ok
 		).toBe(false);
 		expect(validateChatRequest({ message: 'hi', sessionId: 42 }).ok).toBe(
+			false
+		);
+	});
+
+	it('accepts a regenerate request only with a session and no message', () => {
+		expect(
+			validateChatRequest({ regenerate: true, sessionId: SESSION })
+		).toMatchObject({ ok: true, data: { regenerate: true, message: '' } });
+		expect(validateChatRequest({ regenerate: true }).ok).toBe(false);
+		expect(
+			validateChatRequest({
+				regenerate: true,
+				sessionId: SESSION,
+				message: 'x'
+			}).ok
+		).toBe(false);
+		expect(validateChatRequest({ message: 'x', regenerate: 'yes' }).ok).toBe(
 			false
 		);
 	});

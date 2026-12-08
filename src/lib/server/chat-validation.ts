@@ -1,6 +1,11 @@
 export interface ValidatedChatRequest {
 	/** The new user message; earlier turns come from the saved session. */
 	message: string;
+	/**
+	 * Replace the session's last reply instead of sending a new message:
+	 * Retry after a failure, Regenerate after a reply. `message` is then empty.
+	 */
+	regenerate: boolean;
 	/** Absent on the first message, which creates the session. */
 	sessionId?: string;
 	model?: string;
@@ -47,15 +52,30 @@ export function validateChatRequest(
 	}
 	const raw = body as Record<string, unknown>;
 
-	if (typeof raw.message !== 'string' || raw.message.trim().length === 0) {
-		return { ok: false, error: 'message must be a non-empty string.' };
+	if (raw.regenerate !== undefined && typeof raw.regenerate !== 'boolean') {
+		return { ok: false, error: 'regenerate must be true or false.' };
 	}
-	if (raw.message.length > MAX_CONTENT_CHARS) {
+	const regenerate = raw.regenerate === true;
+
+	if (regenerate) {
+		if (raw.message !== undefined) {
+			return { ok: false, error: 'A regenerate request takes no message.' };
+		}
+		if (raw.sessionId === undefined) {
+			return { ok: false, error: 'A regenerate request needs a sessionId.' };
+		}
+	} else if (
+		typeof raw.message !== 'string' ||
+		raw.message.trim().length === 0
+	) {
+		return { ok: false, error: 'message must be a non-empty string.' };
+	} else if (raw.message.length > MAX_CONTENT_CHARS) {
 		return {
 			ok: false,
 			error: `The message is over ${MAX_CONTENT_CHARS.toLocaleString('en-US')} characters.`
 		};
 	}
+	const message = regenerate ? '' : (raw.message as string);
 
 	let sessionId: string | undefined;
 	if (raw.sessionId !== undefined) {
@@ -77,7 +97,7 @@ export function validateChatRequest(
 		model = raw.model.trim();
 	}
 
-	return { ok: true, data: { message: raw.message, sessionId, model } };
+	return { ok: true, data: { message, regenerate, sessionId, model } };
 }
 
 export function validateRename(body: unknown): Result<{ title: string }> {
