@@ -63,7 +63,7 @@ function createMarkdownInstance(): Marked {
 				const titleAttr = token.title
 					? ` title="${escapeHtml(token.title)}"`
 					: '';
-				return `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer"${titleAttr}><svg class="sm-icon sm-markdown-text-link-icon" width="14" height="14" aria-hidden="true"><use href="#sm-icon-globe-outline-medium"></use></svg>${label}</a>`;
+				return `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer"${titleAttr}><svg class="sm-icon sm-markdown-text-link-icon" width="14" height="14" aria-hidden="true"><use href="#sm-icon-globe-outline-medium"></use></svg>${label}<span class="sm-chat-accessibility-visually-hidden"> (opens in a new tab)</span></a>`;
 			},
 			table(token: Tokens.Table): string {
 				const headerCells = token.header
@@ -86,7 +86,7 @@ function createMarkdownInstance(): Marked {
 					})
 					.join('');
 				const wideClass = token.header.length >= 4 ? ' md-table-wide' : '';
-				return `<div class="sm-markdown-text-table-scroll${wideClass}" tabindex="0"><table><thead><tr>${headerCells}</tr></thead><tbody>${bodyRows}</tbody></table></div>`;
+				return `<div class="sm-markdown-text-table-scroll${wideClass}" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${headerCells}</tr></thead><tbody>${bodyRows}</tbody></table></div>`;
 			}
 		}
 	});

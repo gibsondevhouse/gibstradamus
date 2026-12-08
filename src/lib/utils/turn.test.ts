@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { describeTurnError, formatDuration, thinkingSummary } from './turn';
+import {
+	describeTurnError,
+	formatDuration,
+	thinkingSummary,
+	toAnnouncement
+} from './turn';
 
 const thinking = `**Analyze the Request:**
 * **Goal:** a weekly plan with three parts.
@@ -59,5 +64,23 @@ describe('describeTurnError', () => {
 			message: 'Retry, or send a new message.',
 			detail: 'model crashed'
 		});
+	});
+});
+
+describe('toAnnouncement', () => {
+	it('reads a reply as plain text and names code blocks', () => {
+		expect(
+			toAnnouncement(
+				'## Steps\n\n- **First:** run it\n\n```bash\nrm -rf x\n```\n\nDone.'
+			)
+		).toBe('Steps First: run it Code block. Done.');
+	});
+
+	it('cuts a long reply at a word and points to the conversation', () => {
+		const spoken = toAnnouncement('word '.repeat(600));
+		expect(spoken.length).toBeLessThan(1560);
+		expect(spoken.endsWith('word… The rest is in the conversation.')).toBe(
+			true
+		);
 	});
 });

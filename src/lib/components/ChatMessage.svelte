@@ -91,6 +91,7 @@ async function handleCopy() {
 		data-chat-flow-kind="user"
 		data-chat-node-key={message.id}
 	>
+		<h2 class="sm-chat-accessibility-visually-hidden">You said</h2>
 		<div class="sm-chat-message-item-user-row">
 			<div class="sm-chat-message-item-user-stack">
 				<div
@@ -222,6 +223,7 @@ async function handleCopy() {
 			data-chat-flow-kind="assistant-step"
 			data-chat-node-key={message.id}
 		>
+			<h2 class="sm-chat-accessibility-visually-hidden">gibstradamus replied</h2>
 			<div class="sm-chat-assistant-markdown">
 				<div class="sm-chat-assistant-markdown-body">
 					<MarkdownContent content={message.content} {isStreaming} />

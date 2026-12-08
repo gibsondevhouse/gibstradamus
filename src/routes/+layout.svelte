@@ -120,6 +120,17 @@ function handleKeydown(event: KeyboardEvent) {
 
 <svelte:window bind:innerWidth={windowWidth} onkeydown={handleKeydown} />
 
+<a
+	class="skip-link"
+	href="#composer-input"
+	onclick={(event) => {
+		event.preventDefault();
+		document.getElementById('composer-input')?.focus();
+	}}
+>
+	Skip to message box
+</a>
+
 <div
 	class="sm-layout-app-frame"
 	style:grid-template-columns={columns}
@@ -127,8 +138,9 @@ function handleKeydown(event: KeyboardEvent) {
 	data-sidebar-drawer={drawer ? 'true' : undefined}
 	data-animating={animating ? 'true' : undefined}
 >
-	<div
+	<aside
 		bind:this={sidebarCol}
+		aria-label="Sidebar"
 		class="sm-layout-app-frame-sidebar-col"
 		style:width={drawer ? 'min(280px, calc(100vw - 48px))' : undefined}
 	>
@@ -140,7 +152,7 @@ function handleKeydown(event: KeyboardEvent) {
 			onExpand={openSearch}
 			onNavigate={closeDrawer}
 		/>
-	</div>
+	</aside>
 
 	{#if drawer}
 		<div
@@ -171,3 +183,26 @@ function handleKeydown(event: KeyboardEvent) {
 		</div>
 	</div>
 </div>
+
+<style>
+	/* Off screen until focused, then a floating chip in the system's own parts. */
+	.skip-link {
+		position: fixed;
+		top: 8px;
+		left: 8px;
+		z-index: 2000;
+		padding: 6px 12px;
+		border-radius: var(--sm-radius-sm);
+		background: var(--sm-alias-button-floating-fill);
+		box-shadow: var(--sm-elevation-panel);
+		color: var(--sm-alias-label-primary);
+		font-size: 13px;
+		line-height: 20px;
+		text-decoration: none;
+		transform: translateY(-200%);
+	}
+
+	.skip-link:focus-visible {
+		transform: none;
+	}
+</style>

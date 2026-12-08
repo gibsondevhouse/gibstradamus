@@ -10,6 +10,7 @@ import type {
 	SessionSummary
 } from '#lib/types';
 import { readChatStream } from '#lib/utils/stream';
+import { toAnnouncement } from '#lib/utils/turn';
 import { invalidate, replaceState } from '$app/navigation';
 import { page } from '$app/state';
 
@@ -51,6 +52,19 @@ let composerHeight = $state(132);
 let followTail = $state(true);
 
 let activeController: AbortController | null = null;
+
+// One polite live region speaks each finished reply once. The transcript
+// itself is not live: announcing it token by token would be unusable.
+let announcement = $state('');
+
+let composer = $state<{ focus: () => void } | undefined>();
+$effect(() => {
+	// Opening a session puts the keyboard in the message box, where a mouse
+	// user would click next; touch devices keep their keyboard closed.
+	if (composer && window.matchMedia('(pointer: fine)').matches) {
+		composer.focus();
+	}
+});
 let idCounter = 0;
 
 $effect(() => {
@@ -245,6 +259,7 @@ async function handleRetry() {
 
 async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 	followTail = true;
+	announcement = '';
 
 	const assistantId = nextId('assistant');
 	const assistantMessage: ChatMessageType = {
@@ -356,6 +371,12 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 			activeController = null;
 		}
 		isStreaming = false;
+		const finished = messages.find((msg) => msg.id === assistantId);
+		if (finished?.status === 'done' && finished.content) {
+			announcement = `gibstradamus replied: ${toAnnouncement(finished.content)}`;
+		} else if (finished?.status === 'stopped') {
+			announcement = 'Reply stopped.';
+		}
 		if (streamedId) {
 			streamingSessions.delete(streamedId);
 			// Refresh the list now so the row stops showing as replying; the
@@ -386,7 +407,7 @@ const pendingReply: ChatMessageType = {
 };
 </script>
 
-<main class="sm-conversation-root" data-phase={isHero ? 'hero' : 'active'}>
+<main id="main" class="sm-conversation-root" data-phase={isHero ? 'hero' : 'active'}>
 	<header
 		class="sm-conversation-root-header"
 		class:sm-conversation-root-header-blank={isHero}
@@ -477,6 +498,7 @@ const pendingReply: ChatMessageType = {
 						</div>
 
 						<Composer
+							bind:this={composer}
 							bind:value={draft}
 							isHero={true}
 							{isStreaming}
@@ -494,7 +516,13 @@ const pendingReply: ChatMessageType = {
 					<div class="sm-chat-view-frame">
 						<div class="sm-chat-view">
 							<div class="sm-chat-view-scroll">
-								<div class="sm-chat-view-column" data-chat-flow="">
+								<div
+									class="sm-chat-view-column"
+									data-chat-flow=""
+									role="region"
+									aria-label="Conversation"
+									aria-busy={isStreaming || replyingElsewhere}
+								>
 									{#each messages as message, index (message.id)}
 										{@const isLast = index === messages.length - 1 && !replyingElsewhere}
 										<ChatMessage
@@ -537,6 +565,7 @@ const pendingReply: ChatMessageType = {
 				>
 					<div class="sm-conversation-root-composer-stack">
 						<Composer
+							bind:this={composer}
 							bind:value={draft}
 							isHero={false}
 							isStreaming={isStreaming || replyingElsewhere}
@@ -551,6 +580,9 @@ const pendingReply: ChatMessageType = {
 				</div>
 			{/if}
 		</div>
+	</div>
+	<div class="sm-chat-accessibility-visually-hidden" role="status" aria-live="polite">
+		{announcement}
 	</div>
 </main>
 

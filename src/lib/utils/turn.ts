@@ -29,6 +29,24 @@ export function thinkingSummary(thinking: string, streaming: boolean): string {
 	return telling ?? lines[0];
 }
 
+const ANNOUNCE_CHARS = 1500;
+
+/**
+ * A reply as plain text for a screen reader's live region: no markdown marks,
+ * code blocks named rather than read out, and long replies cut with a pointer
+ * to the transcript.
+ */
+export function toAnnouncement(markdown: string): string {
+	const withoutCode = markdown.replace(
+		/```[\s\S]*?(```|$)/g,
+		'\nCode block.\n'
+	);
+	const text = plainLines(withoutCode).join(' ');
+	if (text.length <= ANNOUNCE_CHARS) return text;
+	const cut = text.slice(0, ANNOUNCE_CHARS);
+	return `${cut.slice(0, cut.lastIndexOf(' '))}… The rest is in the conversation.`;
+}
+
 /** 0.4s → "1s", 6400ms → "6s", 72000ms → "1m 12s". */
 export function formatDuration(ms: number): string {
 	const total = Math.max(1, Math.round(ms / 1000));

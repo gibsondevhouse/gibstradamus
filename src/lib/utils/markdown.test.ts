@@ -76,3 +76,14 @@ describe('task lists', () => {
 		);
 	});
 });
+
+describe('accessible names', () => {
+	it('names a scrollable table and says links open a new tab', () => {
+		const [table] = splitMarkdownSegments('| a | b |\n| - | - |\n| 1 | 2 |');
+		expect(table.kind === 'html' && table.html).toContain(
+			'tabindex="0" role="region" aria-label="Table"'
+		);
+		const [link] = splitMarkdownSegments('[docs](https://example.com)');
+		expect(link.kind === 'html' && link.html).toContain('(opens in a new tab)');
+	});
+});

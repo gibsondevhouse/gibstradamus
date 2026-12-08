@@ -49,6 +49,7 @@ pnpm gate        # lint, typecheck, test, build: the check command
 11. **A model title never replaces the owner's.** Titles start as the first message, the model may replace that once, and a rename always wins. Enforced by `src/lib/server/sessions.test.ts` and `src/routes/api/sessions/sessions.test.ts`.
 12. **Retry and Regenerate replace the last reply; they never add a turn.** `/api/chat` with `regenerate` deletes the session's last reply and answers the same history again, and refuses when the session does not end in a reply. Enforced by `src/routes/api/chat/server.test.ts`.
 13. **A silent reply ends.** If Ollama sends nothing for `OLLAMA_IDLE_TIMEOUT` seconds the request is aborted and the reply is saved as an error. Enforced by `src/routes/api/chat/server.test.ts`.
+14. **The transcript is not a live region; one announcer is.** A finished reply is spoken once through the polite status region in `ChatView.svelte` (`toAnnouncement`), failures through `role="alert"`, and "Working" once per turn. Never put `aria-live` or `role="log"` on streaming text. Every message has a visually hidden heading, and every control has a name. `toAnnouncement` is enforced by `src/lib/utils/turn.test.ts`; the rest is checked by hand with the keyboard and a screen reader.
 
 ## Decisions already made
 

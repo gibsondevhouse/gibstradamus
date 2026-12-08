@@ -45,6 +45,11 @@ $effect(() => {
 	resizeTextarea();
 });
 
+/** Moves focus to the message box (after navigation, or from the skip link). */
+export function focus() {
+	textareaEl?.focus();
+}
+
 function handleKeydown(event: KeyboardEvent) {
 	if (event.key === 'Enter' && !event.shiftKey && !isComposing) {
 		event.preventDefault();
@@ -80,7 +85,9 @@ function handleModelSelect(event: Event) {
 					bind:value
 					rows={isHero ? 2 : 1}
 					class="sm-conversation-input-bar-input composer-textarea"
-					aria-label={placeholderText}
+					id="composer-input"
+					aria-label="Message"
+					aria-describedby="composer-hint"
 					data-composer-input=""
 					data-composer-composing={isComposing ? '' : undefined}
 					oninput={resizeTextarea}
@@ -88,6 +95,9 @@ function handleModelSelect(event: Event) {
 					oncompositionstart={() => (isComposing = true)}
 					oncompositionend={() => (isComposing = false)}
 				></textarea>
+				<span id="composer-hint" class="sm-chat-accessibility-visually-hidden">
+					Enter sends. Shift and Enter adds a new line.
+				</span>
 				{#if value.length === 0 && !isComposing}
 					<div
 						aria-hidden="true"
@@ -102,7 +112,7 @@ function handleModelSelect(event: Event) {
 
 		<div class="sm-conversation-input-bar-row">
 			<div class="sm-conversation-input-bar-tools">
-				<span class="composer-connection-pill" title={ollamaOk ? 'Ollama connected' : 'Ollama offline'}>
+				<span class="composer-connection-pill" role="status" title={ollamaOk ? 'Ollama connected' : 'Ollama offline'}>
 					<span
 						class="sm-state-dot"
 						data-state={ollamaOk ? 'done' : 'error'}
@@ -141,7 +151,6 @@ function handleModelSelect(event: Event) {
 					type="button"
 					class="sm-conversation-input-bar-primary"
 					aria-label={isStreaming ? 'Stop generating' : 'Send message'}
-					aria-busy={isStreaming}
 					disabled={!isStreaming && !canSend}
 					onclick={handlePrimaryClick}
 				>
@@ -173,6 +182,15 @@ function handleModelSelect(event: Event) {
 
 	.sm-conversation-input-bar-hero .composer-textarea {
 		min-height: 52px;
+	}
+
+	/* The card is the field, so it wears the ring when the keyboard lands in it.
+	   Pointer focus keeps the caret alone, as the design system has it. */
+	:global(html[data-input-modality='keyboard'])
+		.sm-conversation-input-bar-card:has(.composer-textarea:focus-visible) {
+		outline: var(--sm-focus-ring-width) solid
+			var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+		outline-offset: 1px;
 	}
 
 	.composer-connection-pill {
