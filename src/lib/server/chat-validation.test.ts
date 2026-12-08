@@ -9,21 +9,16 @@ import {
 const SESSION = '3f2b8c1e-6a4d-4e2f-9b1a-7c5d3e8f0a12';
 
 describe('validateChatRequest', () => {
-	it('accepts a first message with an optional model', () => {
-		expect(
-			validateChatRequest({
-				message: 'Hello there',
-				model: ' gemma4:e4b-it-qat '
-			})
-		).toEqual({
+	it('accepts a first message', () => {
+		expect(validateChatRequest({ message: 'Hello there' })).toEqual({
 			ok: true,
-			data: {
-				message: 'Hello there',
-				model: 'gemma4:e4b-it-qat',
-				regenerate: false,
-				sessionId: undefined
-			}
+			data: { message: 'Hello there', regenerate: false, sessionId: undefined }
 		});
+	});
+
+	it('ignores a model named by the browser: the owner picks it', () => {
+		const result = validateChatRequest({ message: 'hi', model: 'other' });
+		expect(result.ok && 'model' in result.data).toBe(false);
 	});
 
 	it('accepts a follow-up in an existing session', () => {
@@ -68,13 +63,6 @@ describe('validateChatRequest', () => {
 		expect(validateChatRequest({ message: 'x', regenerate: 'yes' }).ok).toBe(
 			false
 		);
-	});
-
-	it('rejects blank and overlong model names', () => {
-		expect(validateChatRequest({ message: 'hi', model: '  ' }).ok).toBe(false);
-		expect(
-			validateChatRequest({ message: 'hi', model: 'm'.repeat(201) }).ok
-		).toBe(false);
 	});
 });
 

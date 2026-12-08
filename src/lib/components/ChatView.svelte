@@ -2,6 +2,7 @@
 import { tick, untrack } from 'svelte';
 import { appState, streamingSessions } from '#lib/chat/app-state.svelte';
 import { coalesceEvents } from '#lib/chat/batch';
+import { contextUsage } from '#lib/chat/context';
 import { applyStreamEvent, settleStream } from '#lib/chat/reducer';
 import ChatMessage from '#lib/components/ChatMessage.svelte';
 import Composer from '#lib/components/Composer.svelte';
@@ -18,6 +19,7 @@ import { page } from '$app/state';
 
 interface OllamaStatus {
 	ok: boolean;
+	numCtx: number;
 	host: string;
 	defaultModel: string;
 	models: string[];
@@ -38,8 +40,6 @@ let sessionId = $state<string | null>(session?.id ?? null);
 let messages = $state<ChatMessageType[]>(session?.messages ?? []);
 let draft = $state('');
 let isStreaming = $state(false);
-let selectedModel = $state('');
-let models = $state<string[]>([]);
 let ollamaOk = $state(false);
 let ollamaError = $state<string | undefined>(undefined);
 let recheckingHealth = $state(false);
@@ -76,12 +76,6 @@ $effect(() => {
 $effect(() => {
 	ollamaOk = status.ok;
 	ollamaError = status.error;
-	models = status.models;
-	if (!selectedModel) {
-		selectedModel = status.models.includes(status.defaultModel)
-			? status.defaultModel
-			: (status.models[0] ?? status.defaultModel);
-	}
 });
 
 /**
@@ -118,6 +112,7 @@ const summary = $derived<SessionSummary | undefined>(
 		(item) => item.id === sessionId
 	)
 );
+const context = $derived(contextUsage(messages, status.numCtx));
 const isHero = $derived(messages.length === 0 && !replyingElsewhere);
 const narrowWidthStyle = $derived(
 	viewportWidth > 0 && viewportWidth < 744
@@ -184,15 +179,6 @@ async function refreshHealth() {
 		const next = (await res.json()) as OllamaStatus;
 		ollamaOk = next.ok;
 		ollamaError = next.error;
-		models = next.models;
-		if (
-			!selectedModel ||
-			(next.models.length > 0 && !next.models.includes(selectedModel))
-		) {
-			selectedModel = next.models.includes(next.defaultModel)
-				? next.defaultModel
-				: (next.models[0] ?? next.defaultModel);
-		}
 	} catch {
 		ollamaOk = false;
 	} finally {
@@ -220,9 +206,7 @@ async function handleStop() {
 async function requestTitle(id: string) {
 	try {
 		await fetch(`/api/sessions/${id}/title`, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ model: selectedModel })
+			method: 'POST'
 		});
 	} catch {
 		// The first-message title stays.
@@ -318,7 +302,6 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({
 				...('prompt' in turn ? { message: turn.prompt } : { regenerate: true }),
-				model: selectedModel,
 				sessionId: sessionId ?? undefined
 			}),
 			signal: controller.signal
@@ -527,12 +510,10 @@ const pendingReply: ChatMessageType = {
 							bind:value={draft}
 							isHero={true}
 							{isStreaming}
-							{selectedModel}
-							{models}
+							{context}
 							{ollamaOk}
 							onSend={handleSend}
 							onStop={handleStop}
-							onModelChange={(model: string) => (selectedModel = model)}
 						/>
 					</div>
 				</div>
@@ -594,12 +575,10 @@ const pendingReply: ChatMessageType = {
 							bind:value={draft}
 							isHero={false}
 							isStreaming={isStreaming || replyingElsewhere}
-							{selectedModel}
-							{models}
+							{context}
 							{ollamaOk}
 							onSend={handleSend}
 							onStop={handleStop}
-							onModelChange={(model: string) => (selectedModel = model)}
 						/>
 					</div>
 				</div>

@@ -88,7 +88,8 @@ export function describeTurnError(raw: string): TurnError {
 	if (/not installed|model .* not found|pull/i.test(text)) {
 		return {
 			title: 'Model not available',
-			message: 'Pick an installed model in the composer, then retry.',
+			message:
+				'Pull it with Ollama, or set OLLAMA_MODEL to an installed model.',
 			detail: text
 		};
 	}

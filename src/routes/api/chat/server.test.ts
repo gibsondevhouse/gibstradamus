@@ -419,18 +419,24 @@ describe('POST /api/chat', () => {
 		}
 	});
 
-	it('rejects a model that is not installed, saving nothing', async () => {
-		const response = await post({ message: 'Hi', model: 'evil/pull-me' });
+	it('refuses to run when the configured model is not installed, saving nothing', async () => {
+		getOllamaStatus.mockResolvedValue({
+			ok: true,
+			host: '',
+			defaultModel: 'test-model',
+			models: ['some-other-model']
+		});
+		const response = await post({ message: 'Hi' });
 		expect(response.status).toBe(400);
 		expect(chat).not.toHaveBeenCalled();
 		expect(listSessions(db)).toEqual([]);
 	});
 
-	it('accepts another installed model', async () => {
+	it('always runs the configured model, whatever the browser asks for', async () => {
 		chat.mockResolvedValue(ollamaStream([{ done: true }]));
 		await events(await post({ message: 'Hi', model: 'other-model' }));
 		expect(chat).toHaveBeenCalledWith(
-			expect.objectContaining({ model: 'other-model' })
+			expect.objectContaining({ model: 'test-model' })
 		);
 	});
 

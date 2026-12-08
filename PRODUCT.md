@@ -26,7 +26,8 @@ Single-user and local-only by design: no accounts, no cloud, no telemetry, no ho
 
 ## Capabilities and Constraints
 
-- Streaming chat with thinking and reply text, stop, model selection from installed models, markdown and highlighted code.
+- Streaming chat with thinking and reply text, stop, retry and regenerate, markdown and highlighted code.
+- One model, set by the owner in `OLLAMA_MODEL`; the interface offers no model choice and does not name the model. The composer shows how full the context window is as a bar and a percentage.
 - Local-only is enforced in code (loopback `Host` and `Origin` checks, `127.0.0.1` bind); see `AGENTS.md`.
 - Sessions are saved locally and listed in a left sidebar under **Sessions**, with new-session and search controls on that section's header row. A session's title is written by the local model after the first reply, and can be renamed. Search covers titles and message text.
 - Open: anything beyond one person's sessions (sync, sharing, export) is out of scope until the owner asks for it.

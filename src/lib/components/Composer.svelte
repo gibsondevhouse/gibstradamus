@@ -1,31 +1,33 @@
 <script lang="ts">
+import type { ContextUsage } from '#lib/chat/context';
+
 interface Props {
 	value: string;
 	isHero: boolean;
 	isStreaming: boolean;
-	selectedModel: string;
-	models: string[];
+	/** How full the model's context window is after the latest reply. */
+	context: ContextUsage;
 	ollamaOk: boolean;
 	onSend: () => void;
 	onStop: () => void;
-	onModelChange: (model: string) => void;
 }
 
 let {
 	value = $bindable(),
 	isHero,
 	isStreaming,
-	selectedModel,
-	models,
+	context,
 	ollamaOk,
 	onSend,
-	onStop,
-	onModelChange
+	onStop
 }: Props = $props();
 
 let textareaEl = $state<HTMLTextAreaElement | undefined>();
 let isComposing = $state(false);
 
+const contextText = $derived(
+	`${context.label} of context used: ${context.used.toLocaleString('en-US')} of ${context.window.toLocaleString('en-US')} tokens`
+);
 const canSend = $derived(value.trim().length > 0 && !isStreaming);
 const placeholderText = $derived(
 	isHero
@@ -68,11 +70,6 @@ function handlePrimaryClick() {
 	} else if (canSend) {
 		onSend();
 	}
-}
-
-function handleModelSelect(event: Event) {
-	const target = event.currentTarget as HTMLSelectElement;
-	onModelChange(target.value);
 }
 </script>
 
@@ -125,26 +122,27 @@ function handleModelSelect(event: Event) {
 
 			<div class="sm-conversation-input-bar-trailing">
 				<div class="sm-conversation-input-bar-standard-controls">
-					{#if models.length > 1}
-						<select
-							class="sm-conversation-input-bar-select"
-							aria-label="Select Ollama model"
-							value={selectedModel}
-							disabled={isStreaming}
-							onchange={handleModelSelect}
-						>
-							{#each models as model (model)}
-								<option value={model}>{model}</option>
-							{/each}
-						</select>
-					{:else}
-						<span class="composer-model-label" title={selectedModel}>
-							<svg class="sm-icon" width="14" height="14" aria-hidden="true">
-								<use href="#sm-icon-data-outline-regular" />
-							</svg>
-							<span>{selectedModel}</span>
+					<div
+						class="context-meter"
+						data-level={context.level}
+						role="meter"
+						aria-label="Context used"
+						aria-valuemin="0"
+						aria-valuemax="100"
+						aria-valuenow={context.percent}
+						aria-valuetext={contextText}
+						title={contextText}
+					>
+						<span class="sm-conversation-context-meter-bar context-bar" aria-hidden="true">
+							{#if context.used > 0}
+								<span
+									class="sm-conversation-context-meter-segment context-fill"
+									style:width={`${context.percent}%`}
+								></span>
+							{/if}
 						</span>
-					{/if}
+						<span class="context-percent">{context.label}</span>
+					</div>
 				</div>
 
 				<button
@@ -203,14 +201,49 @@ function handleModelSelect(event: Event) {
 		line-height: 20px;
 	}
 
-	.composer-model-label {
+	/* The design system's context meter as an inline readout: its 4px bar and
+	   the trigger's small tabular type. */
+	.context-meter {
 		display: inline-flex;
 		align-items: center;
-		gap: 5px;
+		gap: 8px;
 		padding: 0 6px;
-		color: var(--sm-alias-label-secondary);
+		color: var(--sm-alias-label-tertiary);
 		font-size: 12px;
 		line-height: 20px;
-		font-family: var(--sm-font-family-code);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.context-bar {
+		width: 56px;
+		margin: 0;
+	}
+
+	.context-fill {
+		min-width: 2px;
+		border-radius: 999px;
+		transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.context-percent {
+		min-width: 3ch;
+		text-align: end;
+	}
+
+	/* Nearly full and full say so in the number's ink as well as the bar. */
+	.context-meter[data-level='high'] {
+		color: var(--sm-alias-state-warn-primary);
+		--meter-tint: var(--sm-alias-state-warn-primary);
+	}
+
+	.context-meter[data-level='full'] {
+		color: var(--sm-alias-state-error-primary);
+		--meter-tint: var(--sm-alias-state-error-primary);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.context-fill {
+			transition: none;
+		}
 	}
 </style>

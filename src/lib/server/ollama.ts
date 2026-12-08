@@ -16,6 +16,8 @@ export interface OllamaConfig {
 
 export interface OllamaStatus {
 	ok: boolean;
+	/** The context window every request uses, for the composer's meter. */
+	numCtx: number;
 	host: string;
 	defaultModel: string;
 	models: string[];
@@ -52,13 +54,14 @@ export function createOllamaClient(host?: string): Ollama {
 }
 
 export async function getOllamaStatus(): Promise<OllamaStatus> {
-	const { host, defaultModel } = getOllamaConfig();
+	const { host, defaultModel, numCtx } = getOllamaConfig();
 	try {
 		const client = createOllamaClient(host);
 		const response = await client.list();
 		const models = response.models.map((item) => item.name);
 		return {
 			ok: true,
+			numCtx,
 			host,
 			defaultModel,
 			models
@@ -68,6 +71,7 @@ export async function getOllamaStatus(): Promise<OllamaStatus> {
 			error instanceof Error ? error.message : 'Unable to reach Ollama';
 		return {
 			ok: false,
+			numCtx,
 			host,
 			defaultModel,
 			models: [],

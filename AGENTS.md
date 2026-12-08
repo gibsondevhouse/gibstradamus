@@ -58,6 +58,7 @@ pnpm gate        # lint, typecheck, test, build: the check command
 - Test class A (the gdh-dev testing standard): unit tests on logic, route tests on `/api/chat`, negative tests per boundary; Playwright E2E on the send path is still owed.
 - Biome for lint and format, not ESLint and Prettier.
 - Skill Monger design system, dark only. The sidebar follows its app frame and workspace browser (280px, 56px rail under 1024px, drawer under 768px).
+- One model: the one in `OLLAMA_MODEL`. There is no model picker, and the server ignores any model the browser names. The composer shows how full the context window is (`contextUsage`, a bar and a percentage), not the model's name.
 - Sessions are stored in `node:sqlite` (built in, no dependency), searched with FTS5.
 - Deleting a session asks first, in a dialog.
 - `main` plus tags; no `dev`/`stable` promotion flow, because nothing deploys.

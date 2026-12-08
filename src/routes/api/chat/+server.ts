@@ -85,7 +85,8 @@ export const POST: RequestHandler = async ({ request }) => {
 	}
 
 	const { host, defaultModel, numCtx, idleTimeoutMs } = getOllamaConfig();
-	const model = validated.data.model ?? defaultModel;
+	// One model, chosen by the owner in OLLAMA_MODEL; the browser cannot pick.
+	const model = defaultModel;
 
 	// Only models already installed may run: a request must not make Ollama
 	// pull or load anything the owner did not put there.

@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { isSessionId, readSmallJson } from '#lib/server/chat-validation';
+import { isSessionId } from '#lib/server/chat-validation';
 import { getDatabase } from '#lib/server/db';
 import {
 	createOllamaClient,
@@ -14,7 +14,7 @@ import type { RequestHandler } from './$types';
  * POST asks the local model to name the session from its first turn. It only
  * replaces the provisional first-message title, never one the owner chose.
  */
-export const POST: RequestHandler = async ({ params, request }) => {
+export const POST: RequestHandler = async ({ params }) => {
 	if (!isSessionId(params.id)) {
 		return json({ error: 'That session no longer exists.' }, { status: 404 });
 	}
@@ -32,14 +32,8 @@ export const POST: RequestHandler = async ({ params, request }) => {
 		return json({ title: session.title });
 	}
 
-	const body = (await readSmallJson(request)) as { model?: unknown } | null;
-	const model = body?.model;
-	const { host, defaultModel, numCtx } = getOllamaConfig();
+	const { host, defaultModel: chosen, numCtx } = getOllamaConfig();
 	const status = await getOllamaStatus();
-	const chosen =
-		typeof model === 'string' && status.models.includes(model)
-			? model
-			: defaultModel;
 	if (!status.ok || !status.models.includes(chosen)) {
 		return json({ title: session.title });
 	}

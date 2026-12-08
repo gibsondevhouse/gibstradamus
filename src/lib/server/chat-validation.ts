@@ -8,13 +8,11 @@ export interface ValidatedChatRequest {
 	regenerate: boolean;
 	/** Absent on the first message, which creates the session. */
 	sessionId?: string;
-	model?: string;
 }
 
 /** Whole request body. A full 131072-token window is roughly 500 KB of text. */
 export const MAX_BODY_BYTES = 2 * 1024 * 1024;
 export const MAX_CONTENT_CHARS = 200_000;
-export const MAX_MODEL_CHARS = 200;
 export const MAX_TITLE_INPUT_CHARS = 200;
 /** Small JSON bodies (rename, title): far more than either ever needs. */
 export const MAX_SMALL_BODY_BYTES = 16 * 1024;
@@ -85,19 +83,7 @@ export function validateChatRequest(
 		sessionId = raw.sessionId;
 	}
 
-	let model: string | undefined;
-	if (raw.model !== undefined) {
-		if (
-			typeof raw.model !== 'string' ||
-			raw.model.trim().length === 0 ||
-			raw.model.length > MAX_MODEL_CHARS
-		) {
-			return { ok: false, error: 'model must be a non-empty string when set.' };
-		}
-		model = raw.model.trim();
-	}
-
-	return { ok: true, data: { message, regenerate, sessionId, model } };
+	return { ok: true, data: { message, regenerate, sessionId } };
 }
 
 export function validateRename(body: unknown): Result<{ title: string }> {
