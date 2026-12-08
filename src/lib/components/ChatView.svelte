@@ -1,0 +1,500 @@
+<script lang="ts">
+import { tick } from 'svelte';
+import { appState, streamingSessions } from '#lib/chat/app-state.svelte';
+import { applyStreamEvent, settleStream } from '#lib/chat/reducer';
+import ChatMessage from '#lib/components/ChatMessage.svelte';
+import Composer from '#lib/components/Composer.svelte';
+import type {
+	ChatMessage as ChatMessageType,
+	SessionDetail,
+	SessionSummary
+} from '#lib/types';
+import { readChatStream } from '#lib/utils/stream';
+import { invalidate, replaceState } from '$app/navigation';
+import { page } from '$app/state';
+
+interface OllamaStatus {
+	ok: boolean;
+	host: string;
+	defaultModel: string;
+	models: string[];
+	error?: string;
+}
+
+interface Props {
+	/** The saved session to open, or null for a new, empty one. */
+	session: SessionDetail | null;
+	status: OllamaStatus;
+}
+
+let { session, status }: Props = $props();
+
+// svelte-ignore state_referenced_locally
+let sessionId = $state<string | null>(session?.id ?? null);
+// svelte-ignore state_referenced_locally
+let messages = $state<ChatMessageType[]>(session?.messages ?? []);
+let draft = $state('');
+let isStreaming = $state(false);
+let selectedModel = $state('');
+let models = $state<string[]>([]);
+let ollamaOk = $state(false);
+let ollamaError = $state<string | undefined>(undefined);
+let recheckingHealth = $state(false);
+
+let bodyEl = $state<HTMLElement | undefined>();
+let scrollEl = $state<HTMLElement | undefined>();
+let composerSeatEl = $state<HTMLElement | undefined>();
+
+let viewportWidth = $state(1024);
+let viewportHeight = $state(720);
+let composerHeight = $state(132);
+let followTail = $state(true);
+
+let activeController: AbortController | null = null;
+let idCounter = 0;
+
+$effect(() => {
+	appState.currentSessionId = sessionId;
+});
+
+$effect(() => {
+	ollamaOk = status.ok;
+	ollamaError = status.error;
+	models = status.models;
+	if (!selectedModel) {
+		selectedModel = status.models.includes(status.defaultModel)
+			? status.defaultModel
+			: (status.models[0] ?? status.defaultModel);
+	}
+});
+
+/**
+ * A session can still be replying from an earlier visit (the reply keeps
+ * running on the server when you switch away). Show that, and reload the
+ * saved session until the reply lands.
+ */
+// Only this view's own stream counts: an earlier view of the same session in
+// this tab may still be reading the reply, but it is not on screen.
+const replyingElsewhere = $derived(Boolean(session?.running) && !isStreaming);
+
+$effect(() => {
+	// Take the saved copy whenever the server sends a fresh one, unless this
+	// view is streaming its own reply into the list.
+	const saved = session;
+	if (saved && !isStreaming) {
+		messages = saved.messages;
+	}
+});
+
+$effect(() => {
+	if (!replyingElsewhere) return;
+	const timer = setInterval(() => {
+		void invalidate('app:session');
+	}, 1500);
+	return () => clearInterval(timer);
+});
+
+const summary = $derived<SessionSummary | undefined>(
+	(page.data.sessions as SessionSummary[] | undefined)?.find(
+		(item) => item.id === sessionId
+	)
+);
+const isHero = $derived(messages.length === 0 && !replyingElsewhere);
+const narrowWidthStyle = $derived(
+	viewportWidth > 0 && viewportWidth < 744
+		? `${Math.max(260, viewportWidth - 64)}px`
+		: undefined
+);
+
+function nextId(prefix: string): string {
+	idCounter += 1;
+	return `${prefix}-${Date.now()}-${idCounter}`;
+}
+
+$effect(() => {
+	if (!bodyEl || !scrollEl) return;
+
+	const observer = new ResizeObserver(() => {
+		if (bodyEl) viewportWidth = bodyEl.clientWidth;
+		if (scrollEl) viewportHeight = scrollEl.clientHeight;
+		if (composerSeatEl) composerHeight = composerSeatEl.offsetHeight;
+	});
+
+	observer.observe(bodyEl);
+	observer.observe(scrollEl);
+	if (composerSeatEl) observer.observe(composerSeatEl);
+
+	return () => observer.disconnect();
+});
+
+$effect(() => {
+	// Open a saved session at its latest turn.
+	if (scrollEl && session) {
+		scrollEl.scrollTop = scrollEl.scrollHeight;
+	}
+});
+
+function handleScroll() {
+	if (!scrollEl) return;
+	const distanceFromBottom =
+		scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight;
+	followTail = distanceFromBottom < 48;
+}
+
+async function scrollToBottom() {
+	if (!scrollEl || !followTail) return;
+	await tick();
+	scrollEl.scrollTop = scrollEl.scrollHeight;
+}
+
+async function refreshHealth() {
+	if (recheckingHealth) return;
+	recheckingHealth = true;
+	try {
+		const res = await fetch('/api/health');
+		const next = (await res.json()) as OllamaStatus;
+		ollamaOk = next.ok;
+		ollamaError = next.error;
+		models = next.models;
+		if (
+			!selectedModel ||
+			(next.models.length > 0 && !next.models.includes(selectedModel))
+		) {
+			selectedModel = next.models.includes(next.defaultModel)
+				? next.defaultModel
+				: (next.models[0] ?? next.defaultModel);
+		}
+	} catch {
+		ollamaOk = false;
+	} finally {
+		recheckingHealth = false;
+	}
+}
+
+async function handleStop() {
+	if (activeController) {
+		activeController.abort();
+		return;
+	}
+	// The reply was started by an earlier view; ask the server to end it.
+	if (replyingElsewhere && sessionId) {
+		try {
+			await fetch(`/api/sessions/${sessionId}/stop`, { method: 'POST' });
+		} catch {
+			// The reply finishes on its own; polling picks it up either way.
+		}
+		void invalidate('app:session');
+	}
+}
+
+/** Asks the model to name a brand-new session; best effort, never blocks. */
+async function requestTitle(id: string) {
+	try {
+		await fetch(`/api/sessions/${id}/title`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ model: selectedModel })
+		});
+	} catch {
+		// The first-message title stays.
+	}
+	void invalidate('app:sessions');
+}
+
+async function handleSend() {
+	const prompt = draft.trim();
+	if (!prompt || isStreaming || replyingElsewhere) return;
+
+	draft = '';
+	followTail = true;
+	const isFirstTurn = messages.length === 0;
+
+	const userMessage: ChatMessageType = {
+		id: nextId('user'),
+		role: 'user',
+		content: prompt,
+		createdAt: Date.now(),
+		status: 'done'
+	};
+
+	const assistantId = nextId('assistant');
+	const assistantMessage: ChatMessageType = {
+		id: assistantId,
+		role: 'assistant',
+		content: '',
+		thinking: '',
+		createdAt: Date.now(),
+		status: 'streaming'
+	};
+
+	messages = [...messages, userMessage, assistantMessage];
+	isStreaming = true;
+	await scrollToBottom();
+
+	const controller = new AbortController();
+	activeController = controller;
+	let streamedId: string | null = sessionId;
+
+	try {
+		const response = await fetch('/api/chat', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({
+				message: prompt,
+				model: selectedModel,
+				sessionId: sessionId ?? undefined
+			}),
+			signal: controller.signal
+		});
+
+		if (!response.ok || !response.body) {
+			let errorMessage = `Request failed (${response.status})`;
+			try {
+				const data = (await response.json()) as { error?: string };
+				if (data.error) errorMessage = data.error;
+			} catch {
+				// Keep status fallback.
+			}
+			updateAssistantMessage(assistantId, (msg) => ({
+				...msg,
+				status: 'error',
+				error: errorMessage
+			}));
+			return;
+		}
+
+		for await (const event of readChatStream(response.body)) {
+			if (event.type === 'session') {
+				streamedId = event.session.id;
+				streamingSessions.add(streamedId);
+				if (!sessionId) {
+					// The first message created the session: give it its own URL
+					// without a navigation, so this view and its stream stay put.
+					sessionId = streamedId;
+					replaceState(`/s/${streamedId}`, {});
+				}
+				void invalidate('app:sessions');
+				continue;
+			}
+			if (event.type === 'error') {
+				ollamaOk = !/not reachable/i.test(event.error);
+			}
+			updateAssistantMessage(assistantId, (msg) =>
+				applyStreamEvent(msg, event)
+			);
+			if (event.type === 'thinking' || event.type === 'content') {
+				ollamaOk = true;
+				void scrollToBottom();
+			}
+		}
+
+		// Guard against an abrupt EOF without an explicit done event.
+		updateAssistantMessage(assistantId, (msg) => settleStream(msg));
+	} catch (error) {
+		if (controller.signal.aborted) {
+			updateAssistantMessage(assistantId, (msg) => ({
+				...msg,
+				status: 'stopped',
+				createdAt: Date.now()
+			}));
+		} else {
+			const message =
+				error instanceof Error ? error.message : 'Unable to reach server.';
+			updateAssistantMessage(assistantId, (msg) => ({
+				...msg,
+				status: 'error',
+				error: message
+			}));
+		}
+	} finally {
+		if (activeController === controller) {
+			activeController = null;
+		}
+		isStreaming = false;
+		if (streamedId) {
+			streamingSessions.delete(streamedId);
+			// Refresh the list now so the row stops showing as replying; the
+			// title request refreshes it again when the name arrives.
+			void invalidate('app:sessions');
+			if (isFirstTurn) void requestTitle(streamedId);
+		}
+		await scrollToBottom();
+	}
+}
+
+function updateAssistantMessage(
+	id: string,
+	updater: (current: ChatMessageType) => ChatMessageType
+) {
+	messages = messages.map((msg) => (msg.id === id ? updater(msg) : msg));
+}
+
+const pendingReply: ChatMessageType = {
+	id: 'replying-elsewhere',
+	role: 'assistant',
+	content: '',
+	thinking: '',
+	createdAt: Date.now(),
+	status: 'streaming'
+};
+</script>
+
+<main class="sm-conversation-root" data-phase={isHero ? 'hero' : 'active'}>
+	<header
+		class="sm-conversation-root-header"
+		class:sm-conversation-root-header-blank={isHero}
+	>
+		<div class="sm-conversation-root-title-row">
+			<div class="sm-conversation-root-title-cluster">
+				{#if !isHero}
+					<nav class="sm-conversation-root-crumbs" aria-label="Session">
+						<span class="sm-conversation-root-crumb-seg">
+							<h1 class="sm-conversation-root-crumb sm-conversation-root-crumb-current session-title">
+								{summary?.title ?? session?.title ?? 'New session'}
+							</h1>
+						</span>
+					</nav>
+				{/if}
+			</div>
+
+			<div class="sm-conversation-root-header-utilities">
+				{#if !ollamaOk}
+					<button
+						type="button"
+						class="sm-button sm-button-ghost sm-button-sm"
+						disabled={recheckingHealth}
+						onclick={refreshHealth}
+					>
+						<svg class="sm-icon" width="14" height="14" aria-hidden="true">
+							<use href="#sm-icon-refresh-outline-regular" />
+						</svg>
+						<span>{recheckingHealth ? 'Checking…' : 'Reconnect Ollama'}</span>
+					</button>
+				{/if}
+			</div>
+		</div>
+	</header>
+
+	<div
+		bind:this={bodyEl}
+		class="sm-conversation-root-body"
+		data-conversation-content=""
+		data-conversation-region="chat"
+		data-content-phase={isHero ? 'hero' : 'active'}
+		style:--sm-conversation-column-width={`${viewportWidth}px`}
+		style:--sm-conversation-viewport-width={`${viewportWidth}px`}
+		style:--sm-chat-user-width={narrowWidthStyle}
+	>
+		<div
+			bind:this={scrollEl}
+			class="sm-conversation-root-scroll-body"
+			data-conversation-scroll=""
+			style:--sm-composer-height={`${composerHeight}px`}
+			style:--sm-conversation-viewport-height={`${viewportHeight}px`}
+			onscroll={handleScroll}
+		>
+			{#if isHero}
+				<div
+					bind:this={composerSeatEl}
+					class="sm-conversation-root-composer-seat"
+					data-composer-seat=""
+					data-conversation-region="composer"
+				>
+					<div class="sm-conversation-root-composer-stack sm-conversation-root-composer-hero">
+						<div class="sm-conversation-hero-shell">
+							<div class="sm-conversation-hero-shell-stack">
+								<div class="sm-conversation-hero-shell-headline">
+									<span class="sm-conversation-hero-shell-mark-hitbox">
+										<svg
+											class="sm-icon sm-conversation-hero-shell-mark"
+											width="34"
+											height="34"
+											aria-hidden="true"
+										>
+											<use href="#sm-icon-sparkle-medium" />
+										</svg>
+									</span>
+									<span class="sm-conversation-hero-shell-title-group">
+										<span>gibstradamus</span>
+										<span class="sm-conversation-hero-shell-preview-badge">Local</span>
+									</span>
+								</div>
+								{#if !ollamaOk && ollamaError}
+									<div class="sm-conversation-hero-shell-body">
+										<div class="sm-conversation-input-bar-notice" role="status">
+											Ollama is not reachable at {status.host}: {ollamaError}
+										</div>
+									</div>
+								{/if}
+							</div>
+						</div>
+
+						<Composer
+							bind:value={draft}
+							isHero={true}
+							{isStreaming}
+							{selectedModel}
+							{models}
+							{ollamaOk}
+							onSend={handleSend}
+							onStop={handleStop}
+							onModelChange={(model: string) => (selectedModel = model)}
+						/>
+					</div>
+				</div>
+			{:else}
+				<div class="sm-conversation-root-view-area">
+					<div class="sm-chat-view-frame">
+						<div class="sm-chat-view">
+							<div class="sm-chat-view-scroll">
+								<div class="sm-chat-view-column" data-chat-flow="">
+									{#each messages as message, index (message.id)}
+										<ChatMessage
+											{message}
+											isLatest={index === messages.length - 1 && !replyingElsewhere}
+										/>
+									{/each}
+									{#if replyingElsewhere}
+										<ChatMessage message={pendingReply} isLatest={true} />
+									{/if}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div
+					bind:this={composerSeatEl}
+					class="sm-conversation-root-composer-seat"
+					data-composer-seat=""
+					data-conversation-region="composer"
+				>
+					<div class="sm-conversation-root-composer-stack">
+						<Composer
+							bind:value={draft}
+							isHero={false}
+							isStreaming={isStreaming || replyingElsewhere}
+							{selectedModel}
+							{models}
+							{ollamaOk}
+							onSend={handleSend}
+							onStop={handleStop}
+							onModelChange={(model: string) => (selectedModel = model)}
+						/>
+					</div>
+				</div>
+			{/if}
+		</div>
+	</div>
+</main>
+
+<style>
+	/* The crumb is the page's heading; keep the crumb's own type, not h1's. */
+	.session-title {
+		margin: 0;
+		font: inherit;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+</style>

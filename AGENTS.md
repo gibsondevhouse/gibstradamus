@@ -8,10 +8,13 @@ A single-user, local-only AI chat app. SvelteKit (Svelte 5 runes) and strict Typ
 
 ## Layout
 
-- `src/routes/+page.svelte`: the chat page (transcript, composer, stream loop).
-- `src/routes/api/chat/+server.ts`: validates the request, streams Ollama as NDJSON events.
-- `src/lib/chat/`: pure stream logic (`buildPayload`, `applyStreamEvent`). Keep logic here, not in components, so it can be unit tested.
-- `src/lib/server/`: Ollama config and client, request validation. Server only.
+- `src/routes/+layout.svelte`: the app frame (sidebar, rail, drawer, shortcuts). `+page.svelte` is a new session; `s/[id]/` opens a saved one. Both render `src/lib/components/ChatView.svelte`.
+- `src/lib/components/Sidebar.svelte`: the Sessions list, search, row menu, rename and delete.
+- `src/routes/api/chat/+server.ts`: takes one new message, reads history from the database, streams Ollama as NDJSON events, saves both turns.
+- `src/routes/api/sessions/`: list and search (`GET`), rename (`PATCH`), delete (`DELETE`), model title (`POST [id]/title`), stop a running reply (`POST [id]/stop`).
+- `src/lib/chat/`: pure stream logic (`buildPayload`, `applyStreamEvent`) and shared client state. Keep logic here, not in components, so it can be unit tested.
+- `src/lib/server/`: Ollama config and client, request validation, the SQLite database (`db.ts`, migrations) and session queries (`sessions.ts`). Server only.
+- `.data/`: the local session database (gitignored; `GIBSTRADAMUS_DB` moves it).
 - `src/lib/utils/`: NDJSON parser, markdown pipeline, Shiki, time formatting.
 - `static/design-system/`: vendored copy of Skill Monger from `gdh-dev/apps/desktop/ui/design-system/`. Do not edit it by hand; use its classes.
 - Tests sit next to the code as `*.test.ts` (Vitest, node environment).
@@ -35,19 +38,24 @@ pnpm gate        # lint, typecheck, test, build: the check command
 
 1. **History sent to Ollama has no empty or errored turns.** Enforced by `src/lib/chat/payload.test.ts`.
 2. **Stopping a reply aborts the Ollama request.** Enforced by `src/routes/api/chat/server.test.ts`.
-3. **Every request sets `num_ctx`.** Ollama's default window silently drops long history. Enforced by `src/routes/api/chat/server.test.ts`.
+3. **Every Ollama call sets the same `num_ctx`.** Chat and titles alike; a different window makes Ollama reload the model. Ollama's default window silently drops long history. Enforced by `src/routes/api/chat/server.test.ts`.
 4. **Model output never reaches the DOM unsanitized.** Raw HTML is escaped, links are limited to http, https and mailto, and every `{@html}` carries a comment saying why its content is trusted. Enforced by `src/lib/utils/markdown.test.ts` for the markdown path; check `{@html}` sites by hand.
 5. **One bad stream line does not end a reply.** Enforced by `src/lib/utils/stream.test.ts`.
 6. **Local-only is enforced, not assumed.** There are no accounts, so `src/hooks.server.ts` is the trust boundary: every request must name a loopback `Host` (blocks LAN access and DNS rebinding), and any non-GET with an `Origin` must come from a loopback origin. `pnpm start` binds `127.0.0.1`. Never widen either without a decision record. Enforced by `src/lib/server/boundary.test.ts`.
-7. **`/api/chat` is capped and only runs installed models.** 2 MB body, 500 messages, 200,000 characters per message, and the model must appear in Ollama's list, so a request can never make Ollama pull a model. Enforced by `src/lib/server/chat-validation.test.ts` and `src/routes/api/chat/server.test.ts`.
+7. **Requests are capped and only installed models run.** `/api/chat` takes one message of at most 200,000 characters in a 2 MB body; rename and title bodies are capped at 16 KB; session ids must be UUIDs. The model must appear in Ollama's list, so a request can never make Ollama pull a model. Enforced by `src/lib/server/chat-validation.test.ts`, `src/routes/api/chat/server.test.ts` and `src/routes/api/sessions/sessions.test.ts`.
 8. **CSP stays nonce-based for scripts.** `vite.config.ts` sets `kit.csp`; `'unsafe-inline'` is allowed for styles only (Shiki and the icon sprite emit style attributes), never for scripts. Not enforced by a test: check the `content-security-policy` header with `curl -I` after changing it.
+9. **Every turn is saved, whatever happens.** The user message is saved before Ollama is called; the reply is saved as done, stopped or error when the stream ends, including when Ollama is unreachable. Enforced by `src/routes/api/chat/server.test.ts`.
+10. **Schema changes are new migrations.** Append a step to `MIGRATIONS` in `src/lib/server/db.ts`; never edit a shipped one. All SQL uses placeholders; search input goes through `toFtsQuery`, which quotes every word. Enforced by `src/lib/server/sessions.test.ts`.
+11. **A model title never replaces the owner's.** Titles start as the first message, the model may replace that once, and a rename always wins. Enforced by `src/lib/server/sessions.test.ts` and `src/routes/api/sessions/sessions.test.ts`.
 
 ## Decisions already made
 
 - Local-only, single user. No accounts, no hosting.
 - Test class A (the gdh-dev testing standard): unit tests on logic, route tests on `/api/chat`, negative tests per boundary; Playwright E2E on the send path is still owed.
 - Biome for lint and format, not ESLint and Prettier.
-- Skill Monger design system, dark only.
+- Skill Monger design system, dark only. The sidebar follows its app frame and workspace browser (280px, 56px rail under 1024px, drawer under 768px).
+- Sessions are stored in `node:sqlite` (built in, no dependency), searched with FTS5.
+- Deleting a session asks first, in a dialog.
 - `main` plus tags; no `dev`/`stable` promotion flow, because nothing deploys.
 
 ## Needs my approval first
@@ -57,7 +65,7 @@ pnpm gate        # lint, typecheck, test, build: the check command
 
 ## Secrets
 
-None are needed. `.env` holds only `OLLAMA_HOST`, `OLLAMA_MODEL` and `OLLAMA_NUM_CTX`; it is gitignored, and `.env.example` lists every variable.
+None are needed. `.env` holds only `OLLAMA_HOST`, `OLLAMA_MODEL`, `OLLAMA_NUM_CTX` and `GIBSTRADAMUS_DB`; it is gitignored, and `.env.example` lists every variable.
 
 ## Docs to update with a change
 

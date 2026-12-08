@@ -1,10 +1,21 @@
+import type { DatabaseSync } from 'node:sqlite';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { openDatabase } from '#lib/server/db';
+import {
+	appendMessage,
+	createSession,
+	getSession,
+	listSessions,
+	markRunning,
+	stopSession
+} from '#lib/server/sessions';
 import type { ChatStreamEvent } from '#lib/types';
 import { readChatStream } from '#lib/utils/stream';
 
 const chat = vi.fn();
 const abort = vi.fn();
 const getOllamaStatus = vi.fn();
+let db: DatabaseSync;
 
 vi.mock('#lib/server/ollama', () => ({
 	getOllamaConfig: () => ({
@@ -15,6 +26,11 @@ vi.mock('#lib/server/ollama', () => ({
 	createOllamaClient: () => ({ chat }),
 	getOllamaStatus: () => getOllamaStatus()
 }));
+
+vi.mock('#lib/server/db', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('#lib/server/db')>();
+	return { ...actual, getDatabase: () => db };
+});
 
 const { POST } = await import('./+server');
 
@@ -55,9 +71,11 @@ async function events(response: Response): Promise<ChatStreamEvent[]> {
 	return out;
 }
 
-const hello = { messages: [{ role: 'user', content: 'Hi' }] };
+/** Waits for the stream's finally block, which saves the reply. */
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 beforeEach(() => {
+	db = openDatabase(':memory:');
 	chat.mockReset();
 	abort.mockReset();
 	getOllamaStatus.mockReset();
@@ -70,7 +88,7 @@ beforeEach(() => {
 });
 
 describe('POST /api/chat', () => {
-	it('streams thinking, content and done stats as NDJSON', async () => {
+	it('creates a session on the first message and saves both turns', async () => {
 		chat.mockResolvedValue(
 			ollamaStream([
 				{ message: { thinking: 'Hmm' } },
@@ -85,11 +103,18 @@ describe('POST /api/chat', () => {
 			])
 		);
 
-		const response = await post(hello);
+		const response = await post({ message: 'Hi there\nsecond line' });
 		expect(response.headers.get('Content-Type')).toContain(
 			'application/x-ndjson'
 		);
-		expect(await events(response)).toEqual([
+		const streamed = await events(response);
+		await settle();
+
+		const first = streamed[0];
+		expect(first.type).toBe('session');
+		if (first.type !== 'session') return;
+		expect(first.session).toMatchObject({ title: 'Hi there', running: true });
+		expect(streamed.slice(1)).toEqual([
 			{ type: 'thinking', delta: 'Hmm' },
 			{ type: 'content', delta: 'Hello' },
 			{
@@ -102,86 +127,216 @@ describe('POST /api/chat', () => {
 				}
 			}
 		]);
+
+		const saved = getSession(db, first.session.id);
+		expect(saved?.running).toBe(false);
+		expect(saved?.messages).toMatchObject([
+			{ role: 'user', content: 'Hi there\nsecond line', status: 'done' },
+			{
+				id: first.assistantMessageId,
+				role: 'assistant',
+				content: 'Hello',
+				thinking: 'Hmm',
+				status: 'done',
+				stats: { evalTokens: 5 }
+			}
+		]);
 	});
 
-	it('sends the configured context window to Ollama', async () => {
+	it('sends the saved history, minus failed replies, with num_ctx', async () => {
+		const session = createSession(db, 'Q1');
+		appendMessage(db, session.id, {
+			role: 'user',
+			content: 'Q1',
+			status: 'done'
+		});
+		appendMessage(db, session.id, {
+			role: 'assistant',
+			content: 'A1',
+			status: 'done'
+		});
+		appendMessage(db, session.id, {
+			role: 'user',
+			content: 'Q2',
+			status: 'done'
+		});
+		appendMessage(db, session.id, {
+			role: 'assistant',
+			content: '',
+			status: 'error',
+			error: 'boom'
+		});
 		chat.mockResolvedValue(ollamaStream([{ done: true }]));
-		await events(await post(hello));
+
+		await events(await post({ message: 'Q3', sessionId: session.id }));
+
 		expect(chat).toHaveBeenCalledWith(
-			expect.objectContaining({ options: { num_ctx: 65536 } })
+			expect.objectContaining({
+				model: 'test-model',
+				options: { num_ctx: 65536 },
+				messages: [
+					{ role: 'user', content: 'Q1' },
+					{ role: 'assistant', content: 'A1' },
+					{ role: 'user', content: 'Q2' },
+					{ role: 'user', content: 'Q3' }
+				]
+			})
 		);
 	});
 
-	it('turns a mid-stream failure into an error event after the text so far', async () => {
+	it('saves a mid-stream failure as an error reply with the text so far', async () => {
 		chat.mockResolvedValue(
 			ollamaStream(
 				[{ message: { content: 'Par' } }],
 				new Error('model crashed')
 			)
 		);
-		expect(await events(await post(hello))).toEqual([
+		const streamed = await events(await post({ message: 'Hi' }));
+		await settle();
+
+		expect(streamed.slice(1)).toEqual([
 			{ type: 'content', delta: 'Par' },
 			{ type: 'error', error: 'model crashed' }
 		]);
+		const [session] = listSessions(db);
+		expect(getSession(db, session.id)?.messages[1]).toMatchObject({
+			status: 'error',
+			content: 'Par',
+			error: 'model crashed'
+		});
 	});
 
-	it('aborts the Ollama stream when the client cancels', async () => {
-		chat.mockResolvedValue(
-			ollamaStream([
-				{ message: { content: 'a' } },
-				{ message: { content: 'b' } }
-			])
-		);
-		const response = await post(hello);
-		await response.body?.cancel();
+	it('saves a stopped reply when the client cancels, and aborts Ollama', async () => {
+		let release: () => void = () => {};
+		const gate = new Promise<void>((resolve) => {
+			release = resolve;
+		});
+		chat.mockResolvedValue({
+			abort,
+			async *[Symbol.asyncIterator]() {
+				yield { message: { content: 'Half' } };
+				await gate;
+				yield { message: { content: ' more' } };
+			}
+		});
+
+		const response = await post({ message: 'Hi' });
+		const reader = response.body?.getReader();
+		await reader?.read(); // session
+		await reader?.read(); // first content
+		await reader?.cancel();
+		release();
+		await settle();
+		await settle();
+
 		expect(abort).toHaveBeenCalled();
+		const [session] = listSessions(db);
+		expect(session.running).toBe(false);
+		expect(getSession(db, session.id)?.messages[1]).toMatchObject({
+			status: 'stopped',
+			content: 'Half'
+		});
 	});
 
-	it('returns 502 when Ollama cannot be reached', async () => {
-		chat.mockRejectedValue(new Error('connect ECONNREFUSED'));
-		const response = await post(hello);
-		expect(response.status).toBe(502);
+	it('stops a reply from another view through stopSession', async () => {
+		let release: () => void = () => {};
+		const gate = new Promise<void>((resolve) => {
+			release = resolve;
+		});
+		chat.mockResolvedValue({
+			abort: () => {
+				abort();
+				release();
+			},
+			async *[Symbol.asyncIterator]() {
+				yield { message: { content: 'Partial' } };
+				await gate;
+				yield { message: { content: ' ignored' } };
+			}
+		});
+
+		const response = await post({ message: 'Hi' });
+		const reader = response.body?.getReader();
+		await reader?.read(); // session
+		await reader?.read(); // first content
+		const [session] = listSessions(db);
+		expect(stopSession(session.id)).toBe(true);
+		while (!(await reader?.read())?.done) {
+			// drain until the server closes the stream
+		}
+		await settle();
+
+		expect(abort).toHaveBeenCalled();
+		expect(stopSession(session.id)).toBe(false);
+		expect(getSession(db, session.id)?.messages[1]).toMatchObject({
+			status: 'stopped',
+			content: 'Partial'
+		});
 	});
 
-	it('rejects invalid JSON and empty content with 400 before calling Ollama', async () => {
-		expect((await post('{nope')).status).toBe(400);
-		expect(
-			(await post({ messages: [{ role: 'assistant', content: '' }] })).status
-		).toBe(400);
-		expect(chat).not.toHaveBeenCalled();
-	});
-
-	it('rejects a model that is not installed, without calling chat', async () => {
-		const response = await post({ ...hello, model: 'evil/pull-me' });
-		expect(response.status).toBe(400);
-		expect(chat).not.toHaveBeenCalled();
-	});
-
-	it('accepts another installed model', async () => {
-		chat.mockResolvedValue(ollamaStream([{ done: true }]));
-		await events(await post({ ...hello, model: 'other-model' }));
-		expect(chat).toHaveBeenCalledWith(
-			expect.objectContaining({ model: 'other-model' })
-		);
-	});
-
-	it('returns 502 when Ollama cannot list models', async () => {
+	it('keeps the message and records the failure when Ollama is unreachable', async () => {
 		getOllamaStatus.mockResolvedValue({
 			ok: false,
 			host: '',
 			defaultModel: 'test-model',
 			models: []
 		});
-		expect((await post(hello)).status).toBe(502);
+		const streamed = await events(await post({ message: 'Hi' }));
+		await settle();
+
+		expect(streamed.map((event) => event.type)).toEqual(['session', 'error']);
 		expect(chat).not.toHaveBeenCalled();
+		const [session] = listSessions(db);
+		expect(getSession(db, session.id)?.messages.map((m) => m.status)).toEqual([
+			'done',
+			'error'
+		]);
+	});
+
+	it('returns 404 for a session that does not exist', async () => {
+		const response = await post({
+			message: 'Hi',
+			sessionId: '3f2b8c1e-6a4d-4e2f-9b1a-7c5d3e8f0a12'
+		});
+		expect(response.status).toBe(404);
+	});
+
+	it('returns 409 while the session is still replying', async () => {
+		const session = createSession(db, 'busy');
+		markRunning(session.id, true);
+		try {
+			const response = await post({ message: 'Hi', sessionId: session.id });
+			expect(response.status).toBe(409);
+		} finally {
+			markRunning(session.id, false);
+		}
+	});
+
+	it('rejects a model that is not installed, saving nothing', async () => {
+		const response = await post({ message: 'Hi', model: 'evil/pull-me' });
+		expect(response.status).toBe(400);
+		expect(chat).not.toHaveBeenCalled();
+		expect(listSessions(db)).toEqual([]);
+	});
+
+	it('accepts another installed model', async () => {
+		chat.mockResolvedValue(ollamaStream([{ done: true }]));
+		await events(await post({ message: 'Hi', model: 'other-model' }));
+		expect(chat).toHaveBeenCalledWith(
+			expect.objectContaining({ model: 'other-model' })
+		);
 	});
 
 	it('rejects a body over the size cap with 413', async () => {
 		const huge = 'x'.repeat(2 * 1024 * 1024 + 1);
-		const response = await post({
-			messages: [{ role: 'user', content: huge }]
-		});
+		const response = await post({ message: huge });
 		expect(response.status).toBe(413);
+		expect(chat).not.toHaveBeenCalled();
+	});
+
+	it('rejects invalid JSON and empty messages with 400 before calling Ollama', async () => {
+		expect((await post('{nope')).status).toBe(400);
+		expect((await post({ message: '  ' })).status).toBe(400);
 		expect(chat).not.toHaveBeenCalled();
 	});
 });

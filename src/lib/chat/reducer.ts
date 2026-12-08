@@ -7,6 +7,9 @@ export function applyStreamEvent(
 	now: number = Date.now()
 ): ChatMessage {
 	switch (event.type) {
+		case 'session':
+			// Names the saved session; the message itself is unchanged.
+			return msg;
 		case 'thinking':
 			return { ...msg, thinking: (msg.thinking ?? '') + event.delta };
 		case 'content':

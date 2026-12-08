@@ -1,73 +1,84 @@
 import { describe, expect, it } from 'vitest';
 import {
+	isSessionId,
 	MAX_CONTENT_CHARS,
-	MAX_MESSAGES,
-	validateChatRequest
+	validateChatRequest,
+	validateRename
 } from './chat-validation';
 
-describe('validateChatRequest', () => {
-	it('accepts valid messages and optional model', () => {
-		const result = validateChatRequest({
-			model: ' gemma4:e4b-it-qat ',
-			messages: [{ role: 'user', content: 'Hello there' }]
-		});
+const SESSION = '3f2b8c1e-6a4d-4e2f-9b1a-7c5d3e8f0a12';
 
-		expect(result).toEqual({
+describe('validateChatRequest', () => {
+	it('accepts a first message with an optional model', () => {
+		expect(
+			validateChatRequest({
+				message: 'Hello there',
+				model: ' gemma4:e4b-it-qat '
+			})
+		).toEqual({
 			ok: true,
 			data: {
+				message: 'Hello there',
 				model: 'gemma4:e4b-it-qat',
-				messages: [{ role: 'user', content: 'Hello there' }]
+				sessionId: undefined
 			}
 		});
 	});
 
-	it('rejects empty messages arrays', () => {
-		const result = validateChatRequest({ messages: [] });
-		expect(result.ok).toBe(false);
+	it('accepts a follow-up in an existing session', () => {
+		const result = validateChatRequest({ message: 'More', sessionId: SESSION });
+		expect(result).toMatchObject({ ok: true, data: { sessionId: SESSION } });
 	});
 
-	it('rejects unsupported roles', () => {
-		const result = validateChatRequest({
-			messages: [{ role: 'tool', content: 'output' }]
-		});
-		expect(result.ok).toBe(false);
-	});
-
-	it('rejects whitespace-only message content', () => {
-		const result = validateChatRequest({
-			messages: [{ role: 'user', content: '   ' }]
-		});
-		expect(result.ok).toBe(false);
-	});
-
-	it('rejects blank model string', () => {
-		const result = validateChatRequest({
-			model: '  ',
-			messages: [{ role: 'user', content: 'hi' }]
-		});
-		expect(result.ok).toBe(false);
-	});
-
-	it('rejects more messages than the cap', () => {
-		const messages = Array.from({ length: MAX_MESSAGES + 1 }, () => ({
-			role: 'user',
-			content: 'hi'
-		}));
-		expect(validateChatRequest({ messages }).ok).toBe(false);
+	it('rejects empty or whitespace-only messages', () => {
+		expect(validateChatRequest({ message: '   ' }).ok).toBe(false);
+		expect(validateChatRequest({}).ok).toBe(false);
+		expect(validateChatRequest([]).ok).toBe(false);
 	});
 
 	it('rejects a message over the length cap', () => {
 		const result = validateChatRequest({
-			messages: [{ role: 'user', content: 'x'.repeat(MAX_CONTENT_CHARS + 1) }]
+			message: 'x'.repeat(MAX_CONTENT_CHARS + 1)
 		});
 		expect(result.ok).toBe(false);
 	});
 
-	it('rejects an overlong model name', () => {
-		const result = validateChatRequest({
-			model: 'm'.repeat(201),
-			messages: [{ role: 'user', content: 'hi' }]
+	it('rejects a malformed session id, so it never reaches a query', () => {
+		expect(
+			validateChatRequest({ message: 'hi', sessionId: "x' OR 1=1 --" }).ok
+		).toBe(false);
+		expect(validateChatRequest({ message: 'hi', sessionId: 42 }).ok).toBe(
+			false
+		);
+	});
+
+	it('rejects blank and overlong model names', () => {
+		expect(validateChatRequest({ message: 'hi', model: '  ' }).ok).toBe(false);
+		expect(
+			validateChatRequest({ message: 'hi', model: 'm'.repeat(201) }).ok
+		).toBe(false);
+	});
+});
+
+describe('validateRename', () => {
+	it('trims a valid name', () => {
+		expect(validateRename({ title: '  Trip plan  ' })).toEqual({
+			ok: true,
+			data: { title: 'Trip plan' }
 		});
-		expect(result.ok).toBe(false);
+	});
+
+	it('rejects empty and overlong names', () => {
+		expect(validateRename({ title: ' ' }).ok).toBe(false);
+		expect(validateRename({ title: 'x'.repeat(201) }).ok).toBe(false);
+		expect(validateRename(null).ok).toBe(false);
+	});
+});
+
+describe('isSessionId', () => {
+	it('accepts only lowercase UUIDs', () => {
+		expect(isSessionId(SESSION)).toBe(true);
+		expect(isSessionId(SESSION.toUpperCase())).toBe(false);
+		expect(isSessionId('../etc')).toBe(false);
 	});
 });
