@@ -1,0 +1,201 @@
+/* Ported from deepseek-harness/packages/client/ui-approval/src/client/ApprovalPanel.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-approval-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px calc(var(--sm-composer-side-clearance) + 16px) 12px;
+}
+
+.sm-approval-panel-card {
+  overflow: hidden;
+  width: 100%;
+  max-width: var(--sm-chat-content-width);
+  border: 1px solid var(--sm-alias-state-warn-secondary);
+  border-radius: var(--sm-radius-xl);
+  background: var(--sm-specific-input-major);
+  box-shadow: var(--sm-shadow-lv2);
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+}
+
+.sm-approval-panel-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--sm-alias-state-warn-tertiary);
+  color: var(--sm-alias-state-warn-primary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.sm-approval-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  max-height: var(--sm-composer-text-max-height);
+  overflow-y: auto;
+  padding: 12px 16px 0;
+}
+
+.sm-approval-panel-headline {
+  color: var(--sm-alias-label-primary);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.sm-approval-panel-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.sm-approval-panel-warning-trigger {
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.sm-approval-panel-warning-tag { gap: 4px; }
+
+/* The tag supplies the fill; keep its larger button hit target transparent. */
+.sm-approval-panel-heading .sm-approval-panel-warning-trigger:active:not(:disabled) { background: transparent; }
+
+@media (hover: hover) {
+  .sm-approval-panel-heading .sm-approval-panel-warning-trigger:hover:not(:disabled) { background: transparent; }
+  .sm-approval-panel-warning-trigger:hover:not(:disabled) .sm-approval-panel-warning-tag {
+    background: color-mix(in srgb, var(--sm-alias-state-warn-primary) 18%, transparent);
+  }
+}
+
+.sm-approval-panel-warning-trigger:active:not(:disabled) .sm-approval-panel-warning-tag {
+  background: color-mix(in srgb, var(--sm-alias-state-warn-primary) 22%, transparent);
+}
+
+.sm-approval-panel-warning-popover {
+  --sm-warning-window-top: max(12px, var(--sm-frame-overlay-top, 12px));
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  border: 0;
+  box-shadow: var(--sm-elevation-panel);
+  position: fixed;
+  position-area: none;
+  top: var(--sm-warning-window-top);
+  bottom: max(12px, calc(anchor(top) + 8px));
+  left: 12px;
+  right: max(12px, anchor(right));
+  align-self: end;
+  justify-self: end;
+  margin: 0;
+  position-try-fallbacks: --sm-warning-wide-above, --sm-warning-below, --sm-warning-wide-below, --sm-warning-window, --sm-warning-wide-window;
+  z-index: 1100;
+  box-sizing: border-box;
+  width: 420px;
+  max-width: calc(100% - 24px);
+  height: fit-content;
+  max-height: calc(100% - 12px - var(--sm-warning-window-top));
+  overflow-y: auto;
+  padding: 24px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+@position-try --sm-warning-wide-above {
+  right: 12px;
+  justify-self: safe end;
+}
+
+@position-try --sm-warning-below {
+  top: max(var(--sm-warning-window-top), calc(anchor(bottom) + 8px));
+  bottom: 12px;
+  align-self: start;
+}
+
+@position-try --sm-warning-wide-below {
+  top: max(var(--sm-warning-window-top), calc(anchor(bottom) + 8px));
+  bottom: 12px;
+  right: 12px;
+  align-self: start;
+  justify-self: safe end;
+}
+
+@position-try --sm-warning-window {
+  top: var(--sm-warning-window-top);
+  bottom: 12px;
+  align-self: safe start;
+}
+
+@position-try --sm-warning-wide-window {
+  top: var(--sm-warning-window-top);
+  bottom: 12px;
+  right: 12px;
+  align-self: safe start;
+  justify-self: safe end;
+}
+
+.sm-approval-panel-warning-popover p { margin: 16px 0 0; }
+
+.sm-approval-panel-warning-popover p + p:last-child {
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+  padding-top: 16px;
+  color: var(--sm-alias-label-primary);
+  font-weight: 500;
+}
+
+.sm-approval-panel-warning-title {
+  margin: 0;
+  color: var(--sm-alias-label-primary);
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.sm-approval-panel-command {
+  color: var(--sm-alias-label-tertiary);
+  font-family: var(--sm-font-family-code);
+  font-size: 13px;
+  line-height: 20px;
+  word-break: break-all;
+}
+
+.sm-approval-panel-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+@media (hover: hover) {
+  .sm-approval-panel-reject:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover-danger);
+    color: var(--sm-alias-state-error-primary);
+    --sm-button-outline-color: transparent;
+  }
+}
+
+.sm-approval-panel-subject {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sm-alias-label-primary);
+  font-size: 16px;
+}
+
+.sm-approval-panel-subject img {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.sm-approval-panel-description {
+  margin: 0;
+  color: var(--sm-alias-label-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-approval-panel-with-subject .sm-approval-panel-body { text-align: left; }
+.sm-approval-panel-with-subject .sm-approval-panel-action-row { flex-wrap: wrap; }

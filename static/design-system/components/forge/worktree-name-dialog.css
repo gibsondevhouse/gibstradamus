@@ -1,0 +1,54 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/WorktreeNameDialog.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Naming dialog of a worktree branch: the Modal body's field, its message line, and the footer's left action. */
+
+.sm-forge-worktree-name-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sm-forge-worktree-name-dialog-label {
+  color: var(--sm-alias-label-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-forge-worktree-name-dialog-field {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.sm-forge-worktree-name-dialog-field input {
+  font-family: var(--sm-font-family-code);
+  font-size: 13px;
+}
+
+.sm-forge-worktree-name-dialog-field.sm-forge-worktree-name-dialog-invalid,
+.sm-forge-worktree-name-dialog-field.sm-forge-worktree-name-dialog-invalid:focus-within {
+  border-color: var(--sm-alias-state-error-primary);
+}
+
+/* Reserves two lines, so a longer reason replacing the hint does not move the footer. */
+.sm-forge-worktree-name-dialog-message {
+  min-height: 36px;
+  margin: 0;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.sm-forge-worktree-name-dialog-error {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-forge-worktree-name-dialog-auto {
+  margin-right: auto;
+}
+
+@media (pointer: coarse) {
+  .sm-forge-worktree-name-dialog-field input {
+    font-size: 16px;
+  }
+}

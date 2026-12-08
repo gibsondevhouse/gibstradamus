@@ -1,0 +1,285 @@
+/* Ported from deepseek-harness/packages/client/remote-connection/src/client/RemoteConnectionSection.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-remote-connection-section-settings,
+.sm-remote-connection-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-remote-connection-section {
+  container-type: inline-size;
+  gap: 12px;
+}
+
+.sm-remote-connection-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sm-remote-connection-section-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sm-remote-connection-section-method-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+.sm-remote-connection-section-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-remote-connection-section-intro {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-remote-connection-section > .sm-remote-connection-section-intro + .sm-remote-connection-section-card {
+  margin-block-start: 12px;
+}
+
+.sm-remote-connection-section-description,
+.sm-remote-connection-section-qr-details,
+.sm-remote-connection-section-notice,
+.sm-remote-connection-section-warning,
+.sm-remote-connection-section-error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.sm-remote-connection-section-description,
+.sm-remote-connection-section-qr-details {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-remote-connection-section-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 0.5px solid var(--sm-alias-settings-card-stroke);
+  border-radius: var(--sm-radius-xl);
+  background: var(--sm-alias-settings-card-fill);
+}
+
+.sm-remote-connection-section-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sm-remote-connection-section-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+
+.sm-remote-connection-section-qr {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--sm-radius-md);
+}
+
+.sm-remote-connection-section-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+}
+
+.sm-remote-connection-section-placeholder {
+  /* Reserve the countdown and warning height while replacing the QR. */
+  visibility: hidden;
+}
+
+.sm-remote-connection-section-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+.sm-remote-connection-section-card-actions > button,
+.sm-remote-connection-section-link-row > button,
+.sm-remote-connection-section-actions > button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.sm-remote-connection-section-link-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sm-remote-connection-section-link-preview {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  box-sizing: border-box;
+  height: 28px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 10px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: var(--sm-radius-sm);
+}
+
+.sm-remote-connection-section-link-url {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--sm-font-family-code);
+  font-size: 13px;
+  line-height: 20px;
+  mask-image: linear-gradient(to right, var(--sm-alias-label-primary) 55%, transparent 98%);
+}
+
+.sm-remote-connection-section-qr-details {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-block-end: 16px;
+}
+
+.sm-remote-connection-section-countdown {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sm-remote-connection-section-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sm-remote-connection-section-caution {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border: 0.5px solid color-mix(in srgb, var(--sm-alias-state-warn-primary) 40%, transparent);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-state-warn-tertiary);
+}
+
+.sm-remote-connection-section-caution-icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+  color: var(--sm-alias-state-warn-primary);
+}
+
+.sm-remote-connection-section-caution-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sm-remote-connection-section-warning-list {
+  padding-inline-start: 1.5em;
+  list-style-type: decimal;
+}
+
+.sm-remote-connection-section-caution-title {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.sm-remote-connection-section-error {
+  padding: 10px 12px;
+  border-radius: var(--sm-radius-md);
+  background: color-mix(in srgb, var(--sm-alias-state-error-primary) 10%, transparent);
+}
+
+.sm-remote-connection-section-loading,
+.sm-remote-connection-section-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sm-remote-connection-section-loading {
+  min-height: 160px;
+}
+
+.sm-remote-connection-section-progress {
+  min-height: 32px;
+}
+
+@container (max-width: 480px) {
+  .sm-remote-connection-section-card-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .sm-remote-connection-section-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  .sm-remote-connection-section-card-actions > button {
+    width: 100%;
+  }
+
+  .sm-remote-connection-section-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sm-remote-connection-section-actions > button {
+    width: 100%;
+  }
+
+  .sm-remote-connection-section-link-row {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sm-remote-connection-section-link-preview {
+    flex: auto;
+  }
+}

@@ -1,0 +1,13 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-terminal/src/client/TerminalGuide.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-sidebar-terminal-terminal-guide-entry { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 14px 20px; overflow: hidden; border: 0.5px solid var(--sm-alias-border-l3); border-radius: var(--sm-guide-entry-radius); background: var(--sm-alias-bg-layer-1); }
+.sm-sidebar-terminal-terminal-guide-main { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.sm-sidebar-terminal-terminal-guide-main:focus-visible { outline-offset: -2px; }
+.sm-sidebar-terminal-terminal-guide-icon { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; color: var(--sm-alias-label-secondary); pointer-events: none; }
+.sm-sidebar-terminal-terminal-guide-text { position: relative; flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; pointer-events: none; }
+.sm-sidebar-terminal-terminal-guide-title-row { display: flex; align-items: center; min-width: 0; gap: 4px; }
+.sm-sidebar-terminal-terminal-guide-title { overflow: hidden; color: var(--sm-alias-label-primary); font-size: 14px; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; }
+.sm-sidebar-terminal-terminal-guide-description { overflow: hidden; color: var(--sm-alias-label-tertiary); font-size: 11px; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; }
+.sm-sidebar-terminal-terminal-guide-trigger { flex: none; height: 20px; width: 20px; padding: 0; border-radius: 4px; }
+.sm-sidebar-terminal-terminal-guide-trigger svg { width: 14px; height: 14px; color: var(--sm-alias-label-tertiary); }
+.sm-sidebar-terminal-terminal-guide-menu { display: flex; flex: none; pointer-events: auto; }
+.sm-sidebar-terminal-terminal-guide-shortcut { position: relative; pointer-events: none; }

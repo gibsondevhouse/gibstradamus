@@ -1,0 +1,49 @@
+/* Ported from deepseek-harness/packages/client/ui-context-menu/src/client/Button.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* List-row action (`size: 'row'`): compensated margins keep the 24px target
+   centered on a 16px layout footprint, so the glyph sits where the row's
+   other compact icons do. */
+.sm-context-menu-button-row {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: -4px;
+  border: none;
+  border-radius: var(--sm-radius-xs);
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-context-menu-button-row > svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Keep the focus ring on the compact outline. */
+.sm-context-menu-button-row:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .sm-context-menu-button-row:hover {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+/* Compact toolbar control (`size: 'sm'`): the primitive's 28px compact button
+   made square for the glyph alone. */
+.sm-context-menu-button-toolbar {
+  flex: none;
+  width: 28px;
+  padding: 0;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-context-menu-button-toolbar svg {
+  width: 15px;
+  height: 15px;
+}

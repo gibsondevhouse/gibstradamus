@@ -1,0 +1,11 @@
+/* Ported from deepseek-harness/packages/client/ui-theme/src/styles/onboarding.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Onboarding palette and themed materials; card geometry and animation belong to the feature. */
+:root {
+  --sm-alias-onboarding-accent: var(--sm-alias-brand-accent);
+  --sm-gradient-onboarding-violet-stops: #2a2fb6 33.102%, #8b76f6 50.954%, #c5c0ff 85.326%, #2a2fb6;
+  --sm-gradient-onboarding-blue-stops: #3964fe 18.75%, #398efe 51.78%, #6dccff 86.252%, #3964fe;
+  --sm-gradient-onboarding-cyan-stops: #0293b4 21.154%, #2dc8eb 50.954%, #aff0ff 85.326%, #0293b4;
+  --sm-alias-onboarding-card-fill: color-mix(in srgb, var(--sm-static-neutral-bluish-850) 80%, transparent);
+  --sm-alias-onboarding-secondary-fill: rgb(72, 73, 76);
+  --sm-alias-onboarding-checkbox-border: var(--sm-alias-border-l2);
+}

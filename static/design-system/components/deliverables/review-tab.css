@@ -1,0 +1,28 @@
+/* Ported from deepseek-harness/packages/client/ui-deliverables/src/client/ReviewTab.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/** Review tab sizing, file selector, and file action controls. */
+.sm-deliverables-review-tab { height: 100%; }
+.sm-deliverables-review-tab-selector { flex: 0 1 auto; min-width: 0; }
+.sm-deliverables-review-tab-selector-label { flex: 1 1 auto; min-width: 0; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.sm-deliverables-review-tab-selector-button { display: inline-flex; gap: 4px; align-items: center; box-sizing: border-box; max-width: 100%; height: 28px; padding: 0 6px 0 8px; border: 0; border-radius: var(--sm-radius-sm); background: transparent; color: var(--sm-alias-label-primary); cursor: pointer; font: inherit; font-size: 12px; line-height: 20px; }
+.sm-deliverables-review-tab-selector-button[aria-expanded='true'] { background: var(--sm-alias-interactive-bg-hover); }
+
+@media (hover: hover) {
+  .sm-deliverables-review-tab-selector-button:hover { background: var(--sm-alias-interactive-bg-hover); }
+}
+.sm-deliverables-review-tab-selector-button svg { display: block; flex: none; }
+.sm-deliverables-review-tab-item { display: flex; gap: 12px; align-items: center; justify-content: space-between; min-width: 0; }
+.sm-deliverables-review-tab-item-path { min-width: 0; overflow: hidden; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.sm-deliverables-review-tab-item-counts, .sm-deliverables-review-tab-counts { display: inline-flex; flex: none; gap: 6px; align-items: center; font-family: var(--sm-font-family-code); font-size: 12px; line-height: 20px; color: var(--sm-alias-label-tertiary); }
+.sm-deliverables-review-tab-counts { min-width: 0; margin-right: auto; }
+.sm-deliverables-review-tab-added { color: var(--sm-alias-state-success-primary); }
+.sm-deliverables-review-tab-deleted { color: var(--sm-alias-state-error-primary); }
+.sm-deliverables-review-tab-label { color: var(--sm-alias-label-tertiary); }
+.sm-deliverables-review-tab-tools { display: inline-flex; flex: none; gap: 2px; align-items: center; margin-left: auto; }
+.sm-deliverables-review-tab-tool { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 6px; border: 0; border-radius: var(--sm-radius-sm); background: transparent; color: var(--sm-alias-label-secondary); cursor: pointer; }
+.sm-deliverables-review-tab-tool svg { width: 15px; height: 15px; }
+@media (hover: hover) {
+  .sm-deliverables-review-tab-tool:hover:not(:disabled) { color: var(--sm-alias-label-primary); background: var(--sm-alias-interactive-bg-hover); }
+}
+.sm-deliverables-review-tab-tool[aria-pressed='true'] .sm-deliverables-review-tab-compare-icon { transform: rotate(90deg); }
+.sm-deliverables-review-tab-tool:disabled { cursor: progress; }
+.sm-deliverables-review-tab-tool[data-error] { color: var(--sm-alias-state-error-primary); }

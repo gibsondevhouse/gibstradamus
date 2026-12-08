@@ -1,0 +1,68 @@
+/* Ported from deepseek-harness/packages/client/ui-tool/src/client/tool/components/AskQuestionCard.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-tool-ask-question-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 360px;
+  margin: 4px 0 4px 4px;
+  padding: 16px 20px;
+  overflow-y: auto;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-bg-base);
+}
+
+.sm-tool-ask-question-card-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sm-tool-ask-question-card-question,
+.sm-tool-ask-question-card-answer {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--sm-content-font-size, 14px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-tool-ask-question-card-question {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-tool-ask-question-card-answer {
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-tool-ask-question-card-answer-line {
+  display: block;
+}
+
+.sm-tool-ask-question-card-skipped {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-tool-ask-question-card-verdict {
+  margin: 0;
+  color: var(--sm-alias-label-primary);
+  font-size: var(--sm-content-font-size, 14px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-tool-ask-question-card-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.sm-tool-ask-question-card-unanswered-question {
+  color: var(--sm-alias-label-tertiary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--sm-content-font-size, 14px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+}

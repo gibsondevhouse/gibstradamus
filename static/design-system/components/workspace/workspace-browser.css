@@ -1,0 +1,655 @@
+/* Ported from deepseek-harness/packages/client/ui-workspace/src/client/rows/WorkspaceBrowser.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-workspace-browser {
+  --workspace-toolbar-height: 36px;
+  --workspace-toolbar-gap: 0px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* The expanded section is at most one shell viewport tall: once the shell has
+   scrolled the navigation away, the toolbar sits at the top and the list below
+   it scrolls on its own. A section that fits leaves the shell nothing to scroll.
+   `flex: none` keeps the size; the parent column has no definite height, so a
+   percentage flex basis would size it to content. */
+.sm-workspace-browser:not(.sm-workspace-browser-rail) {
+  flex: none;
+  max-height: 100cqh;
+}
+
+/* Search keeps the full viewport height, so few or no results do not shorten the
+   section and pull the navigation back under a toolbar already at the top. */
+.sm-workspace-browser:not(.sm-workspace-browser-rail):has(.sm-workspace-browser-search-expanded) {
+  height: 100cqh;
+}
+
+.sm-workspace-browser-icon-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--sm-alias-label-secondary);
+}
+
+/* The action cluster animates its width and the search pill rounds its corners,
+ * so both clip an outer ring; these controls keep theirs inside instead. */
+.sm-workspace-browser-icon-button:focus-visible,
+.sm-workspace-browser-search-button:focus-visible,
+.sm-workspace-browser-clear-button:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .sm-workspace-browser-icon-button:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+/* View-options dropdown card: labels are short, so a content-sized card reads
+   cramped and its width shifts with the locale — hold a stable floor. */
+.sm-workspace-browser-view-options-menu {
+  min-width: 200px;
+}
+
+/* Section header: title, an inline search control, and the two trailing
+   actions. Expanding search collapses the action cluster and takes its room. */
+.sm-workspace-browser-section-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: var(--workspace-toolbar-height);
+  padding-left: var(--sm-sidebar-row-padding);
+  margin-bottom: var(--workspace-toolbar-gap);
+  box-sizing: border-box;
+  border-radius: var(--sm-radius-md);
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-workspace-browser:not(.sm-workspace-browser-rail) .sm-workspace-browser-section-header.sm-workspace-browser-search-spacing-motion {
+  transition:
+    margin-right 180ms var(--sm-ease-in-out),
+    padding-inline 180ms var(--sm-ease-in-out),
+    gap 180ms var(--sm-ease-in-out);
+}
+
+.sm-workspace-browser:not(.sm-workspace-browser-rail) .sm-workspace-browser-section-header:not(:has(.sm-workspace-browser-search-expanded)) {
+  margin-right: -4px;
+  padding-right: 1px;
+}
+
+.sm-workspace-browser-section-label {
+  position: relative;
+  left: -1px;
+  flex: none;
+  max-width: 45%;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 20px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    max-width 180ms var(--sm-ease-in-out),
+    margin-right 180ms var(--sm-ease-in-out),
+    opacity 120ms var(--sm-ease-in-out),
+    transform 180ms var(--sm-ease-in-out),
+    visibility 0s linear;
+}
+
+.sm-workspace-browser-section-label-hidden {
+  max-width: 0;
+  margin-right: -4px;
+  opacity: 0;
+  transform: translateX(-4px);
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0s, 0s, 180ms;
+}
+
+.sm-workspace-browser-search-slot {
+  flex: 1;
+  max-width: 28px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding-left: 0;
+  box-sizing: border-box;
+  transition:
+    max-width 180ms var(--sm-ease-in-out),
+    padding-left 180ms var(--sm-ease-in-out);
+}
+
+.sm-workspace-browser-search-slot-expanded {
+  max-width: 100%;
+  padding-left: 0;
+}
+
+.sm-workspace-browser-header-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 60px;
+  opacity: 1;
+  overflow: hidden;
+  visibility: visible;
+  transition:
+    max-width 180ms var(--sm-ease-in-out),
+    opacity 120ms var(--sm-ease-in-out),
+    transform 180ms var(--sm-ease-in-out),
+    visibility 0s linear;
+}
+
+.sm-workspace-browser-header-actions-hidden {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(4px);
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, 0s, 0s, 180ms;
+}
+
+/* Inline search always fills the room between the title and trailing actions;
+   it grows farther right when the action cluster collapses. */
+.sm-workspace-browser-search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  cursor: text;
+  color: var(--sm-alias-label-secondary);
+  overflow: hidden;
+  transition:
+    width 180ms var(--sm-ease-in-out),
+    padding 180ms var(--sm-ease-in-out),
+    border-color 180ms var(--sm-ease-in-out),
+    background-color 180ms var(--sm-ease-in-out);
+}
+
+.sm-workspace-browser:not(.sm-workspace-browser-rail) .sm-workspace-browser-section-header:has(.sm-workspace-browser-search-expanded) {
+  margin-right: 0;
+  padding-inline: calc(var(--sm-sidebar-paint-inset) + 1px);
+  gap: 0;
+}
+
+.sm-workspace-browser-section-header .sm-workspace-browser-wide.sm-workspace-browser-section-label-hidden {
+  margin-right: 0;
+}
+
+.sm-workspace-browser-search-expanded {
+  width: 100%;
+  height: 32px;
+  margin-inline: 0;
+  padding: 0 4px 0 0;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-md);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-workspace-browser-search-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+
+.sm-workspace-browser-search-expanded .sm-workspace-browser-search-button {
+  width: 28px;
+  height: 32px;
+}
+
+@media (hover: hover) {
+  .sm-workspace-browser-search-button:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+
+  .sm-workspace-browser-search-expanded .sm-workspace-browser-search-button:hover {
+    background: transparent;
+  }
+}
+
+.sm-workspace-browser-search-input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sm-alias-label-primary);
+  transition: opacity 120ms var(--sm-ease-in-out);
+}
+
+.sm-workspace-browser-search-expanded .sm-workspace-browser-search-input {
+  margin-left: -2px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sm-workspace-browser-search-input::placeholder {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-workspace-browser-clear-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--sm-alias-label-secondary);
+}
+
+@media (hover: hover) {
+  .sm-workspace-browser-clear-button:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+/* Rail variant (own .rail class from the wide owner prop — the region never
+   reads the shell's class names): the two icon controls stack as 36x36
+   circles matching the shell's rail rhythm. Both use the rail's shared base
+   left anchor so the outer shell can translate the whole region uniformly. */
+.sm-workspace-browser-rail .sm-workspace-browser-section-header {
+  gap: 0;
+  padding-left: 0;
+  margin-bottom: 12px;
+  justify-content: flex-start;
+}
+
+.sm-workspace-browser-rail .sm-workspace-browser-header-actions {
+  max-width: none;
+}
+
+.sm-workspace-browser-rail .sm-workspace-browser-icon-button {
+  width: 36px;
+  height: 36px;
+  /* Rail hovers share the shell rail's 12px rounding. */
+  border-radius: var(--sm-radius-md);
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-workspace-browser-rail .sm-workspace-browser-search {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0 0 12px;
+  gap: 0;
+  /* The collapsed search frame clips its button's hover, so it must carry the
+     rail's 12px rounding itself. */
+  border-radius: var(--sm-radius-md);
+  border-color: transparent;
+  background: transparent;
+}
+
+.sm-workspace-browser-rail .sm-workspace-browser-search-button {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--sm-radius-md);
+  color: var(--sm-alias-label-primary);
+}
+
+@media (hover: hover) {
+  .sm-workspace-browser-rail .sm-workspace-browser-search-button:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+/* List seat: always mounted so the shell foot never moves. */
+.sm-workspace-browser-list-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+/* Expanded, the seat is the section's own vertical scroller below the toolbar;
+   its rows keep their natural height. The left margin and padding keep 4px of
+   unclipped room for insertion markers. On the right, the seat reaches 2px from
+   the sidebar edge, where its scrollbar sits, and its padding returns rows to the
+   sidebar's inline padding. */
+.sm-workspace-browser:not(.sm-workspace-browser-rail) .sm-workspace-browser-list-area {
+  display: block;
+  margin-left: -4px;
+  margin-right: calc(2px - var(--sm-sidebar-inline-padding));
+  padding-left: 4px;
+  padding-right: calc(var(--sm-sidebar-inline-padding) - var(--sm-scrollbar-width) - 2px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+/* While the sidebar viewport can still scroll down, the seat does not take user
+   scrolling, so touch and native scrolling move the navigation away first. */
+@container scroll-state(scrollable: bottom) {
+  .sm-workspace-browser:not(.sm-workspace-browser-rail) .sm-workspace-browser-list-area {
+    overflow-y: hidden;
+  }
+}
+
+/* Positions the top insertion marker and the exit overlay of animated rows. */
+.sm-workspace-browser-tree-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Wide-only content fades back in on expand remount (mirrors the shell). */
+.sm-workspace-browser-wide {
+  animation: sm-workspace-browser-wide-in 200ms var(--sm-ease-in-out);
+}
+
+@keyframes sm-workspace-browser-wide-in {
+  from { opacity: 0; }
+}
+
+/* Rows keep their natural height inside the list seat's scroller. */
+.sm-workspace-browser-list {
+  flex: 1;
+  min-height: 0;
+  overflow: visible;
+  /* Clears the shell's bottom fade at the end of the list. */
+  padding-bottom: 16px;
+}
+
+.sm-workspace-browser-flat-list > * + *,
+.sm-workspace-browser-search-tree > [role='treeitem'] + [role='treeitem'],
+.sm-workspace-browser-group-section > * + * {
+  margin-top: 2px;
+}
+
+.sm-workspace-browser-search-status {
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* Pending content search: skeleton rows on searchResultRow metrics — a round
+   leading glyph beside a title bar and a wider snippet bar, breathing through
+   opacity (same pulse as the input-trigger menu skeleton). */
+.sm-workspace-browser-skeleton-row {
+  display: flex;
+  /* Top alignment lines the 16px dot up with the equally tall title bar;
+     the paddings center the 35px content in the 48px row. */
+  align-items: flex-start;
+  gap: var(--sm-sidebar-label-gap);
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 6px var(--sm-sidebar-row-padding) 7px;
+}
+
+.sm-workspace-browser-skeleton-dot {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.sm-workspace-browser-skeleton-bars {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sm-workspace-browser-skeleton-dot,
+.sm-workspace-browser-skeleton-bar {
+  background: var(--sm-alias-bg-skeleton);
+  animation: sm-workspace-browser-search-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+}
+
+.sm-workspace-browser-skeleton-bar {
+  width: 65%;
+  height: 16px;
+  border-radius: var(--sm-radius-xs);
+}
+
+.sm-workspace-browser-skeleton-bar-wide {
+  width: 90%;
+  height: 13px;
+}
+
+@keyframes sm-workspace-browser-search-skeleton {
+  0% { opacity: 1; }
+  40% { opacity: 0.6; }
+  80%, 100% { opacity: 1; }
+}
+
+/* One workspace section: header row + a compact expanded session run. */
+.sm-workspace-browser-group-section {
+  position: relative;
+}
+
+.sm-workspace-browser-group-section + .sm-workspace-browser-group-section {
+  margin-top: 4px;
+}
+
+.sm-workspace-browser-list-top-drop-indicator,
+.sm-workspace-browser-workspace-drop-before::before,
+.sm-workspace-browser-workspace-drop-after::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background:
+    linear-gradient(
+      55deg,
+      transparent calc(50% - 1px),
+      var(--sm-alias-state-business-primary) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ) 0 0 / 5px 7px no-repeat,
+    linear-gradient(
+      125deg,
+      transparent calc(50% - 1px),
+      var(--sm-alias-state-business-primary) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    ) 0 5px / 5px 7px no-repeat,
+    linear-gradient(
+      var(--sm-alias-state-business-primary) 0 0
+    ) 4px 5px / calc(100% - 4px) 2px no-repeat;
+  pointer-events: none;
+}
+
+/* The first insertion boundary hangs from the list's top edge, chevron and
+   all: 8px above it, like every other Workspace boundary, would fall
+   inside the list area's scroll clip. */
+.sm-workspace-browser-list-top-drop-indicator {
+  top: 0;
+}
+
+.sm-workspace-browser-list-top-drop-active > .sm-workspace-browser-workspace-drop-before:first-child::before {
+  display: none;
+}
+
+.sm-workspace-browser-workspace-drop-before::before {
+  top: -8px;
+}
+
+.sm-workspace-browser-workspace-drop-after::after {
+  bottom: -8px;
+}
+
+.sm-workspace-browser-session-overflow-button {
+  width: 100%;
+  height: 28px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  padding: 0 var(--sm-sidebar-row-padding) 0 calc(var(--sm-sidebar-row-padding) + 16px + var(--sm-sidebar-label-gap) + var(--sm-workspace-indent, 0px));
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-workspace-browser-group-section > .sm-workspace-browser-session-overflow-button {
+  margin-top: 0;
+}
+
+@media (hover: hover) {
+  .sm-workspace-browser-session-overflow-button:hover {
+    background: transparent;
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-workspace-browser-empty {
+  padding: 16px 12px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 13px;
+}
+
+.sm-workspace-browser-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 80px;
+  padding: 0 12px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-workspace-browser-empty-state > svg {
+  margin-bottom: 4px;
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-workspace-browser-empty-action {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-link);
+}
+
+/* Rename dialog form (same figma dialog family as the create modals). */
+.sm-workspace-browser-rename-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  padding: 7px 14px;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-lg);
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-workspace-browser-rename-input:focus {
+  border-color: var(--sm-alias-state-business-primary);
+}
+
+.sm-workspace-browser-rename-input:disabled {
+  color: var(--sm-alias-label-dimmed);
+}
+
+.sm-workspace-browser-rename-error {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-workspace-browser-delete-action:not(:disabled) {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-workspace-browser-delete-status {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-label-secondary);
+}
+
+/* The stop-and-archive dialog's list of work that will be stopped. */
+.sm-workspace-browser-archive-activity {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-workspace-browser-archive-activity li {
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  .sm-workspace-browser-search-input,
+  .sm-workspace-browser-rename-input {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-workspace-browser-wide {
+    animation: none;
+  }
+
+  .sm-workspace-browser-skeleton-dot,
+  .sm-workspace-browser-skeleton-bar {
+    animation: none;
+  }
+
+  .sm-workspace-browser:not(.sm-workspace-browser-rail) .sm-workspace-browser-section-header.sm-workspace-browser-search-spacing-motion,
+  .sm-workspace-browser-search,
+  .sm-workspace-browser-section-label,
+  .sm-workspace-browser-search-slot,
+  .sm-workspace-browser-search-input,
+  .sm-workspace-browser-header-actions {
+    transition: none;
+  }
+}

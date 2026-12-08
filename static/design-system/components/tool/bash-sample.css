@@ -1,0 +1,217 @@
+/* Ported from deepseek-harness/packages/client/ui-tool/src/client/tool/toolviews/bash-sample.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Bash toolview: same geometry/tokens as ToolRow (figma Bash · description),
+   plus the expand-gated terminal card under the summary line. */
+
+/* Summary line over the terminal card; the summary row keeps its own 24px
+   height, so the card is a column around it rather than a change to it. */
+.sm-tool-bash-sample-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Expanded terminal card, matching ToolRow's terminalBody: 4px indent, l1
+   hairline, and the max-height scroll on the card's own OUTPUT (banner stays
+   pinned; 224px = the 260px card cap minus the ~36px banner); the margin
+   replaces the primitive's standalone vertical margin with the flow's. */
+.sm-tool-bash-sample-terminal {
+  --sm-terminal-font: var(--sm-font-markdown-code-block-small);
+  --sm-terminal-line-height: 18px;
+  --sm-terminal-output-max-height: 224px;
+  --sm-terminal-command-whitespace: pre-wrap;
+  margin: 4px 0 4px 4px;
+  border: 0.5px solid var(--sm-alias-border-l1);
+}
+
+/* A bash execution error can settle without terminal-card material (for
+   example, command cancellation). Preserve ToolRow's bounded IN/OUT fallback
+   so the original command and full error remain available from this keyed row. */
+.sm-tool-bash-sample-io-card {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 14px;
+  margin: 4px 0 4px 4px;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-markdown-code-block);
+  font: var(--sm-font-markdown-code-block-small);
+}
+
+.sm-tool-bash-sample-io-section {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding: 12px 16px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.sm-tool-bash-sample-io-section::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--sm-radius-sm);
+}
+
+.sm-tool-bash-sample-io-section::-webkit-scrollbar-track {
+  margin: 6px 0;
+}
+
+.sm-tool-bash-sample-io-label {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-tool-bash-sample-io-divider {
+  grid-column: 1 / -1;
+  height: 0.5px;
+  background: var(--sm-alias-border-l2);
+}
+
+.sm-tool-bash-sample-io-text {
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-tool-bash-sample-io-text[data-error] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-tool-bash-sample-command-input {
+  --sm-command-whitespace: pre-wrap;
+  color: var(--sm-alias-label-secondary);
+}
+
+/* ToolRow's unified expand interaction, replicated per the registrant
+   posture: pointer on the expandable row (the icon→chevron hover preview is
+   the affordance, no row fill). */
+.sm-tool-bash-sample[data-expandable] {
+  cursor: pointer;
+}
+
+.sm-tool-bash-sample {
+  display: flex;
+  align-items: center;
+  height: calc(24px + var(--sm-content-font-delta, 0px));
+  min-width: 0;
+  color: var(--sm-alias-label-tertiary);
+  transition: color 100ms ease;
+}
+
+@media (hover: hover) {
+  .sm-tool-bash-sample:hover {
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-tool-bash-sample {
+    transition: none;
+  }
+}
+
+.sm-tool-bash-sample-leading {
+  position: relative; /* .chevronHover overlay anchor */
+  flex: none;
+  width: calc(16px + var(--sm-content-font-delta, 0px));
+  height: calc(16px + var(--sm-content-font-delta, 0px));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 6px;
+  color: inherit;
+}
+
+/* Same glyph-scaling rule as DisclosureRow's leading: the CSS edge overrides
+   the svg attributes so the 14px business glyph follows the font-size delta.
+   TODO: this bash header duplicates the DisclosureRow structure, and the glyph
+   rule is also copied in DisclosureRow, MessageItem .compactionLeading and
+   .inheritedHistoryIcon, ChatGroupSeat, SkillRow, and MessageIconActions (at
+   15px); migrating the bash row onto the shared DisclosureRow removes this
+   copy. */
+.sm-tool-bash-sample-leading svg:not([data-state]) {
+  width: calc(14px + var(--sm-content-font-delta, 0px));
+  height: calc(14px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-tool-bash-sample-chevron {
+  color: inherit;
+}
+
+/* Hover preview on the expandable row: the idle icon crossfades (100ms) into
+   a down chevron before the row is opened — same overlay as ToolRow. */
+.sm-tool-bash-sample-icon-idle {
+  display: inline-flex;
+  opacity: 1;
+  transition: opacity 100ms ease;
+}
+
+.sm-tool-bash-sample-chevron-hover {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+
+@media (hover: hover) {
+  .sm-tool-bash-sample:hover .sm-tool-bash-sample-icon-idle {
+    opacity: 0;
+  }
+
+  .sm-tool-bash-sample:hover .sm-tool-bash-sample-chevron-hover {
+    opacity: 1;
+  }
+}
+
+.sm-tool-bash-sample-title {
+  flex: none;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-tool-bash-sample-sep {
+  flex: none;
+  width: 2px;
+  height: 2px;
+  border-radius: 1px;
+  margin: 0 8px;
+  background: var(--sm-alias-label-caption);
+}
+
+.sm-tool-bash-sample-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+}
+
+/* Error row's collapsed summary: the failure's first line in the error color. */
+.sm-tool-bash-sample-error-summary {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-tool-bash-sample-stopped-summary {
+  color: var(--sm-alias-state-warn-label);
+}
+
+/* Expanded terminal + Inspect pill wrapper, as in ToolRow's .bodyWrap. */
+.sm-tool-bash-sample-body-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.sm-tool-bash-sample-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

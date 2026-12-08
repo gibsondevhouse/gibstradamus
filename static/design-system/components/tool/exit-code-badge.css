@@ -1,0 +1,15 @@
+/* Ported from deepseek-harness/packages/client/ui-tool/src/client/tool/components/ExitCodeBadge.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-tool-exit-code-badge {
+  flex: none;
+  margin-left: 8px;
+  gap: 5px;
+}
+
+.sm-tool-exit-code-badge-dot {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--sm-alias-state-error-primary);
+}

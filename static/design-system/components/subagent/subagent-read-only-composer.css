@@ -1,0 +1,23 @@
+/* Ported from deepseek-harness/packages/client/ui-subagent/src/client/SubagentReadOnlyComposer.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-subagent-read-only-composer-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  text-align: center;
+  margin: 0 24px 20px;
+  min-height: 54px;
+  padding: 10px 16px;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-bg-layer-1);
+  color: var(--sm-alias-label-tertiary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-subagent-read-only-composer-frame strong {
+  color: var(--sm-alias-label-primary);
+  font-weight: 500;
+}

@@ -1,0 +1,20 @@
+/* Ported from deepseek-harness/packages/client/ui-tool/src/client/tool/components/ProgramCallRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Program call header: [16 leading] gap6 [description] gap8 [2x2 dot] gap8 [detail].
+   The detail is the sub-call count or the settled state. A narrow row truncates the
+   description and keeps the detail whole. */
+
+/* Scoped under the root so the shrink overrides the DisclosureRow title's `flex: none`. */
+.sm-tool-program-call-row .sm-tool-program-call-row-description {
+  overflow: hidden;
+  flex: 0 1 auto;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-tool-program-call-row-detail {
+  flex: none;
+  white-space: nowrap;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+}

@@ -1,0 +1,82 @@
+/* Ported from deepseek-harness/packages/client/ui-user-questions/src/client/QuestionReplyView.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-user-questions-question-reply-view-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.sm-user-questions-question-reply-view-bubble-width {
+  max-width: min(calc(var(--sm-chat-content-width, 748px) * 0.702), 82%);
+  min-width: 0;
+}
+
+.sm-user-questions-question-reply-view-bubble {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.sm-user-questions-question-reply-view-text,
+.sm-user-questions-question-reply-view-details {
+  margin: 0;
+}
+
+.sm-user-questions-question-reply-view-details > div + div {
+  margin-top: 12px;
+}
+
+.sm-user-questions-question-reply-view-question {
+  display: grid;
+  gap: 3px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-user-questions-question-reply-view-header {
+  font-size: var(--sm-content-font-size-secondary, 13px);
+}
+
+.sm-user-questions-question-reply-view-answer {
+  margin: 4px 0 0;
+}
+
+.sm-user-questions-question-reply-view-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding-right: 4px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-user-questions-question-reply-view-time {
+  padding-right: 4px;
+  font-size: 13px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.sm-user-questions-question-reply-view-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sm-user-questions-question-reply-view-action svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (hover: hover) {
+  .sm-user-questions-question-reply-view-action:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-secondary);
+  }
+}

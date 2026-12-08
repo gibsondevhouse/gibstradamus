@@ -1,0 +1,192 @@
+/* Ported from deepseek-harness/packages/client/ui-skill/src/client/SkillRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Skill toolview: ToolRow-matched summary line plus a bounded instructions disclosure. */
+
+.sm-skill-row-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sm-skill-row {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  height: calc(24px + var(--sm-content-font-delta, 0px));
+  min-width: 0;
+  color: var(--sm-alias-label-tertiary);
+  transition: color 100ms ease;
+}
+
+@media (hover: hover) {
+  .sm-skill-row:hover {
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-skill-row[data-expandable] {
+  cursor: pointer;
+}
+
+.sm-skill-row-leading {
+  position: relative;
+  flex: none;
+  width: calc(16px + var(--sm-content-font-delta, 0px));
+  height: calc(16px + var(--sm-content-font-delta, 0px));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 6px;
+  color: inherit;
+}
+
+.sm-skill-row-leading svg {
+  width: calc(14px + var(--sm-content-font-delta, 0px));
+  height: calc(14px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-skill-row-chevron {
+  color: inherit;
+}
+
+.sm-skill-row-icon-idle {
+  display: inline-flex;
+  opacity: 1;
+  transition: opacity 100ms ease;
+}
+
+.sm-skill-row-chevron-hover {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+
+@media (hover: hover) {
+  .sm-skill-row:hover .sm-skill-row-icon-idle {
+    opacity: 0;
+  }
+
+  .sm-skill-row:hover .sm-skill-row-chevron-hover {
+    opacity: 1;
+  }
+}
+
+.sm-skill-row:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+  border-radius: var(--sm-radius-sm);
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-skill-row:focus-visible .sm-skill-row-icon-idle {
+  opacity: 0;
+}
+
+.sm-skill-row:focus-visible .sm-skill-row-chevron-hover {
+  opacity: 1;
+}
+
+.sm-skill-row-title {
+  flex: none;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-skill-row-separator {
+  flex: none;
+  width: 2px;
+  height: 2px;
+  border-radius: 1px;
+  margin: 0 8px;
+  background: var(--sm-alias-label-caption);
+}
+
+.sm-skill-row-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-skill-row-error-summary {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-skill-row-stopped-summary {
+  color: var(--sm-alias-state-warn-label);
+}
+
+.sm-skill-row-body-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.sm-skill-row-instructions-card {
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+  margin: 4px 0 4px 4px;
+  overflow: hidden;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-markdown-code-block);
+}
+
+.sm-skill-row-instructions-header {
+  flex: none;
+  padding: 8px 12px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+  background: var(--sm-alias-markdown-code-block-banner);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--sm-alias-label-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sm-skill-row-instructions {
+  min-height: 0;
+  margin: 0;
+  padding: 10px 12px 12px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: var(--sm-font-markdown-code-block-small);
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-skill-row-instructions[data-error] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-skill-row-instructions::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--sm-radius-sm);
+}
+
+.sm-skill-row-instructions::-webkit-scrollbar-track {
+  margin: 6px 0;
+}
+
+.sm-skill-row-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-skill-row,
+  .sm-skill-row-icon-idle,
+  .sm-skill-row-chevron-hover {
+    transition: none;
+  }
+}

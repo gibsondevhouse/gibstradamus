@@ -1,0 +1,153 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/Modal.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Full-viewport layer (figma Mask + Dialog 451:18655): mask + centered card.
+   24px of air on every side; the top/bottom widen to the frame's published
+   overlay inset so a tall card stays clear of it.
+   Cards size against this padding box: consumers cap growth with
+   `max-height: 100%`, never their own viewport calc. */
+.sm-modal {
+  pointer-events: auto;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, var(--sm-frame-overlay-top, 24px)) 24px;
+}
+
+/* Only paint excludes the native caption; the root still blocks background clicks. */
+.sm-modal-mask {
+  position: absolute;
+  inset: var(--sm-frame-chrome-top, 0px) 0 0;
+  backdrop-filter: var(--sm-mask-blur);
+}
+
+.sm-modal-mask::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--sm-alias-bg-mask-1);
+  animation: sm-modal-enter var(--sm-transition-duration) var(--sm-ease-in-out);
+}
+
+/* Dialogs use the prominent elevation on the secondary layer. */
+.sm-modal-dialog {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(380px, 100%);
+  padding: 0 0 24px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--sm-radius-panel);
+  background: var(--sm-alias-bg-layer-2);
+  box-shadow: var(--sm-elevation-prominent);
+  animation: sm-modal-enter var(--sm-transition-duration) var(--sm-ease-in-out);
+}
+
+@keyframes sm-modal-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-modal-mask::after, .sm-modal-dialog { animation: none; }
+}
+
+.sm-modal-dialog:focus {
+  outline: none;
+}
+
+.sm-modal-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Header controls and footer actions share the content column's trailing edge. */
+.sm-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 22px 24px 12px;
+}
+
+.sm-modal-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500; /* figma wt510, rendered 500 */
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-modal-warning .sm-modal-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sm-modal-warning-icon {
+  flex: none;
+  margin-top: 3px;
+  color: var(--sm-alias-state-warn-primary);
+}
+
+.sm-modal-warning .sm-modal-header + .sm-modal-body {
+  margin-top: 0;
+}
+
+.sm-modal-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  cursor: pointer;
+  color: var(--sm-alias-label-secondary);
+}
+
+@media (hover: hover) {
+  .sm-modal-close:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+/* Description and body share the 332px content column (24px side pads). */
+.sm-modal-description {
+  margin: 0;
+  padding: 0 24px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-modal-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-top: 20px;
+  padding: 0 24px;
+}
+
+.sm-modal-header + .sm-modal-body {
+  margin-top: 8px;
+}
+
+.sm-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 24px;
+}

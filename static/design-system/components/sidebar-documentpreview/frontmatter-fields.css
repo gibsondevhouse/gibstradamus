@@ -1,0 +1,26 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-documentpreview/src/client/markdown/frontmatter-fields.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Key/value grid inside the Markdown body's frontmatter box. */
+.sm-sidebar-documentpreview-frontmatter-fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.sm-sidebar-documentpreview-frontmatter-fields-field {
+  display: contents;
+}
+
+.sm-sidebar-documentpreview-frontmatter-fields-key {
+  color: var(--sm-alias-label-secondary);
+  font-family: var(--sm-font-family-code);
+}
+
+.sm-sidebar-documentpreview-frontmatter-fields-value,
+.sm-sidebar-documentpreview-frontmatter-fields-block {
+  margin: 0;
+}
+
+.sm-sidebar-documentpreview-frontmatter-fields-block {
+  font-family: var(--sm-font-family-code);
+}

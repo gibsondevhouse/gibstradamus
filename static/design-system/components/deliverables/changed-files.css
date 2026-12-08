@@ -1,0 +1,56 @@
+/* Ported from deepseek-harness/packages/client/ui-deliverables/src/client/ChangedFiles.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/** Changed-files card: filled header, file rows with line counts, and a bottom fold control. */
+.sm-deliverables-changed-files-card { --changes-fill: var(--sm-alias-card-fill); --changes-hover: var(--sm-alias-card-fill-hover); display: flex; flex-direction: column; min-width: 0; margin-top: 4px; overflow: hidden; border: 0.5px solid var(--sm-alias-border-l2); border-radius: var(--sm-radius-lg); background: var(--sm-alias-bg-layer-1); color: var(--sm-alias-label-primary); }
+.sm-deliverables-changed-files-card[data-single='true'] { border-color: var(--sm-alias-border-l1); }
+.sm-deliverables-changed-files-header { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; min-width: 0; height: 60px; margin: 0; padding: 8px 10px; border: 0; background: var(--changes-fill); color: inherit; font: inherit; text-align: left; }
+button.sm-deliverables-changed-files-header { cursor: pointer; transition: background-color 120ms ease; }
+button.sm-deliverables-changed-files-header:focus-visible { background: var(--changes-hover); }
+
+@media (hover: hover) {
+  button.sm-deliverables-changed-files-header:hover:not(:disabled) { background: var(--changes-hover); }
+}
+button.sm-deliverables-changed-files-header:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--sm-focus-ring-color, var(--sm-alias-state-business-primary)); }
+button.sm-deliverables-changed-files-header:disabled { cursor: progress; }
+.sm-deliverables-changed-files-tile { display: grid; flex: none; place-items: center; box-sizing: border-box; width: 40px; height: 40px; border: 0.5px solid var(--sm-alias-border-l1); border-radius: 10px; background: var(--sm-alias-card-tile-fill); }
+.sm-deliverables-changed-files-titles { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.sm-deliverables-changed-files-title { overflow: hidden; font-size: 13px; font-weight: 500; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.sm-deliverables-changed-files-stat { display: inline-flex; font-size: 10px; line-height: 16px; color: var(--sm-alias-label-tertiary); }
+.sm-deliverables-changed-files-stat-counts { display: inline-flex; gap: 6px; font-family: var(--sm-font-family-code); }
+.sm-deliverables-changed-files-preview-hint { display: none; }
+.sm-deliverables-changed-files-header:focus-visible .sm-deliverables-changed-files-stat-counts { display: none; }
+
+@media (hover: hover) {
+  .sm-deliverables-changed-files-header:hover .sm-deliverables-changed-files-stat-counts { display: none; }
+}
+.sm-deliverables-changed-files-header:focus-visible .sm-deliverables-changed-files-preview-hint { display: inline; }
+
+@media (hover: hover) {
+  .sm-deliverables-changed-files-header:hover .sm-deliverables-changed-files-preview-hint { display: inline; }
+}
+.sm-deliverables-changed-files-stat[data-error='true'], .sm-deliverables-changed-files-counts[data-error='true'] { color: var(--sm-alias-state-error-primary); }
+.sm-deliverables-changed-files-added { color: var(--sm-alias-state-success-primary); }
+.sm-deliverables-changed-files-deleted { color: var(--sm-alias-state-error-primary); }
+.sm-deliverables-changed-files-list { margin: 0; padding: 0; list-style: none; border-top: 0.5px solid var(--sm-alias-border-l2); }
+.sm-deliverables-changed-files-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; width: 100%; min-width: 0; min-height: 24px; margin: 0; padding: 7px 18px 7px 14px; border: 0; background: transparent; color: var(--sm-alias-label-tertiary); cursor: pointer; font-family: var(--sm-font-family-code); font-size: 11px; line-height: 18px; text-align: left; }
+.sm-deliverables-changed-files-row:focus-visible { background: var(--sm-alias-interactive-bg-hover); }
+
+@media (hover: hover) {
+  .sm-deliverables-changed-files-row:hover:not(:disabled) { background: var(--sm-alias-interactive-bg-hover); }
+}
+.sm-deliverables-changed-files-row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--sm-focus-ring-color, var(--sm-alias-state-business-primary)); }
+.sm-deliverables-changed-files-row:disabled { cursor: progress; }
+.sm-deliverables-changed-files-path { min-width: 0; overflow: hidden; font-family: var(--sm-font-family); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.sm-deliverables-changed-files-counts { display: inline-flex; flex: none; gap: 6px; white-space: nowrap; color: var(--sm-alias-label-tertiary); }
+.sm-deliverables-changed-files-toggle { display: inline-flex; align-items: center; justify-content: flex-start; gap: 4px; box-sizing: border-box; width: 100%; margin: 0; padding: 10px 18px 10px 14px; border: 0; background: transparent; color: var(--sm-alias-label-tertiary); cursor: pointer; font: inherit; font-size: 12px; line-height: 18px; text-align: left; }
+@media (hover: hover) {
+  .sm-deliverables-changed-files-toggle:hover { background: var(--sm-alias-interactive-bg-hover); }
+}
+.sm-deliverables-changed-files-toggle svg { flex: none; width: 14px; height: 14px; }
+@media (pointer: coarse) {
+  .sm-deliverables-changed-files-row, .sm-deliverables-changed-files-toggle { min-height: 44px; }
+}
+
+.sm-deliverables-changed-files-preview { max-height: 100%; overflow: hidden; }
+
+.sm-deliverables-changed-files-preview-path { flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; color: var(--sm-alias-label-tertiary); font-family: var(--sm-font-family-code); font-size: 12px; line-height: 20px; white-space: nowrap; }
+.sm-deliverables-changed-files-preview [data-diff-note='metadata'], .sm-deliverables-changed-files-preview [data-diff-hunk-header] { display: none; }

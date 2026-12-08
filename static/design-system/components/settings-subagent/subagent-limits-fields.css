@@ -1,0 +1,42 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-subagent/src/client/SubagentLimitsFields.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-subagent-subagent-limits-fields-limits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 16px;
+}
+
+.sm-settings-subagent-subagent-limits-fields-limit {
+  min-width: 0;
+}
+
+.sm-settings-subagent-subagent-limits-fields-limit input {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-settings-subagent-subagent-limits-fields-depth-table {
+  width: 100%;
+  margin: 8px 0;
+  border-collapse: collapse;
+  border-block: 0.5px solid var(--sm-alias-border-l2);
+  font: inherit;
+  text-align: left;
+}
+
+.sm-settings-subagent-subagent-limits-fields-depth-table th,
+.sm-settings-subagent-subagent-limits-fields-depth-table td {
+  padding: 6px 0;
+  vertical-align: top;
+}
+
+.sm-settings-subagent-subagent-limits-fields-depth-table th {
+  width: 24px;
+  padding-right: 8px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-settings-subagent-subagent-limits-fields-depth-table tr + tr {
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}

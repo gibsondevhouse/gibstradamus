@@ -1,0 +1,146 @@
+/* Ported from deepseek-harness/packages/extensions/ui-cordis/src/client/CordisRunRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-cordis-run-row-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sm-cordis-run-row {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+.sm-cordis-run-row-icon {
+  display: inline-flex;
+  flex: none;
+  margin-right: 8px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-cordis-run-row-title {
+  flex: none;
+  color: var(--sm-alias-label-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.sm-cordis-run-row-separator {
+  flex: none;
+  width: 2px;
+  height: 2px;
+  margin: 0 8px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--sm-alias-label-caption);
+}
+
+.sm-cordis-run-row-summary,
+.sm-cordis-run-row-error {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-secondary);
+  font-size: 13px;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-cordis-run-row-error {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-cordis-run-row-status {
+  flex: none;
+  margin-left: 8px;
+  color: var(--sm-alias-label-caption);
+  font-size: 12px;
+  line-height: 24px;
+}
+
+.sm-cordis-run-row-card[data-cordis-status='awaiting-approval'] .sm-cordis-run-row-status,
+.sm-cordis-run-row-card[data-cordis-status='client-pending'] .sm-cordis-run-row-status {
+  color: var(--sm-alias-state-warn-label);
+}
+
+.sm-cordis-run-row-card[data-cordis-status='running'] .sm-cordis-run-row-status {
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-cordis-run-row-card[data-cordis-status='failed'] .sm-cordis-run-row-status {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-cordis-run-row-inspect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  corner-shape: round;
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+  opacity: 0;
+}
+
+.sm-cordis-run-row-inspect:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .sm-cordis-run-row-card:hover .sm-cordis-run-row-inspect {
+    opacity: 1;
+  }
+
+  .sm-cordis-run-row-inspect:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-cordis-run-row-message {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--sm-alias-button-ghost-active-fill);
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.sm-cordis-run-row-business {
+  min-width: 0;
+  overflow: hidden;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: 12px;
+  background: var(--sm-alias-bg-base);
+}
+
+.sm-cordis-run-row-output {
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: 8px;
+  background: var(--sm-alias-markdown-code-block);
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-markdown-code-block-small);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sm-cordis-run-row-business .sm-cordis-run-row-output {
+  border: none;
+  border-radius: 0;
+}
+
+@media (hover: none) {
+  .sm-cordis-run-row-inspect {
+    opacity: 1;
+  }
+}

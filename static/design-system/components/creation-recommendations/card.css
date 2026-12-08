@@ -1,0 +1,29 @@
+/* Ported from deepseek-harness/packages/client/ui-creation-recommendations/src/client/Card.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-creation-recommendations-card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 12px 20px 0; font-size: 12px; line-height: 1.5; color: var(--sm-alias-label-secondary); flex-wrap: wrap; }
+.sm-creation-recommendations-card-heading { display: inline-flex; align-items: center; gap: 4px; }
+.sm-creation-recommendations-card-info-button { width: 28px; padding: 0; color: var(--sm-alias-label-secondary); }
+.sm-creation-recommendations-card-info { margin: 12px 20px 0; padding: 12px; border-radius: var(--sm-radius-md); background: var(--sm-alias-bg-module-platform); font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.sm-creation-recommendations-card-info p { margin: 0; }
+.sm-creation-recommendations-card-info p + p { margin-top: 4px; }
+.sm-creation-recommendations-card-info strong { font-weight: 500; }
+.sm-creation-recommendations-card-phase { color: var(--sm-alias-label-primary); }
+.sm-creation-recommendations-card-body { padding: 12px 20px 20px; }
+.sm-creation-recommendations-card-content { margin-top: 12px; }
+.sm-creation-recommendations-card-content-label { display: block; font-size: 12px; line-height: 1.6; color: var(--sm-alias-label-secondary); }
+.sm-creation-recommendations-card-placement { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 12px; border-top: 0.5px solid var(--sm-alias-border-l1); }
+.sm-creation-recommendations-card-description { margin: 0; min-width: 0; font-size: 12px; line-height: 1.6; color: var(--sm-alias-label-secondary); overflow-wrap: anywhere; }
+.sm-creation-recommendations-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.sm-creation-recommendations-card-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.sm-creation-recommendations-card-status { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: var(--sm-alias-label-secondary); }
+.sm-creation-recommendations-card-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 0.5px solid var(--sm-alias-border-l1); }
+.sm-creation-recommendations-card-controls .sm-creation-recommendations-card-footer { margin: 0 0 0 auto; }
+.sm-creation-recommendations-card-location-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sm-creation-recommendations-card-location-label { font-size: 12px; line-height: 1.6; color: var(--sm-alias-label-secondary); }
+.sm-creation-recommendations-card-location-button { gap: 8px; font-size: 13px; }
+.sm-creation-recommendations-card-location-menu { width: 264px; max-width: calc(100vw - 24px); }
+.sm-creation-recommendations-card-location-option { display: flex; flex-direction: column; gap: 2px; white-space: normal; line-height: 1.5; }
+.sm-creation-recommendations-card-location-option > span + span { color: var(--sm-alias-label-secondary); font-size: 11px; }
+.sm-creation-recommendations-card-custom-location { display: flex; flex-direction: column; gap: 6px; flex: 1 0 100%; min-width: 0; }
+.sm-creation-recommendations-card-custom-location textarea { box-sizing: border-box; width: 100%; min-height: 72px; resize: vertical; padding: 8px 10px; border: 0.5px solid var(--sm-alias-border-l4); border-radius: var(--sm-radius-md); background: var(--sm-alias-bg-layer-1); color: var(--sm-alias-label-primary); font: inherit; font-size: 13px; line-height: 1.7; }
+.sm-creation-recommendations-card-custom-location textarea:focus-visible { outline: 1px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary)); outline-offset: 1px; }
+.sm-creation-recommendations-card-custom-location textarea::placeholder { color: var(--sm-alias-label-secondary); }

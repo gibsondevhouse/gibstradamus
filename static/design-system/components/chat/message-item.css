@@ -1,0 +1,351 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/chat/MessageItem.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* User messages align their bubble and action row to the right. */
+
+.sm-chat-message-item-user-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.sm-chat-message-item-user-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+  /* The figma 525px cap held as a share of the width axis (525/748 ≈ 0.702):
+     resolves to the original 525px on the default column and widens with a
+     dragged or adaptive column. The 748px fallback covers mounts outside the
+     conversation column, where the axis variable is absent. */
+  max-width: min(calc(var(--sm-chat-content-width, 748px) * 0.702), 82%);
+}
+.sm-chat-message-item-reference-summary {
+  color: var(--sm-alias-label-tertiary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(18px + var(--sm-content-font-delta-secondary, 0px));
+}
+.sm-chat-message-item-context-row {
+  padding: 2px 0;
+}
+
+/* Inherited-history divider: a hairline split by a centered caption. The
+   bottom padding approaches the inter-turn space above it, so the divider
+   does not read as the next message's header. */
+.sm-chat-message-item-inherited-history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 0 20px;
+}
+
+.sm-chat-message-item-inherited-history-line {
+  flex: 1 1 0;
+  min-width: 16px;
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+/* Glyph and label share one caption and its tertiary ink. The 6px gap matches
+   a flow row's glyph-to-label gap; without the flow row's 16px leading box the
+   label starts 20px in rather than 22px. */
+.sm-chat-message-item-inherited-history-caption {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* The 14px flow-row glyph edge shared with DisclosureRow's leading icon: the
+   CSS edge overrides the svg's own width/height so the glyph follows the font
+   delta. */
+.sm-chat-message-item-inherited-history-icon {
+  flex: none;
+  width: calc(14px + var(--sm-content-font-delta, 0px));
+  height: calc(14px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-chat-message-item-inherited-history-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Compaction marker: one 24px row with a context icon at rest and a
+   hover/focus chevron for opening the checkpoint in the right Sidebar. */
+.sm-chat-message-item-compaction-row {
+  padding: 2px 0;
+}
+
+.sm-chat-message-item-compaction-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: calc(24px + var(--sm-content-font-delta, 0px));
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: none;
+  color: var(--sm-alias-label-tertiary);
+  transition: color 100ms ease;
+  font: inherit;
+  text-align: left;
+}
+
+.sm-chat-message-item-compaction-button:not(:disabled) {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-chat-message-item-compaction-button:hover {
+    color: var(--sm-alias-label-secondary);
+  }
+
+  .sm-chat-message-item-compaction-button:not(:disabled):hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-chat-message-item-compaction-leading {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: calc(16px + var(--sm-content-font-delta, 0px));
+  height: calc(16px + var(--sm-content-font-delta, 0px));
+  margin-right: 6px;
+  color: inherit;
+}
+
+/* Same glyph-scaling rule as DisclosureRow's leading: the CSS edge overrides
+   the svg attributes so the 14px glyphs follow the font-size delta. */
+.sm-chat-message-item-compaction-leading svg {
+  width: calc(14px + var(--sm-content-font-delta, 0px));
+  height: calc(14px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-chat-message-item-compaction-context-icon,
+.sm-chat-message-item-compaction-open-icon {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.sm-chat-message-item-compaction-open-icon {
+  opacity: 0;
+}
+
+.sm-chat-message-item-compaction-button:not(:disabled):focus-visible .sm-chat-message-item-compaction-context-icon {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .sm-chat-message-item-compaction-button:not(:disabled):hover .sm-chat-message-item-compaction-context-icon {
+    opacity: 0;
+  }
+}
+
+.sm-chat-message-item-compaction-button:not(:disabled):focus-visible .sm-chat-message-item-compaction-open-icon {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .sm-chat-message-item-compaction-button:not(:disabled):hover .sm-chat-message-item-compaction-open-icon {
+    opacity: 1;
+  }
+}
+
+.sm-chat-message-item-compaction-title {
+  flex: none;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+  color: inherit;
+}
+
+.sm-chat-message-item-compaction-sep {
+  flex: none;
+  width: 2px;
+  height: 2px;
+  margin: 0 8px;
+  border-radius: 1px;
+  background: var(--sm-alias-label-caption);
+}
+
+.sm-chat-message-item-compaction-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-chat-message-item-compaction-button {
+    transition: none;
+  }
+}
+
+/* The retry row matches its neighbours: step rows (secondary size) when the
+   Turn shows its step runs flat, and group headers (body size) when it shows
+   them grouped. It keeps the 24px line, but its status wraps in a narrow column
+   instead of clipping: the row grows from its single-line height and the glyph
+   stays on the first line. */
+[data-disclosure-row].sm-chat-message-item-retry-row {
+  height: auto;
+  min-height: calc(24px + var(--sm-content-font-delta, 0px));
+  align-items: flex-start;
+}
+
+[data-disclosure-row] .sm-chat-message-item-retry-leading {
+  margin-top: 4px;
+}
+
+[data-disclosure-row] .sm-chat-message-item-retry-title {
+  flex: 0 1 auto;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Title (attempt/maximum) · countdown, with the tool-row separator dot and summary type. */
+.sm-chat-message-item-retry-separator {
+  flex: none;
+  align-self: center;
+  width: 2px;
+  height: 2px;
+  margin: 0 8px;
+  border-radius: 1px;
+  background: var(--sm-alias-label-caption);
+}
+
+.sm-chat-message-item-retry-progress {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-chat-message-item-retry-beside-groups [data-disclosure-row] .sm-chat-message-item-retry-title,
+.sm-chat-message-item-retry-beside-groups .sm-chat-message-item-retry-progress {
+  font-size: var(--sm-content-font-size, 14px);
+}
+
+/* Retry delay and failure under the expanded retry row, aligned with its title text. */
+.sm-chat-message-item-retry-details {
+  display: grid;
+  gap: 2px;
+  margin-top: 2px;
+  padding-left: calc(22px + var(--sm-content-font-delta, 0px));
+  color: var(--sm-alias-label-tertiary);
+  overflow-wrap: anywhere;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(18px + var(--sm-content-font-delta-secondary, 0px));
+}
+
+.sm-chat-message-item-retry-detail-label {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-chat-message-item-turn-error-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: start;
+  padding: 2px 0;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(20px + var(--sm-content-font-delta-secondary, 0px));
+}
+
+.sm-chat-message-item-turn-error-dot {
+  margin-top: 5px;
+}
+
+.sm-chat-message-item-turn-error-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sm-chat-message-item-turn-error-title {
+  margin-right: 6px;
+  color: var(--sm-alias-state-error-primary);
+  font-weight: 600;
+}
+
+.sm-chat-message-item-turn-error-message {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-chat-message-item-turn-error-code {
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-markdown-code-block-small);
+}
+
+.sm-chat-message-item-max-tokens-title {
+  margin-right: 6px;
+  color: var(--sm-alias-state-warn-primary);
+  font-weight: 600;
+}
+
+.sm-chat-message-item-attachment-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100%;
+  gap: 8px;
+}
+
+.sm-chat-message-item-file-card {
+  display: inline-flex;
+  flex: 0 0 240px;
+  align-items: center;
+  gap: 10px;
+  width: 240px;
+  min-height: 64px;
+  padding: 8px 12px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-specific-input-major, transparent);
+  box-sizing: border-box;
+}
+
+.sm-chat-message-item-file-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.sm-chat-message-item-file-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sm-chat-message-item-file-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--sm-alias-label-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.sm-chat-message-item-file-meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 15px;
+}

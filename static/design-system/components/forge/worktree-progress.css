@@ -1,0 +1,234 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/WorktreeProgress.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Worktree creation card in the composer context stack: the dock column and
+   panel surface of the Goal, Todo, and Queue cards. */
+.sm-forge-worktree-progress-dock {
+  box-sizing: border-box;
+  width: calc(
+    100% -
+    var(--sm-composer-side-clearance) -
+    var(--sm-composer-side-clearance) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset)
+  );
+  margin: 0 auto;
+}
+
+.sm-forge-worktree-progress-card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: calc(var(--sm-composer-card-max-width) - 4 * var(--sm-composer-dock-inset));
+  margin: 0 auto;
+  padding: 10px 8px 6px 12px;
+  border: 0;
+  --sm-elevation-stroke-color: var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-md);
+  box-shadow: var(--sm-elevation-panel);
+  color: var(--sm-alias-label-primary);
+  font-size: 13px;
+  line-height: 20px;
+  /* Elevated surface, as the menu background below makes it: the failure text
+     scrolls once it reaches its height cap, so the thumb takes the l2 pair.
+     Declared on the card, whose custom properties inherit down to the box that
+     scrolls (see ui-theme styles/scrollbar.css for the rebinding contract). */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+}
+
+.sm-forge-worktree-progress-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--sm-specific-menu);
+  backdrop-filter: var(--sm-menu-backdrop-filter);
+  content: '';
+  pointer-events: none;
+}
+
+.sm-forge-worktree-progress-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-right: 4px;
+}
+
+.sm-forge-worktree-progress-glyph {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-forge-worktree-progress-warning {
+  flex: none;
+  color: var(--sm-alias-state-warn-primary);
+}
+
+.sm-forge-worktree-progress-title {
+  flex: none;
+  font-weight: 500;
+}
+
+.sm-forge-worktree-progress-branch,
+.sm-forge-worktree-progress-code {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  font-family: var(--sm-font-family-code);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-worktree-progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: none;
+}
+
+.sm-forge-worktree-progress-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-forge-worktree-progress-step[data-state='running'] {
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-forge-worktree-progress-step[data-state='failed'] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-forge-worktree-progress-step svg {
+  flex: none;
+}
+
+.sm-forge-worktree-progress-done {
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-forge-worktree-progress-failed {
+  color: var(--sm-alias-state-error-primary);
+}
+
+/* An empty ring for a step that has not started, the size of the step glyphs. */
+.sm-forge-worktree-progress-waiting {
+  flex: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--sm-alias-label-dimmed);
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.sm-forge-worktree-progress-details {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 12px;
+  margin: 2px 0 0 22px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.sm-forge-worktree-progress-details dt {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-forge-worktree-progress-details dd {
+  margin: 0;
+}
+
+.sm-forge-worktree-progress-message {
+  max-height: 120px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.sm-forge-worktree-progress-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.sm-forge-worktree-progress-disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sm-forge-worktree-progress-disclosure:focus-visible {
+  background: var(--sm-alias-interactive-bg-hover);
+  color: var(--sm-alias-label-secondary);
+}
+
+@media (hover: hover) {
+  .sm-forge-worktree-progress-disclosure:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-forge-worktree-progress-chevron,
+.sm-forge-worktree-progress-chevron-open {
+  flex: none;
+  transition: transform 120ms ease;
+}
+
+.sm-forge-worktree-progress-chevron-open {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-forge-worktree-progress-chevron,
+  .sm-forge-worktree-progress-chevron-open {
+    transition: none;
+  }
+}
+
+.sm-forge-worktree-progress-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-left: auto;
+}
+
+/* Explanation and restore failure under the header of the removed-worktree card. */
+.sm-forge-worktree-progress-note,
+.sm-forge-worktree-progress-error {
+  margin: 0 0 0 22px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.sm-forge-worktree-progress-error {
+  color: var(--sm-alias-state-error-primary);
+  overflow-wrap: anywhere;
+}

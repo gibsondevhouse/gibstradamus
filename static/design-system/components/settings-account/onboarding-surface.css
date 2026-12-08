@@ -1,0 +1,49 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-account/src/client/OnboardingSurface.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-account-onboarding-surface-onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  background: var(--sm-alias-bg-base);
+  user-select: none;
+}
+
+html[data-platform='darwin'] .sm-settings-account-onboarding-surface-onboarding-overlay {
+  background: transparent;
+}
+
+.sm-settings-account-onboarding-surface-onboarding-overlay[data-exiting] {
+  animation: sm-settings-account-onboarding-surface-onboarding-exit 180ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes sm-settings-account-onboarding-surface-onboarding-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-settings-account-onboarding-surface-onboarding-overlay[data-exiting] {
+    animation: none;
+  }
+}
+
+/* First child: later content and dialogs subtract their interactive regions. */
+html[data-platform='darwin'] .sm-settings-account-onboarding-surface-drag-band {
+  position: absolute;
+  inset: 8px;
+  pointer-events: none;
+}
+
+.sm-settings-account-onboarding-surface-onboarding-stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  justify-content: center;
+  overflow: auto;
+}
+
+.sm-settings-account-onboarding-surface-onboarding-overlay[inert] .sm-settings-account-onboarding-surface-drag-band {
+  -webkit-app-region: no-drag;
+}

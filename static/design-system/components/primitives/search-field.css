@@ -1,0 +1,75 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/SearchField.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-search-field {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: calc(var(--sm-search-field-height, 32px) + 3px + 0.5px);
+  margin: 0;
+  margin-block-end: 3px;
+  padding: 0 8px 3px;
+  box-sizing: border-box;
+  border-block-end: 0.5px solid var(--sm-alias-border-l2);
+  background: transparent;
+  cursor: text;
+  color: var(--sm-alias-label-tertiary);
+  overflow: hidden;
+}
+
+.sm-search-field-leading,
+.sm-search-field-clear {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  padding: 0;
+  background: transparent;
+}
+
+.sm-search-field-leading {
+  width: 14px;
+  color: var(--sm-alias-menu-icon);
+}
+
+.sm-search-field-clear {
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-search-field-clear:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .sm-search-field-clear:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-search-field-input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-search-field-input::placeholder {
+  color: var(--sm-alias-label-tertiary);
+}
+
+@media (pointer: coarse) {
+  .sm-search-field-input { font-size: 16px; }
+}

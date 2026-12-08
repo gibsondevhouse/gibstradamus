@@ -1,0 +1,63 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/chat/TurnProcessNodeView.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-chat-turn-process-node-view {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: calc(33px + var(--sm-content-font-delta, 0px));
+  padding: 0 0 8px;
+  border: none;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+  background: none;
+  color: var(--sm-alias-label-tertiary);
+  font: inherit;
+  font-size: var(--sm-content-font-size, 14px);
+  cursor: pointer;
+  text-align: left;
+  transition: color 100ms ease;
+}
+
+.sm-chat-turn-process-node-view:disabled {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .sm-chat-turn-process-node-view:hover:not(:disabled) {
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-chat-turn-process-node-view-chevron {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  color: inherit;
+  transition: transform 100ms ease;
+}
+
+.sm-chat-turn-process-node-view[data-open] .sm-chat-turn-process-node-view-chevron {
+  transform: rotate(180deg);
+}
+
+.sm-chat-turn-process-node-view-label {
+  min-width: 0;
+  overflow: hidden;
+  font-size: inherit;
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-chat-turn-process-node-view-duration-number {
+  font-family: var(--sm-font-family-code);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-chat-turn-process-node-view,
+  .sm-chat-turn-process-node-view-chevron {
+    transition: none;
+  }
+}

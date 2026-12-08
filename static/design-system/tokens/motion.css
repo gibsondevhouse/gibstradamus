@@ -1,0 +1,33 @@
+/* Skill Monger addition: names for the motion ladder DSH's components use.
+   DSH tokenizes only --sm-ease-in-out and three durations (tokens/foundation.css);
+   its component sheets hard-code the rest. The names below are those values,
+   counted across all ~240 DSH stylesheets, named by the job each one does.
+   Ported component sheets keep their literal values; new work uses these names. */
+:root {
+  /* Durations, shortest first. Counts are uses across DSH's component CSS. */
+  --sm-duration-fast: 100ms;      /* ×22  icon swaps, press feedback */
+  --sm-duration-hover: 120ms;     /* ×70  the default: hover fills, colour changes */
+  --sm-duration-control: 160ms;   /* ×16  segmented control thumb, toast, connection indicator */
+  --sm-duration-surface: 180ms;   /* ×22  segmented tabs, zoom controls, panels sliding */
+  --sm-duration-base: 200ms;      /* = --sm-transition-duration */
+  --sm-duration-slow: 300ms;      /* = --sm-transition-duration-slow */
+
+  /* Easings. */
+  --sm-ease: ease;                                          /* ×82  hovers and small state changes */
+  --sm-ease-standard: var(--sm-ease-in-out);                /* ×57  cubic-bezier(0.4, 0, 0.2, 1) */
+  --sm-ease-out: ease-out;                                  /* ×29  entrances */
+  --sm-ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);     /* turn navigator, chat jumps */
+  --sm-ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);      /* zoom controls */
+  --sm-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);        /* preset seat reveal */
+  --sm-ease-sine: cubic-bezier(0.36, 0, 0.64, 1);           /* ×6   skeleton and shimmer loops */
+
+  /* Menu surface timing, from DSH's MENU_TRANSITION_MS. DSH sets the first three
+     inline from script; here they are tokens, read by components/primitives/menu-surface.css. */
+  --sm-menu-enter: 40ms;
+  --sm-menu-dismiss: 80ms;
+  --sm-menu-replace: 10ms;
+  --sm-menu-prepare: 20ms;
+}
+
+/* DSH gates every hover behind (hover: hover) (×373) and gives most moving
+   parts a (prefers-reduced-motion: reduce) fallback (×61). New work does both. */

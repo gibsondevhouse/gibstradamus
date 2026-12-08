@@ -1,0 +1,2 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-account/src/client/AccountAvatar.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-account-account-avatar-image { display: block; width: 100%; height: 100%; border-radius: 50%; corner-shape: round; object-fit: cover; }

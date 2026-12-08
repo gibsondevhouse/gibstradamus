@@ -1,0 +1,23 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-cot-translation/src/client/Translation.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Translation shares reasoning typography and the Plugins form's tokens. */
+.sm-cot-translation-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-height: 28px; margin-bottom: 4px; }
+/* Offset the sm Button's 10px inline padding to align its label with the body. */
+.sm-cot-translation-toolbar > .sm-cot-translation-view-toggle { margin-inline-start: -10px; color: var(--sm-alias-label-tertiary); }
+.sm-cot-translation-toolbar > .sm-cot-translation-view-toggle:active:not(:disabled),
+.sm-cot-translation-toolbar > .sm-cot-translation-view-toggle:focus-visible:not(:disabled) { color: var(--sm-alias-label-secondary); }
+@media (hover: hover) {
+  .sm-cot-translation-toolbar > .sm-cot-translation-view-toggle:hover:not(:disabled) { color: var(--sm-alias-label-secondary); }
+}
+.sm-cot-translation-failure { color: var(--sm-alias-label-primary); font-size: var(--sm-content-font-size-secondary, 13px); }
+.sm-cot-translation-field { display: flex; flex-direction: column; gap: 8px; }
+.sm-cot-translation-field label { font-size: 13px; color: var(--sm-alias-label-primary); }
+.sm-cot-translation-field select { min-height: 32px; border: 0.5px solid var(--sm-alias-border-l4); border-radius: var(--sm-radius-md); background: var(--sm-alias-bg-base); color: var(--sm-alias-label-primary); padding: 0 8px; font: inherit; }
+.sm-cot-translation-field select:disabled { opacity: 0.5; cursor: default; }
+.sm-cot-translation-notice + .sm-cot-translation-notice, .sm-cot-translation-notice + .sm-cot-translation-field { margin-top: 12px; }
+.sm-cot-translation-notice { margin: 0; font-size: 13px; line-height: 20px; color: var(--sm-alias-label-secondary); }
+
+.sm-cot-translation-spinner { animation: sm-cot-translation-spin 1s linear infinite; }
+@keyframes sm-cot-translation-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .sm-cot-translation-spinner { animation: none; }
+}

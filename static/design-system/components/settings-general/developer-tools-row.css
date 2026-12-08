@@ -1,0 +1,21 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-general/src/client/DeveloperToolsRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-general-developer-tools-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-settings-general-developer-tools-row-title {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.sm-settings-general-developer-tools-row-description {
+  margin-top: 4px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}

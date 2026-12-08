@@ -1,0 +1,8 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-general/src/client/CurrentVersionRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-general-current-version-row {
+  padding: 16px 0;
+  color: var(--sm-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}

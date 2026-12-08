@@ -1,0 +1,182 @@
+/* Ported from deepseek-harness/packages/experimental/session-inspector/src/client/views/inspector.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-session-inspector {
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-primary);
+  font-size: 11px;
+  height: 100%;
+}
+
+.sm-session-inspector-toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-session-inspector-toolbar span:first-child { flex: 1; }
+.sm-session-inspector-toolbar button, .sm-session-inspector-record, .sm-session-inspector-preview, .sm-session-inspector-disclosure {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sm-session-inspector-toolbar button:disabled { color: var(--sm-alias-label-tertiary); cursor: default; }
+.sm-session-inspector-scroller { flex: 1; min-height: 0; overflow: auto; overflow-anchor: none; }
+.sm-session-inspector-table { width: 100%; min-width: 660px; table-layout: fixed; border-collapse: collapse; font-family: var(--sm-font-family-code); }
+.sm-session-inspector-table th { position: sticky; top: 0; z-index: 10; background: var(--sm-alias-bg-module-platform); text-align: left; }
+.sm-session-inspector-table th, .sm-session-inspector-table td { box-sizing: border-box; height: 30px; padding: 4px 8px; border-bottom: 0.5px solid var(--sm-alias-border-l1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm-session-inspector-id-column { width: 64px; }
+.sm-session-inspector-type-column { width: 190px; }
+.sm-session-inspector-type-header { display: flex; align-items: center; gap: 6px; }
+.sm-session-inspector-type-filter-button { display: inline-flex; border: none; border-radius: 3px; padding: 2px; background: transparent; color: inherit; cursor: pointer; }
+.sm-session-inspector-type-filter-button[aria-pressed='true'] { color: var(--sm-alias-state-business-primary); background: var(--sm-alias-interactive-bg-hover); }
+@media (hover: hover) {
+  .sm-session-inspector-type-filter-button:hover { color: var(--sm-alias-state-business-primary); background: var(--sm-alias-interactive-bg-hover); }
+}
+.sm-session-inspector-type-filter-panel {
+  position: fixed;
+  z-index: 1250;
+  width: 290px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 10px;
+  color: var(--sm-alias-label-primary);
+  font-size: 11px;
+  position-area: none;
+  top: max(12px, calc(anchor(bottom) + 4px));
+  bottom: 12px;
+  left: max(12px, anchor(left));
+  right: 12px;
+  position-try-fallbacks: --sm-types-window, --sm-types-opposite, --sm-types-wide-opposite, --sm-types-tall, --sm-types-viewport;
+  align-self: start;
+  justify-self: start;
+  height: fit-content;
+  min-height: 0;
+  margin: 0;
+}
+.sm-session-inspector-type-filter-input { width: 100%; box-sizing: border-box; padding: 5px 6px; border: 0.5px solid var(--sm-alias-border-l2); border-radius: 4px; background: transparent; color: inherit; font: inherit; }
+.sm-session-inspector-type-filter-help { margin: 6px 0; color: var(--sm-alias-label-secondary); }
+.sm-session-inspector-type-filter-options { max-height: 180px; overflow: auto; }
+.sm-session-inspector-type-filter-options button { display: block; width: 100%; padding: 4px 6px; border: none; background: transparent; color: inherit; font: inherit; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.sm-session-inspector-type-filter-options button[aria-selected='true'] { background: var(--sm-alias-interactive-bg-hover); color: var(--sm-alias-state-business-primary); }
+@media (hover: hover) {
+  .sm-session-inspector-type-filter-options button:hover { background: var(--sm-alias-interactive-bg-hover); color: var(--sm-alias-state-business-primary); }
+}
+.sm-session-inspector-type-filter-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.sm-session-inspector-type-filter-actions button { border: 0.5px solid var(--sm-alias-border-l2); border-radius: 4px; padding: 3px 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.sm-session-inspector-context-row .sm-session-inspector-record { color: var(--sm-alias-label-tertiary); }
+.sm-session-inspector-location-column { width: 65px; }
+.sm-session-inspector-time-column { width: 100px; }
+.sm-session-inspector-selected { background: var(--sm-alias-interactive-bg-hover); }
+@media (hover: hover) {
+  .sm-session-inspector-table tr:hover { background: var(--sm-alias-interactive-bg-hover); }
+}
+.sm-session-inspector-sticky { position: sticky; }
+.sm-session-inspector-table .sm-session-inspector-sticky { background: var(--sm-alias-bg-module-platform); }
+@media (hover: hover) {
+  .sm-session-inspector-table .sm-session-inspector-sticky:hover { background: var(--sm-alias-bg-module-platform); }
+}
+.sm-session-inspector-sticky.sm-session-inspector-selected .sm-session-inspector-record { color: var(--sm-alias-state-business-primary); }
+.sm-session-inspector-identity { color: var(--sm-alias-label-tertiary); }
+.sm-session-inspector-identity-text { display: block; overflow: hidden; text-overflow: ellipsis; }
+.sm-session-inspector-disclosure { width: 16px; padding: 0; }
+.sm-session-inspector-record, .sm-session-inspector-preview { padding: 0; text-align: left; }
+.sm-session-inspector-preview { display: block; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.sm-session-inspector-details { display: flex; flex: 0 0 40%; flex-direction: column; min-height: 0; max-height: 80%; overflow: hidden; }
+.sm-session-inspector-details-resize { flex: none; height: 5px; cursor: row-resize; touch-action: none; user-select: none; background: var(--sm-alias-border-l2); }
+.sm-session-inspector-details-resize:active,
+.sm-session-inspector-details-resize:focus-visible { background: var(--sm-alias-state-business-primary); }
+@media (hover: hover) {
+  .sm-session-inspector-details-resize:hover { background: var(--sm-alias-state-business-primary); }
+}
+.sm-session-inspector-details pre { flex: 1; min-height: 0; margin: 0; padding: 8px; font-family: var(--sm-font-family-code); font-size: inherit; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sm-session-inspector-mode-selector { border: none; background: var(--sm-alias-bg-module-platform); color: inherit; font: inherit; padding: 2px 4px; }
+.sm-session-inspector-mode-controls { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.sm-session-inspector-pick-button { display: inline-flex; align-items: center; justify-content: center; border-radius: 4px; padding: 3px; }
+.sm-session-inspector-pick-button[aria-pressed='true'] { background: var(--sm-alias-interactive-bg-hover); color: var(--sm-alias-state-business-primary); }
+@media (hover: hover) {
+  .sm-session-inspector-pick-button:hover { background: var(--sm-alias-interactive-bg-hover); color: var(--sm-alias-state-business-primary); }
+}
+.sm-session-inspector-pick-notice { flex: none; padding: 4px 8px; color: var(--sm-alias-label-secondary); border-bottom: 0.5px solid var(--sm-alias-border-l1); }
+.sm-session-inspector-chat-pick { position: fixed; z-index: 1201; pointer-events: none; background: color-mix(in srgb, var(--sm-alias-state-business-primary) 15%, transparent); outline: 1px solid var(--sm-alias-state-business-primary); border-radius: 4px; }
+.sm-session-inspector-chat-pick-mask { position: fixed; z-index: 1200; pointer-events: auto; background: transparent; cursor: crosshair; touch-action: none; }
+.sm-session-inspector-chat-reveal { position: fixed; z-index: 1200; pointer-events: none; border-radius: 6px; background: var(--sm-specific-bubble-highlight); outline: 1px solid var(--sm-alias-state-business-primary); }
+.sm-session-inspector-object-details { flex: 1; min-height: 0; overflow: auto; padding: 8px; }
+.sm-session-inspector-object-tree, .sm-session-inspector-object-tree ul { margin: 0; padding-inline-start: 16px; list-style: none; font-family: var(--sm-font-family-code); }
+.sm-session-inspector-object-tree li { padding: 2px 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.sm-session-inspector-object-tree summary { cursor: pointer; }
+.sm-session-inspector-object-field { color: var(--sm-alias-label-primary); }
+.sm-session-inspector-object-value { color: var(--sm-alias-label-secondary); }
+.sm-session-inspector-object-muted { color: var(--sm-alias-label-tertiary); }
+.sm-session-inspector-object-reference, .sm-session-inspector-object-breadcrumbs button { border: none; background: transparent; padding: 0; color: var(--sm-alias-state-business-primary); cursor: pointer; font: inherit; text-align: left; }
+@media (hover: hover) {
+  .sm-session-inspector-object-reference:hover { text-decoration: underline; }
+}
+.sm-session-inspector-object-breadcrumbs { position: sticky; top: -8px; z-index: 1; margin: -8px -8px 8px; padding: 6px 8px; overflow: auto; background: var(--sm-alias-bg-module-platform); border-bottom: 0.5px solid var(--sm-alias-border-l1); }
+.sm-session-inspector-object-breadcrumbs ol { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.sm-session-inspector-object-breadcrumbs li { display: flex; align-items: center; gap: 6px; flex: none; }
+.sm-session-inspector-object-breadcrumbs button { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-session-inspector-object-breadcrumbs button:disabled { color: var(--sm-alias-label-primary); cursor: default; }
+.sm-session-inspector-empty { padding: 12px; color: var(--sm-alias-label-tertiary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-session-inspector-table tr { animation: none; }
+}
+
+@position-try --sm-types-window {
+  position-area: none;
+  top: max(12px, calc(anchor(bottom) + 4px));
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  margin: 0;
+  align-self: safe start;
+  justify-self: safe end;
+}
+
+@position-try --sm-types-opposite {
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: max(12px, calc(anchor(top) + 4px));
+  align-self: end;
+}
+
+@position-try --sm-types-wide-opposite {
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: max(12px, calc(anchor(top) + 4px));
+  left: 12px;
+  right: 12px;
+  align-self: end;
+  justify-self: safe end;
+}
+
+@position-try --sm-types-tall {
+  position-area: none;
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: 12px;
+  left: max(12px, anchor(left));
+  right: 12px;
+  margin: 0;
+  align-self: safe start;
+  justify-self: start;
+}
+
+@position-try --sm-types-viewport {
+  position-area: none;
+  inset: max(12px, var(--sm-frame-overlay-top, 12px)) 12px 12px;
+  margin: 0;
+  align-self: safe start;
+  justify-self: safe end;
+}

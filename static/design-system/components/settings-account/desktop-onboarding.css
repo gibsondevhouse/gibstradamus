@@ -1,0 +1,348 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-account/src/client/DesktopOnboarding.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-account-desktop-onboarding-page {
+  --page-padding: clamp(40px, 8.333vw, 120px);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  color: var(--sm-alias-label-primary);
+  overflow: hidden;
+  animation: sm-settings-account-desktop-onboarding-page-enter 100ms ease-out;
+}
+
+/* Filter the source once: native translucent windows can retain sharp content beneath backdrop copies. */
+.sm-settings-account-desktop-onboarding-blurred { filter: var(--sm-mask-blur); }
+
+@keyframes sm-settings-account-desktop-onboarding-page-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sm-settings-account-desktop-onboarding-loading { display: grid; place-items: center; height: 100%; color: var(--sm-alias-label-tertiary); }
+
+.sm-settings-account-desktop-onboarding-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100% - 2 * var(--page-padding)), 1200px);
+  transform: translate(-50%, -50%);
+}
+
+.sm-settings-account-desktop-onboarding-copy h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 48px;
+  font-weight: 300;
+  outline: none;
+}
+
+html[data-platform='darwin'] .sm-settings-account-desktop-onboarding-copy h1 {
+  -webkit-app-region: initial;
+}
+
+.sm-settings-account-desktop-onboarding-brand {
+  font-family: var(--sm-font-family-brand);
+  font-size: inherit;
+  font-weight: 500;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.sm-settings-account-desktop-onboarding-page:lang(en) .sm-settings-account-desktop-onboarding-copy h1 {
+  font-family: var(--sm-font-family-brand);
+  font-weight: 300;
+}
+
+.sm-settings-account-desktop-onboarding-page:lang(en) :is(.sm-settings-account-desktop-onboarding-hero-description, .sm-settings-account-desktop-onboarding-subtitle, .sm-settings-account-desktop-onboarding-card-title, .sm-settings-account-desktop-onboarding-card-description) {
+  font-family: var(--sm-font-family-brand);
+}
+
+.sm-settings-account-desktop-onboarding-hero-description {
+  margin: 24px 0 0;
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 300;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-settings-account-desktop-onboarding-welcome {
+  max-width: 2200px;
+  width: 100%;
+  height: 100%;
+}
+
+.sm-settings-account-desktop-onboarding-welcome .sm-settings-account-desktop-onboarding-copy {
+  position: absolute;
+  top: 50%;
+  left: clamp(64px, calc(41.667vw - 300px), 200px);
+  width: 520px;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.sm-settings-account-desktop-onboarding-start {
+  display: flex;
+  width: 240px;
+  margin: 60px 0 0;
+}
+
+.sm-settings-account-desktop-onboarding-welcome-illustration {
+  position: absolute;
+  left: min(calc(41.667vw + 112.5px), 712.5px);
+  top: clamp(32px, calc(31.608vh - 157.65px), 133.145px);
+  width: 1247px;
+  height: 822px;
+  pointer-events: none;
+}
+
+.sm-settings-account-desktop-onboarding-welcome-artwork { position: absolute; left: -67px; top: -40px; width: 1331px; height: auto; }
+
+.sm-settings-account-desktop-onboarding-illustration img { display: block; width: 100%; height: auto; }
+
+.sm-settings-account-desktop-onboarding-credit {
+  display: grid;
+  grid-template-columns: minmax(0, 594px) minmax(0, 400px);
+  justify-content: center;
+  align-items: center;
+  gap: clamp(32px, calc((100vw - 994px) / 3), 164px);
+  max-width: 1196px;
+  transform: translate(-50%, calc(-50% - 5px));
+}
+
+.sm-settings-account-desktop-onboarding-credit-illustration { width: 100%; height: auto; aspect-ratio: 594 / 509; object-fit: contain; }
+.sm-settings-account-desktop-onboarding-credit .sm-settings-account-desktop-onboarding-copy { max-width: 400px; }
+.sm-settings-account-desktop-onboarding-credit-actions { display: flex; gap: 24px; margin-top: 60px; }
+.sm-settings-account-desktop-onboarding-credit-actions > button { flex: 1; max-width: 160px; }
+.sm-settings-account-desktop-onboarding-credit-actions .sm-settings-account-desktop-onboarding-later-action { background: var(--sm-alias-onboarding-secondary-fill); }
+@media (hover: hover) {
+  .sm-settings-account-desktop-onboarding-credit-actions .sm-settings-account-desktop-onboarding-later-action:hover:not(:disabled) {
+    background: linear-gradient(var(--sm-alias-interactive-bg-hover), var(--sm-alias-interactive-bg-hover)), var(--sm-alias-onboarding-secondary-fill);
+  }
+}
+.sm-settings-account-desktop-onboarding-page button { transition: background-color 120ms ease, color 120ms ease, opacity 120ms ease; }
+
+.sm-settings-account-desktop-onboarding-purpose, .sm-settings-account-desktop-onboarding-process {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  top: calc(50% - 188.5px);
+  transform: translateX(-50%);
+}
+
+.sm-settings-account-desktop-onboarding-purpose { max-width: 843px; }
+.sm-settings-account-desktop-onboarding-process { max-width: 1130px; }
+.sm-settings-account-desktop-onboarding-purpose .sm-settings-account-desktop-onboarding-copy, .sm-settings-account-desktop-onboarding-process .sm-settings-account-desktop-onboarding-copy { text-align: center; }
+.sm-settings-account-desktop-onboarding-purpose .sm-settings-account-desktop-onboarding-copy h1, .sm-settings-account-desktop-onboarding-process .sm-settings-account-desktop-onboarding-copy h1 { font-size: 28px; line-height: 39px; }
+.sm-settings-account-desktop-onboarding-purpose .sm-settings-account-desktop-onboarding-brand { line-height: 0; }
+.sm-settings-account-desktop-onboarding-subtitle { margin: 16px 0 0; font-size: 16px; line-height: 22px; font-weight: 300; color: var(--sm-alias-label-tertiary); }
+.sm-settings-account-desktop-onboarding-purpose-cards, .sm-settings-account-desktop-onboarding-process-cards { display: grid; width: 100%; gap: 16px; align-items: stretch; }
+.sm-settings-account-desktop-onboarding-purpose-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+.sm-settings-account-desktop-onboarding-process-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 225px; padding-block: 1.5px; box-sizing: border-box; }
+
+.sm-settings-account-desktop-onboarding-card {
+  -webkit-app-region: no-drag;
+  --card-border-stops: var(--sm-static-accent-700) 18.75%, var(--sm-static-accent-450) 51.78%, var(--sm-static-accent-300) 86.252%, var(--sm-static-accent-700);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 222px;
+  padding: 48.5px 32.5px 64.5px;
+  border: 0;
+  border-radius: 32px;
+  background: var(--sm-alias-onboarding-card-fill);
+  box-shadow: 8px 8px 24px color-mix(in srgb, var(--sm-alias-onboarding-accent) 8%, transparent),
+    4px 4px 12px color-mix(in srgb, var(--sm-alias-onboarding-accent) 4%, transparent);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(32.609px);
+  transition: background-color 120ms ease;
+}
+
+.sm-settings-account-desktop-onboarding-card::before, .sm-settings-account-desktop-onboarding-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 120ms ease, border-color 120ms ease;
+}
+.sm-settings-account-desktop-onboarding-card::before { border: 0.5px solid var(--sm-alias-border-l2); }
+.sm-settings-account-desktop-onboarding-card::after {
+  padding: 2px;
+  background: conic-gradient(from var(--sm-onboarding-border-angle), var(--card-border-stops));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .sm-settings-account-desktop-onboarding-card:hover::before { border-color: var(--sm-alias-border-l4); }
+
+  .sm-settings-account-desktop-onboarding-card:hover::after { opacity: 0.35; }
+}
+.sm-settings-account-desktop-onboarding-selected::before { opacity: 0; }
+.sm-settings-account-desktop-onboarding-selected::after { opacity: 1; }
+
+@media (hover: hover) {
+  .sm-settings-account-desktop-onboarding-selected:hover::after { opacity: 1; }
+}
+.sm-settings-account-desktop-onboarding-selected::after { animation: sm-settings-account-desktop-onboarding-border-sweep 14s linear infinite; }
+
+@property --sm-onboarding-border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 90deg;
+}
+
+@keyframes sm-settings-account-desktop-onboarding-border-sweep {
+  from { --sm-onboarding-border-angle: 90deg; }
+  to { --sm-onboarding-border-angle: 450deg; }
+}
+.sm-settings-account-desktop-onboarding-card:focus-visible, html:not([data-input-modality='pointer']) .sm-settings-account-desktop-onboarding-card:has(:focus-visible) { outline: 2px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary)); outline-offset: 5px; }
+.sm-settings-account-desktop-onboarding-card[aria-disabled='true'] { cursor: wait; }
+.sm-settings-account-desktop-onboarding-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 40px; margin-bottom: 12px; }
+.sm-settings-account-desktop-onboarding-card-checkbox { position: static; }
+.sm-settings-account-desktop-onboarding-card .sm-settings-account-desktop-onboarding-card-checkbox input:focus-visible, .sm-settings-account-desktop-onboarding-card .sm-settings-account-desktop-onboarding-card-checkbox input:focus-visible + span { outline: none; }
+.sm-settings-account-desktop-onboarding-card-checkbox::after { content: ''; position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+.sm-settings-account-desktop-onboarding-file-icons { display: flex; align-items: center; gap: clamp(2px, 0.56vw, 8px); }
+.sm-settings-account-desktop-onboarding-file-icons > svg { flex: none; transform-origin: left center; }
+.sm-settings-account-desktop-onboarding-icons-entering > svg { animation: sm-settings-account-desktop-onboarding-icon-enter var(--sm-transition-duration) var(--sm-ease-in-out) both; }
+.sm-settings-account-desktop-onboarding-icons-entering > svg:nth-child(2) { animation-delay: 30ms; }
+.sm-settings-account-desktop-onboarding-icons-entering > svg:nth-child(3) { animation-delay: 50ms; }
+.sm-settings-account-desktop-onboarding-icons-entering > svg:nth-child(4) { animation-delay: 62ms; }
+.sm-settings-account-desktop-onboarding-icons-entering > svg:nth-child(5) { animation-delay: 70ms; }
+
+@keyframes sm-settings-account-desktop-onboarding-icon-enter {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+.sm-settings-account-desktop-onboarding-card-title { font-size: 20px; line-height: 28px; font-weight: 400; }
+.sm-settings-account-desktop-onboarding-card-description { margin-top: 8px; font-size: 15px; line-height: 21px; font-weight: 300; color: var(--sm-alias-label-tertiary); }
+.sm-settings-account-desktop-onboarding-process-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: 12px; }
+.sm-settings-account-desktop-onboarding-primary-action { position: absolute; top: 100%; width: 100%; min-height: 44px; display: flex; justify-content: center; margin-top: 100px; }
+.sm-settings-account-desktop-onboarding-primary-action > button { width: min(240px, 100%); }
+.sm-settings-account-desktop-onboarding-primary-action > button[aria-disabled='true'] { cursor: wait; }
+
+.sm-settings-account-desktop-onboarding-navigation {
+  pointer-events: none;
+  position: absolute;
+  bottom: clamp(24px, 7.61vh, 70px);
+  left: 50%;
+  width: min(calc(100% - 2 * var(--page-padding)), 1200px);
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+}
+
+.sm-settings-account-desktop-onboarding-navigation button { pointer-events: auto; }
+.sm-settings-account-desktop-onboarding-navigation button { display: flex; align-items: center; gap: 20px; padding: 0; border: 0; background: transparent; color: var(--sm-alias-label-tertiary); font: inherit; font-size: 16px; font-weight: 300; line-height: 32px; cursor: pointer; }
+.sm-settings-account-desktop-onboarding-navigation button:focus-visible { outline: 2px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary)); outline-offset: 5px; }
+@media (hover: hover) {
+  .sm-settings-account-desktop-onboarding-navigation button:hover:not(:disabled) { color: var(--sm-alias-label-primary); }
+}
+.sm-settings-account-desktop-onboarding-back-icon { width: 17px; height: 14px; flex: none; background: currentColor; mask-size: contain; mask-repeat: no-repeat; mask-position: center; }
+.sm-settings-account-desktop-onboarding-status { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); font-size: 14px; line-height: 22px; }
+.sm-settings-account-desktop-onboarding-confirmation { padding: 22px 24px 0; color: var(--sm-alias-label-primary); }
+.sm-settings-account-desktop-onboarding-confirmation-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.sm-settings-account-desktop-onboarding-confirmation h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; }
+.sm-settings-account-desktop-onboarding-confirmation-close { display: flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border: 0; border-radius: 28px; background: transparent; color: var(--sm-alias-label-secondary); cursor: pointer; }
+@media (hover: hover) {
+  .sm-settings-account-desktop-onboarding-confirmation-close:hover { background: var(--sm-alias-interactive-bg-hover); }
+}
+.sm-settings-account-desktop-onboarding-confirmation p { margin: 0; font-size: 14px; line-height: 22px; }
+.sm-settings-account-desktop-onboarding-confirmation-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.sm-settings-account-desktop-onboarding-dialog-button { border-radius: 12px; font-family: var(--sm-font-family); font-weight: 500; }
+.sm-settings-account-desktop-onboarding-dialog-button:first-child { font-weight: 400; }
+
+@media (max-height: 760px) {
+  .sm-settings-account-desktop-onboarding-purpose, .sm-settings-account-desktop-onboarding-process { top: calc(50% - 180px); }
+
+  .sm-settings-account-desktop-onboarding-purpose .sm-settings-account-desktop-onboarding-copy h1, .sm-settings-account-desktop-onboarding-process .sm-settings-account-desktop-onboarding-copy h1 { font-size: 28px; line-height: 39px; }
+
+  .sm-settings-account-desktop-onboarding-subtitle { margin-top: 16px; line-height: 21px; }
+
+  .sm-settings-account-desktop-onboarding-card { padding: 24.5px 32.5px 32.5px; min-height: 187px; }
+
+  .sm-settings-account-desktop-onboarding-process-cards { min-height: 0; padding-block: 0; }
+
+  .sm-settings-account-desktop-onboarding-primary-action { margin-top: 40px; }
+
+  .sm-settings-account-desktop-onboarding-credit-actions { margin-top: 32px; }
+}
+
+@media (max-width: 1200px) {
+  .sm-settings-account-desktop-onboarding-welcome-illustration { left: calc(73.333vw - 267.5px); }
+}
+
+@media (min-height: 920px) {
+  .sm-settings-account-desktop-onboarding-welcome-illustration { top: calc(50% - 326.855px); }
+}
+
+@media (max-width: 1100px) {
+  .sm-settings-account-desktop-onboarding-page { --page-padding: 40px; }
+
+  .sm-settings-account-desktop-onboarding-copy h1 { font-size: 26px; line-height: 40px; }
+
+  .sm-settings-account-desktop-onboarding-hero-description { font-size: 16px; line-height: 28px; }
+
+  .sm-settings-account-desktop-onboarding-welcome .sm-settings-account-desktop-onboarding-copy h1 { font-size: 28px; line-height: 48px; }
+
+  .sm-settings-account-desktop-onboarding-file-icons { gap: 3px; }
+}
+
+@media (max-height: 560px) {
+  .sm-settings-account-desktop-onboarding-page { overflow: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-settings-account-desktop-onboarding-page button, .sm-settings-account-desktop-onboarding-card, .sm-settings-account-desktop-onboarding-card::before, .sm-settings-account-desktop-onboarding-card::after { transition: none; }
+
+  .sm-settings-account-desktop-onboarding-page, .sm-settings-account-desktop-onboarding-file-icons > svg, .sm-settings-account-desktop-onboarding-selected::after { animation: none; }
+}
+
+.sm-settings-account-desktop-onboarding-page .sm-settings-account-desktop-onboarding-action {
+  height: 44px;
+  border-radius: 12px;
+  padding: 0 24px;
+  font-family: var(--sm-font-family);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.sm-settings-account-desktop-onboarding-page .sm-settings-account-desktop-onboarding-action:focus-visible {
+  outline: 2px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 3px;
+}
+
+.sm-settings-account-desktop-onboarding-page:lang(en) .sm-settings-account-desktop-onboarding-navigation button {
+  font-family: var(--sm-font-family-brand);
+}
+
+.sm-settings-account-desktop-onboarding-card-checkbox input { position: absolute; width: 24px; height: 24px; margin: 0; opacity: 0; }
+.sm-settings-account-desktop-onboarding-indicator {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--sm-alias-onboarding-checkbox-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sm-alias-label-primary-foreground);
+  pointer-events: none;
+}
+
+.sm-settings-account-desktop-onboarding-indicator svg { visibility: hidden; }
+.sm-settings-account-desktop-onboarding-card-checkbox input:checked + .sm-settings-account-desktop-onboarding-indicator {
+  border-color: var(--sm-alias-brand-primary);
+  background: var(--sm-alias-brand-primary);
+}
+.sm-settings-account-desktop-onboarding-card-checkbox input:checked + .sm-settings-account-desktop-onboarding-indicator svg { visibility: visible; }

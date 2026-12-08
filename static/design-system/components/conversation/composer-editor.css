@@ -1,0 +1,32 @@
+/* Ported from deepseek-harness/packages/client/ui-conversation/src/client/input/editor/composer-editor.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Shared inline reference treatment; hover does not change text metrics. */
+.sm-conversation-composer-editor-reference {
+  padding: 0 4px;
+  border-radius: var(--sm-radius-sm);
+  line-height: inherit;
+  vertical-align: baseline;
+  color: var(--sm-alias-state-business-primary);
+  background: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (hover: hover) {
+  .sm-conversation-composer-editor-reference:hover {
+    background: var(--sm-alias-state-business-tertiary);
+  }
+}
+
+.sm-conversation-composer-editor-openable {
+  cursor: pointer;
+}
+
+/* A command chip selected by its first deletion keystroke keeps the hover tint until the next deletion removes it. */
+[data-composer-command][data-selected] > .sm-conversation-composer-editor-reference {
+  background: var(--sm-alias-state-business-tertiary);
+}
+
+.sm-conversation-composer-editor-text-ref {
+  display: inline-block;
+  max-width: 100%;
+}

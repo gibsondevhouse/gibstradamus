@@ -1,0 +1,111 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/ChangesLoading.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The changes view while it reads: one status line, then file cards drawn as skeletons. The cards copy `.file` and
+   `.fileHeader` of ChangesTab.module.css; the fill and pulse copy the Plugins page skeleton. */
+
+.sm-forge-changes-loading-status {
+  display: flex;
+  align-items: center;
+  min-height: 20px;
+  margin: 0 0 10px;
+  padding: 0 4px;
+  color: var(--sm-alias-label-secondary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: 20px;
+}
+
+.sm-forge-changes-loading-fill {
+  border-radius: var(--sm-radius-xs);
+  background: var(--sm-alias-bg-skeleton);
+  animation: sm-forge-changes-loading-forge-skeleton-pulse 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+}
+
+@keyframes sm-forge-changes-loading-forge-skeleton-pulse {
+  0% { opacity: 1; }
+  40% { opacity: 0.6; }
+  80%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-forge-changes-loading-fill { animation: none; }
+}
+
+.sm-forge-changes-loading-file {
+  overflow: clip;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-lg);
+  background: var(--forge-changes-bg);
+}
+
+.sm-forge-changes-loading-file + .sm-forge-changes-loading-file {
+  margin-top: 12px;
+}
+
+@container forge-changes (max-width: 380px) {
+  .sm-forge-changes-loading-file + .sm-forge-changes-loading-file {
+    margin-top: 8px;
+  }
+}
+
+.sm-forge-changes-loading-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 36px;
+  padding: 0 10px 0 12px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l3);
+  background: linear-gradient(var(--sm-alias-interactive-bg-hover), var(--sm-alias-interactive-bg-hover)), var(--forge-changes-bg);
+}
+
+.sm-forge-changes-loading-folded .sm-forge-changes-loading-header {
+  border-bottom: 0;
+}
+
+.sm-forge-changes-loading-icon,
+.sm-forge-changes-loading-box {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.sm-forge-changes-loading-path {
+  height: 10px;
+}
+
+.sm-forge-changes-loading-counts {
+  flex: none;
+  width: 52px;
+  height: 10px;
+  margin-left: auto;
+}
+
+.sm-forge-changes-loading-lines {
+  display: grid;
+  padding: 5px 0;
+}
+
+.sm-forge-changes-loading-split {
+  grid-template-columns: 1fr 1fr;
+}
+
+.sm-forge-changes-loading-column + .sm-forge-changes-loading-column {
+  border-left: 0.5px solid var(--sm-alias-border-l3);
+}
+
+.sm-forge-changes-loading-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 18px;
+  padding: 0 12px;
+}
+
+.sm-forge-changes-loading-number {
+  flex: none;
+  width: 20px;
+  height: 8px;
+}
+
+.sm-forge-changes-loading-code {
+  height: 8px;
+}

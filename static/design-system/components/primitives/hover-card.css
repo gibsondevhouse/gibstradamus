@@ -1,0 +1,151 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/HoverCard.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Block, not inline-flex: consumers wrap full-width list rows and an
+ * inline wrapper would shrink them; the card still measures this rect. */
+.sm-hover-card {
+  position: relative;
+  display: block;
+}
+
+/* The preview remains hit-testable so pointer entry cancels the grace close. */
+.sm-hover-card-card {
+  position: fixed;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 244px;
+  padding: 12px 16px;
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-hovercard-bg);
+  box-shadow: var(--sm-shadow-lv3);
+}
+
+/* A compact card sits beside its anchor's end edge with its top on the
+   anchor's top: the insets keep it 8px from the anchor and from the viewport's
+   edges. When that would cross the viewport, the first fallback that fits
+   places it: beside the start edge; on either side with its bottom at the
+   viewport's margin; then, with room on neither side, below the anchor from
+   the anchor's start edge, or above it, so the card does not cover its anchor.
+   A card too tall for that holds the viewport's bottom and end margins.
+   Chromium tries five fallbacks, so there the browser's own overflow shift
+   keeps such a card inside the viewport instead, against its edges. */
+.sm-hover-card-compact {
+  position-area: inline-end span-block-end;
+  inset: 0 8px 8px;
+  position-try-fallbacks:
+    flip-inline,
+    --sm-hover-card-low,
+    --sm-hover-card-low flip-inline,
+    --sm-hover-card-below,
+    --sm-hover-card-above,
+    --sm-hover-card-held;
+}
+
+@position-try --sm-hover-card-low {
+  position-area: inline-end span-all;
+  align-self: end;
+}
+
+@position-try --sm-hover-card-below {
+  position-area: block-end span-inline-end;
+  inset: 8px 8px 8px 0;
+}
+
+@position-try --sm-hover-card-above {
+  position-area: block-start span-inline-end;
+  inset: 8px 8px 8px 0;
+}
+
+@position-try --sm-hover-card-held {
+  position-area: span-all;
+  justify-self: end;
+  align-self: end;
+}
+
+.sm-hover-card-copyable {
+  cursor: pointer;
+}
+
+.sm-hover-card-copyable:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.sm-hover-card-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sm-hover-card-copied {
+  color: var(--sm-alias-hovercard-label-primary);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.sm-hover-card-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sm-hover-card-preview {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-bg-layer-1);
+  color: var(--sm-alias-label-primary);
+  box-shadow: var(--sm-elevation-panel);
+  opacity: 1;
+  transition: opacity var(--sm-hover-preview-fade) linear;
+}
+
+@starting-style {
+  .sm-hover-card-preview { opacity: 0; }
+}
+
+.sm-hover-card-preview[data-closing] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-hover-card-preview { transition: none; }
+}
+
+.sm-hover-card-inline { display: inline; }
+.sm-hover-card-media {
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  overflow: auto;
+  padding: 8px;
+  border: 0;
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-specific-menu);
+  backdrop-filter: var(--sm-menu-backdrop-filter);
+  box-shadow: var(--sm-elevation-panel);
+}
+
+.sm-hover-card-fit-content {
+  width: max-content;
+}
+
+.sm-hover-card-portal {
+  display: contents;
+}
+
+.sm-hover-card-bridge {
+  position: fixed;
+  z-index: 100;
+}
+
+/* The display:contents portal has no box to subtract from native drag regions. */
+:where(html[data-platform='darwin']) .sm-hover-card-card,
+:where(html[data-platform='darwin']) .sm-hover-card-bridge {
+  -webkit-app-region: no-drag;
+}

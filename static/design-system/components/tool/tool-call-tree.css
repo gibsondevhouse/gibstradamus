@@ -1,0 +1,28 @@
+/* Ported from deepseek-harness/packages/client/ui-tool/src/client/tool/ToolCallTree.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-tool-call-tree-call-row {
+  border-radius: var(--sm-radius-sm);
+}
+
+.sm-tool-call-tree-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sm-tool-call-tree-omission {
+  cursor: pointer;
+  border-radius: var(--sm-radius-sm);
+}
+
+/* Rows under a call's first row: indented past its icon, with a guide on its title edge. */
+.sm-tool-call-tree-nested {
+  margin: 4px 0 2px 22px;
+  padding-left: 8px;
+  border-left: 0.5px solid var(--sm-alias-border-l2);
+}
+
+/* The sub-call under a collapsed, running program call: one row high, whatever its view renders. */
+.sm-tool-call-tree-current-sub-call {
+  overflow: hidden;
+  height: calc(24px + var(--sm-content-font-delta, 0px));
+}

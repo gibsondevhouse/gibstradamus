@@ -1,0 +1,31 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/ChangedFiles.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The same directory rows fit a portal menu and the changes pane's navigation column. */
+.sm-forge-changed-files { box-sizing: border-box; width: 100%; min-width: 0; display: flex; flex-direction: column; min-height: 0; color: var(--sm-alias-label-primary); font-size: 12px; }
+.sm-forge-changed-files-search { padding: 8px; }
+.sm-forge-changed-files-rows { overflow: auto; min-height: 0; padding: 0 4px 6px; }
+.sm-forge-changed-files-row { box-sizing: border-box; display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; min-height: 30px; padding: 4px 6px; border: 0; border-radius: var(--sm-radius-sm); background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.sm-forge-changed-files-row svg { flex: none; }
+.sm-forge-changed-files-name { flex: 1; }
+/* Unresolved host review threads of a file, in the thread count chip treatment of the file header. */
+.sm-forge-changed-files-threads { flex: none; min-width: 16px; padding: 0 5px; box-sizing: border-box; border-radius: var(--sm-radius-xs); background: var(--sm-alias-interactive-bg-hover); color: var(--sm-alias-label-secondary); font-size: 11px; line-height: 16px; text-align: center; }
+.sm-forge-changed-files-selected { background: var(--sm-alias-interactive-bg-hover); }
+/* A viewed file, or a directory whose files are all viewed, recedes so the files left to review stand out; the
+   disclosure chevron and the unresolved thread count keep their weight. */
+.sm-forge-changed-files-viewed .sm-forge-changed-files-name { color: var(--sm-alias-label-tertiary); }
+.sm-forge-changed-files-viewed > :not(.sm-forge-changed-files-chevron):not(.sm-forge-changed-files-name):not(.sm-forge-changed-files-threads) { opacity: 0.5; }
+.sm-forge-changed-files-chevron { display: inline-flex; flex: 0 0 12px; }
+.sm-forge-changed-files-collapsed { transform: rotate(-90deg); }
+.sm-forge-changed-files-empty { padding: 12px 8px; color: var(--sm-alias-label-secondary); }
+.sm-forge-changed-files-menu { width: min(360px, calc(100vw - 24px)); }
+.sm-forge-changed-files-trigger { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border: 0; border-radius: var(--sm-radius-sm); background: transparent; color: var(--sm-alias-label-primary); font: inherit; white-space: nowrap; cursor: pointer; }
+.sm-forge-changed-files-trigger:disabled { color: var(--sm-alias-label-tertiary); cursor: default; }
+/* The label ends in an ellipsis once its toolbar lets the entry shrink. */
+.sm-forge-changed-files-anchor { min-width: 0; max-width: 100%; }
+.sm-forge-changed-files-trigger { min-width: 0; max-width: 100%; }
+.sm-forge-changed-files-trigger-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sm-forge-changed-files-trigger-chevron { flex: none; }
+@media (hover: hover) { .sm-forge-changed-files-row:hover, .sm-forge-changed-files-trigger:hover:not(:disabled) { background: var(--sm-alias-interactive-bg-hover); } }
+@media (pointer: coarse) { .sm-forge-changed-files-row { min-height: 44px; } .sm-forge-changed-files-search input { font-size: 16px; } }
+
+.sm-forge-changed-files-search-input { box-sizing: border-box; width: 100%; max-width: 100%; }
+.sm-forge-changed-files-search-input input::placeholder { color: var(--sm-alias-label-secondary); }

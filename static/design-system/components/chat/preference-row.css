@@ -1,0 +1,67 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/settings/PreferenceRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Chat preference row: label plus selector pill. */
+
+.sm-chat-preference-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-chat-preference-row-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 48px;
+}
+
+/* Narrow settings panel: the 48px gutter separates the label from its control
+   across a wide row and only squeezes the label here. */
+@media (max-width: 767px) {
+  html:not([data-windows-titlebar]):not([data-platform='darwin']) .sm-chat-preference-row-row-text {
+    padding-right: 16px;
+  }
+}
+
+.sm-chat-preference-row-title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-chat-preference-row-desc {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-chat-preference-row-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-module-platform);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-chat-preference-row-selector:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-chat-preference-row-chevron {
+  flex: none;
+}

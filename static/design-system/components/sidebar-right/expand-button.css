@@ -1,0 +1,22 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-right/src/client/shell/ExpandButton.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Align with the shared compact Button used by the adjacent More action. */
+.sm-sidebar-right-expand-button {
+  flex: none;
+  width: 28px;
+  padding: 0;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-sidebar-right-expand-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sm-sidebar-right-expand-button-expanded {
+  visibility: hidden;
+}
+
+/* The left sidebar's panel icon, mirrored: the divider moves to the right side. */
+.sm-sidebar-right-expand-button-icon {
+  transform: scaleX(-1);
+}

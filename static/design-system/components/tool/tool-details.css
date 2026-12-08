@@ -1,0 +1,267 @@
+/* Ported from deepseek-harness/packages/client/ui-tool/src/client/tool/components/ToolDetails.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-tool-details {
+  margin: 4px 0 4px 4px;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-markdown-code-block);
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xs-13);
+  overflow: hidden;
+}
+
+.sm-tool-details-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.sm-tool-details-item,
+.sm-tool-details-empty {
+  margin: 0;
+  padding: 10px 14px;
+}
+
+.sm-tool-details-item + .sm-tool-details-item {
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-tool-details[data-inspect]:not([data-caption]) > .sm-tool-details-list > .sm-tool-details-item,
+.sm-tool-details[data-inspect]:not([data-caption]) .sm-tool-details-empty,
+.sm-tool-details[data-inspect] .sm-tool-details-caption {
+  padding-inline-end: 88px;
+}
+
+.sm-tool-details-caption {
+  padding: 10px 14px 6px;
+  color: var(--sm-alias-label-caption);
+  font-size: 12px;
+}
+
+.sm-tool-details-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sm-tool-details-text {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sm-tool-details-status {
+  flex: none;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 18px;
+  font-size: 16px;
+  line-height: 18px;
+}
+
+.sm-tool-details-pending {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--sm-alias-label-tertiary);
+  border-radius: 2px;
+}
+
+.sm-tool-details-heading[data-has-status] .sm-tool-details-text {
+  flex-basis: 12em;
+}
+
+.sm-tool-details-status-text {
+  margin-inline-start: auto;
+  color: var(--sm-alias-label-caption);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sm-tool-details-previous,
+.sm-tool-details-unchanged {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-tool-details-item[data-change='added'] .sm-tool-details-status {
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-tool-details-item[data-change='removed'] .sm-tool-details-status {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-tool-details-item[data-change='removed'] .sm-tool-details-text {
+  color: var(--sm-alias-label-tertiary);
+  text-decoration: line-through;
+}
+
+.sm-tool-details-unchanged {
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-tool-details-unchanged summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.sm-tool-details-unchanged summary::-webkit-details-marker {
+  display: none;
+}
+
+.sm-tool-details-unchanged[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.sm-tool-details-fields {
+  margin: 0;
+}
+
+.sm-tool-details-heading + .sm-tool-details-fields {
+  margin-top: 6px;
+}
+
+.sm-tool-details-field {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  gap: 12px;
+}
+
+.sm-tool-details-field + .sm-tool-details-field {
+  margin-top: 4px;
+}
+
+.sm-tool-details-field dt {
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-tool-details-field dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sm-tool-details-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--sm-alias-label-caption);
+  font-size: 12px;
+}
+
+.sm-tool-details-badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: currentColor;
+}
+
+.sm-tool-details-badge[data-tone='info'] { color: var(--sm-alias-state-business-primary); }
+.sm-tool-details-badge[data-tone='success'] { color: var(--sm-alias-state-success-primary); }
+.sm-tool-details-badge[data-tone='warning'] { color: var(--sm-alias-state-warn-primary); }
+.sm-tool-details-badge[data-tone='error'] { color: var(--sm-alias-state-error-primary); }
+
+.sm-tool-details-subtitle {
+  margin-top: 3px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.sm-tool-details[data-compact] > .sm-tool-details-list > .sm-tool-details-item {
+  padding: 6px 10px;
+}
+
+.sm-tool-details[data-compact] .sm-tool-details-caption {
+  padding: 6px 10px 4px;
+}
+
+.sm-tool-details-description {
+  margin: 6px 0;
+  color: var(--sm-alias-label-caption);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sm-tool-details-lines {
+  margin: 6px 0 0;
+  padding-inline-start: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sm-tool-details-lines li + li { margin-top: 4px; }
+
+.sm-tool-details-group {
+  margin-top: 8px;
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-tool-details-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0 0;
+  color: var(--sm-alias-label-caption);
+  list-style: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.sm-tool-details-group > summary::-webkit-details-marker { display: none; }
+.sm-tool-details-group[open] > summary svg { transform: rotate(90deg); }
+.sm-tool-details-group > summary svg { flex: none; }
+.sm-tool-details-group .sm-tool-details-list { max-height: none; overflow: visible; }
+.sm-tool-details-group .sm-tool-details-item { padding: 9px 0 2px 20px; }
+
+.sm-tool-details-prose,
+.sm-tool-details-code {
+  max-width: 100%;
+  font-size: 13px;
+}
+
+.sm-tool-details-prose { margin-top: 8px; }
+
+.sm-tool-details .sm-tool-details-item > .sm-tool-details-code {
+  margin: 8px 0 0;
+  max-height: 240px;
+  overflow: auto;
+}
+
+.sm-tool-details .sm-tool-details-item:has(> .sm-tool-details-code:only-child) { padding: 0; }
+.sm-tool-details .sm-tool-details-item > .sm-tool-details-code:only-child { margin: 0; }
+
+.sm-tool-details .sm-tool-details-group .sm-tool-details-item:has(> .sm-tool-details-code:only-child) {
+  padding: 4px 0 0 20px;
+}
+
+.sm-tool-details-path {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-tool-details-path:hover { text-decoration: underline; }
+}
+.sm-tool-details-path:focus-visible { outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary)); outline-offset: 3px; }

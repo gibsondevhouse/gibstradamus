@@ -1,0 +1,21 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-session-log/src/client/UploadRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-session-log-upload-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-settings-session-log-upload-row-title {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.sm-settings-session-log-upload-row-description {
+  margin-top: 4px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}

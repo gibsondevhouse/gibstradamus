@@ -1,0 +1,72 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/SegmentedTabs.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-segmented-tabs {
+  --segmented-tabs-inset: 4px;
+
+  position: relative;
+  display: grid;
+  padding: var(--segmented-tabs-inset);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-bg-module-platform);
+}
+
+.sm-segmented-tabs-indicator {
+  position: absolute;
+  inset: var(--segmented-tabs-inset) auto var(--segmented-tabs-inset) var(--segmented-tabs-inset);
+  box-sizing: border-box;
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-layer-3);
+  transition: transform 180ms ease;
+  pointer-events: none;
+}
+
+.sm-segmented-tabs-tab {
+  position: relative;
+  justify-content: center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--sm-radius-md);
+  font-size: 14px;
+  line-height: 20px;
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  transition: color 180ms ease;
+}
+
+.sm-segmented-tabs-tab[aria-selected='true'] {
+  background: transparent;
+  color: var(--sm-alias-label-primary);
+}
+
+@media (hover: hover) {
+  .sm-segmented-tabs-tab:hover:not(:disabled) {
+    background: transparent;
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-segmented-tabs-tab[aria-selected='true'] {
+  font-weight: 500;
+}
+
+.sm-segmented-tabs[data-size='sm'] {
+  --segmented-tabs-inset: 2px;
+
+  border-radius: calc(var(--sm-radius-md) + var(--segmented-tabs-inset));
+}
+
+.sm-segmented-tabs[data-size='sm'] .sm-segmented-tabs-tab {
+  height: 30px;
+}
+
+.sm-segmented-tabs-tab:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-segmented-tabs-indicator,
+  .sm-segmented-tabs-tab {
+    transition: none;
+  }
+}

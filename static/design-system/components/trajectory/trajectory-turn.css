@@ -1,0 +1,17 @@
+/* Ported from deepseek-harness/packages/client/ui-trajectory/src/client/TrajectoryTurn.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* One turn block: sticky header + padded body with 10px item gap. */
+
+.sm-trajectory-turn {
+  width: 100%;
+}
+
+.sm-trajectory-turn-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 8px 16px 22px;
+}

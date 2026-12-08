@@ -1,0 +1,53 @@
+/* Ported from deepseek-harness/packages/client/ui-attachment/src/DropOverlay.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Drag events must keep reaching the page so the owner's enter/leave count
+   stays balanced. */
+.sm-attachment-drop-overlay-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background-color: var(--sm-alias-bg-mask-drop);
+  backdrop-filter: blur(10px);
+  animation: sm-attachment-drop-overlay-fade-in 160ms ease-out;
+}
+
+@keyframes sm-attachment-drop-overlay-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-attachment-drop-overlay-mask {
+    animation: none;
+  }
+}
+
+.sm-attachment-drop-overlay-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -3%;
+  padding: 0 40px;
+  color: var(--sm-alias-label-primary);
+  text-align: center;
+}
+
+.sm-attachment-drop-overlay-illustration {
+  width: 115px;
+  height: 84px;
+}
+
+.sm-attachment-drop-overlay-title {
+  margin-top: 16px;
+  font: var(--sm-font-l-20);
+}
+
+.sm-attachment-drop-overlay-desc {
+  margin-top: 16px;
+  font: var(--sm-font-s-14);
+  color: var(--sm-alias-label-tertiary);
+  white-space: pre-wrap;
+}

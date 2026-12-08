@@ -1,0 +1,6 @@
+/* Ported from deepseek-harness/packages/client/ui-deliverables/src/client/PresentRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/** Present status remains readable beside long workspace paths. */
+.sm-deliverables-present-row-summary { margin-left: 8px; display: flex; align-items: center; gap: 8px; min-width: 0; color: inherit; font-size: 12px; }
+.sm-deliverables-present-row-summary > :first-child { flex-shrink: 0; }
+.sm-deliverables-present-row-paths { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-deliverables-present-row-output { margin: 8px 0; padding: 12px; border-radius: var(--sm-radius-lg); background: var(--sm-alias-bg-layer-1); color: var(--sm-alias-label-secondary); white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--sm-font-family-code); font-size: 12px; }

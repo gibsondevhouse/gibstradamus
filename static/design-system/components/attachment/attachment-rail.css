@@ -1,0 +1,123 @@
+/* Ported from deepseek-harness/packages/client/ui-attachment/src/AttachmentRail.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-attachment-rail {
+  position: relative;
+  min-width: 0;
+}
+
+.sm-attachment-rail-rail {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* Edge arrows page the overflow; the scrollbar stays hidden (both engines). */
+  scrollbar-width: none;
+  /* The rail scrolls on the composer's elevated input surface: bind the l2
+     pair (ui-theme styles/scrollbar.css rebinding contract) so anything that
+     does draw a thumb here matches the surface. */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+}
+
+.sm-attachment-rail-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.sm-attachment-rail-item {
+  flex: none;
+  height: 64px;
+}
+
+.sm-attachment-rail-thumbnail {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+  border: 0.5px solid var(--sm-alias-border-l2-darkmode-thin);
+  border-radius: var(--sm-radius-xl);
+  background: var(--sm-alias-interactive-bg-hover);
+  cursor: zoom-in;
+}
+
+.sm-attachment-rail-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sm-attachment-rail-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--sm-alias-button-contrast-fill);
+  color: var(--sm-alias-label-primary-inverted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.sm-attachment-rail-remove:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .sm-attachment-rail-item:hover .sm-attachment-rail-remove {
+    opacity: 1;
+  }
+}
+
+/* Touch surfaces have no hover to reveal the control. */
+@media (hover: none), (pointer: coarse) {
+  .sm-attachment-rail-remove {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-attachment-rail-remove {
+    transition: none;
+  }
+}
+.sm-attachment-rail-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  --sm-elevation-stroke-color: var(--sm-alias-border-l2-darkmode-thin);
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--sm-specific-input-major);
+  color: var(--sm-alias-label-secondary);
+  box-shadow: var(--sm-elevation-panel);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+@media (hover: hover) {
+  .sm-attachment-rail-arrow:hover {
+    background: var(--sm-alias-interactive-bg-hover-solid);
+  }
+}
+
+.sm-attachment-rail-arrow-left {
+  left: 4px;
+}
+
+.sm-attachment-rail-arrow-right {
+  right: 4px;
+}

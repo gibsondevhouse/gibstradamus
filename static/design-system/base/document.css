@@ -1,0 +1,84 @@
+/* Document defaults, ported from deepseek-harness/packages/client/web/src/base.css
+   (MIT, see design-system/NOTICE.md). DSH's Electron window-drag rules are left out:
+   Skill Monger runs in a browser. Text selection, caret and the icon class are
+   Skill Monger additions built from the same tokens. */
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Preserve authored text sizes when mobile browsers rotate or unfold. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--sm-font-family);
+  /* DSH sets 14px on each screen root (sidebar, settings, conversation) and
+     its controls inherit it; here the document carries it once. */
+  font-size: 14px;
+  /* Grayscale antialiasing over subpixel rendering: WebKit/Blink and the
+     Firefox macOS equivalent; other engines ignore both lines. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-bg-base);
+  /* Supporting browsers insert CJK/Latin spacing in inherited prose. */
+  text-autospace: normal;
+  caret-color: var(--sm-alias-state-business-primary);
+}
+
+::selection {
+  background: var(--sm-alias-bg-document-selection);
+}
+
+code,
+pre,
+[data-diff],
+[data-read],
+[data-search],
+[data-terminal] {
+  /* Literal payloads retain source spacing and column alignment. */
+  text-autospace: no-autospace;
+}
+
+/* Form controls don't inherit the body font (UA sheets pin their families —
+   Chrome buttons fall back to Arial, textareas to monospace), so the app
+   stack is re-applied to them explicitly. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Icons: <svg class="sm-icon" width="16" height="16" aria-hidden="true"><use href="#sm-icon-close-regular"/></svg>.
+   icons/sprite.js injects the symbols. Glyphs draw in currentColor. */
+.sm-icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+  color: inherit;
+}
+
+/* Visually hidden, still read aloud. Markdown footnotes render their heading as
+   <h2 class="sr-only">; DSH expects this utility but defines it nowhere, so its
+   "Footnotes" heading shows. Skill Monger addition. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

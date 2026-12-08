@@ -1,0 +1,137 @@
+/* Ported from deepseek-harness/packages/client/ui-agent-team/src/client/TeamBoard.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Rows share the Session panel's columns: the glyph's center 14px from the row
+   start, text at 30px, and the chevron's center 14px from the row end. */
+.sm-agent-team-team-board {
+  min-width: 0;
+}
+
+/* Beside the section title, one line that clips before the title does. */
+.sm-agent-team-team-board-progress {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxs-12);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-agent-team-team-board-tasks {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-agent-team-team-board-task {
+  min-width: 0;
+}
+
+.sm-agent-team-team-board-task-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-primary);
+  font: var(--sm-font-xs-13);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sm-agent-team-team-board-task-row:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+@media (hover: hover) {
+  .sm-agent-team-team-board-task-row:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-agent-team-team-board-glyph,
+.sm-agent-team-team-board-chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 20px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-agent-team-team-board-subject {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-agent-team-team-board-task[data-expanded='true'] .sm-agent-team-team-board-task-row {
+  align-items: flex-start;
+}
+
+.sm-agent-team-team-board-task[data-expanded='true'] .sm-agent-team-team-board-subject {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.sm-agent-team-team-board-task[data-expanded='true'] .sm-agent-team-team-board-chevron {
+  transform: rotate(180deg);
+}
+
+.sm-agent-team-team-board-details {
+  padding: 0 6px 8px 30px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.sm-agent-team-team-board-description {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.sm-agent-team-team-board-owner {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sm-agent-team-team-board-description + .sm-agent-team-team-board-owner {
+  margin-top: 6px;
+}
+
+.sm-agent-team-team-board-owner-label {
+  flex: none;
+}
+
+.sm-agent-team-team-board-owner-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-agent-team-team-board-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 6px;
+  color: var(--sm-alias-state-error-primary);
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}

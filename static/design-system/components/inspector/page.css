@@ -1,0 +1,63 @@
+/* Ported from deepseek-harness/packages/experimental/inspector/src/client/bottom/page.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-inspector-page-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--inspector-height);
+  min-height: 0;
+  overflow: hidden;
+  background: var(--sm-alias-bg-base);
+  border-top: 0.5px solid var(--sm-alias-border-l3);
+  box-sizing: border-box;
+}
+
+.sm-inspector-page-panel[hidden] {
+  display: none;
+}
+
+.sm-inspector-page-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px 4px;
+  color: var(--sm-alias-label-primary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.sm-inspector-page-close {
+  width: 28px;
+  padding: 0;
+}
+
+.sm-inspector-page-resize {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  cursor: row-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.sm-inspector-page-resize:focus-visible {
+  outline: none;
+  background: var(--sm-alias-interactive-bg-hover);
+  box-shadow: inset 0 2px 0 var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+}
+
+@media (hover: hover) {
+  .sm-inspector-page-resize:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-inspector-page {
+  display: block;
+  flex: 1;
+  width: 100%;
+  height: 0;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+}

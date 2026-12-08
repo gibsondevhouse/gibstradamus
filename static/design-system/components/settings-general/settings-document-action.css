@@ -1,0 +1,17 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-general/src/client/SettingsDocumentAction.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-general-settings-document-action {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-settings-general-settings-document-action-error {
+  max-width: 180px;
+  overflow: hidden;
+  color: var(--sm-alias-state-error-primary);
+  font-size: 12px;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

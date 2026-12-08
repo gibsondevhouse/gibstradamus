@@ -1,0 +1,4 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-terminal/src/client/TerminalCleanup.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-sidebar-terminal-terminal-cleanup-stack { position: fixed; right: 20px; bottom: 20px; display: grid; gap: 8px; max-width: min(440px, calc(100% - 40px)); pointer-events: auto; }
+.sm-sidebar-terminal-terminal-cleanup-notice { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 0; --sm-elevation-stroke-color: var(--sm-alias-border-l3); border-radius: var(--sm-radius-md); color: var(--sm-alias-label-primary); background: var(--sm-alias-bg-layer-1); box-shadow: var(--sm-elevation-panel); font-size: 13px; overflow-wrap: anywhere; }
+.sm-sidebar-terminal-terminal-cleanup-notice button { flex-shrink: 0; padding: 4px 8px; border: 0.5px solid var(--sm-alias-border-l3); border-radius: var(--sm-radius-sm); color: inherit; background: transparent; cursor: pointer; }

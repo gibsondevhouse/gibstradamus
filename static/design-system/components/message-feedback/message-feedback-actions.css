@@ -1,0 +1,49 @@
+/* Ported from deepseek-harness/packages/client/ui-message-feedback/src/client/MessageFeedbackActions.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-message-feedback-actions-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Rides the Settings font-size axis like the host row's own actions
+     (ui-chat MessageIconActions), so slot-injected buttons match their
+     siblings at every size. */
+  width: calc(28px + var(--sm-content-font-delta, 0px));
+  height: calc(28px + var(--sm-content-font-delta, 0px));
+  padding: 6px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+}
+
+/* Match the completion row's glyph size without flex shrinking. */
+.sm-message-feedback-actions-action svg {
+  flex: none;
+  width: calc(16px + var(--sm-content-font-delta, 0px));
+  height: calc(16px + var(--sm-content-font-delta, 0px));
+}
+
+@media (hover: hover) {
+  .sm-message-feedback-actions-action:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-message-feedback-actions-action:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+/* A recorded rating stays legible without hover, so the signal survives a
+   pointer leaving the row. */
+.sm-message-feedback-actions-action[data-active] {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-message-feedback-actions-failure {
+  padding-left: 4px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 13px;
+  line-height: 20px;
+}

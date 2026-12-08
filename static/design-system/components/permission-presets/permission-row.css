@@ -1,0 +1,72 @@
+/* Ported from deepseek-harness/packages/client/ui-permission-presets/src/client/PermissionRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Permission row: title/description plus the preset selector pill. */
+
+.sm-permission-presets-permission-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 8px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-permission-presets-permission-row-row-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 48px;
+}
+
+/* Narrow settings panel: the 48px gutter separates the label from its control
+   across a wide row and only squeezes the label here. */
+@media (max-width: 767px) {
+  html:not([data-windows-titlebar]):not([data-platform='darwin']) .sm-permission-presets-permission-row-row-text {
+    padding-right: 16px;
+  }
+}
+
+.sm-permission-presets-permission-row-title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-permission-presets-permission-row-desc {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-permission-presets-permission-row-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-module-platform);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-permission-presets-permission-row-selector:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-permission-presets-permission-row-selector:disabled {
+  cursor: default;
+}
+
+.sm-permission-presets-permission-row-chevron {
+  flex: none;
+}

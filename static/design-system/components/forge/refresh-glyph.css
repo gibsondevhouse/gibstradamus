@@ -1,0 +1,23 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/RefreshGlyph.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-forge-refresh-glyph {
+  display: inline-flex;
+}
+
+.sm-forge-refresh-glyph[data-turning] {
+  animation: sm-forge-refresh-glyph-forge-refresh-turn 1s linear infinite;
+}
+
+@keyframes sm-forge-refresh-glyph-forge-refresh-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* Reduced motion dims the glyph instead; the dim still fires the iteration events that end a turn. */
+@media (prefers-reduced-motion: reduce) {
+  .sm-forge-refresh-glyph[data-turning] {
+    animation-name: sm-forge-refresh-glyph-forge-refresh-dim;
+  }
+}
+
+@keyframes sm-forge-refresh-glyph-forge-refresh-dim {
+  50% { opacity: 0.4; }
+}

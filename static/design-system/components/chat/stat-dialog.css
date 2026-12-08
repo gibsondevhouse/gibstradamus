@@ -1,0 +1,152 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/chat/stat-dialog.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Shared surface for TurnUsagePanel and the session statistics pills.
+   CSS anchors place the portaled panel above its trigger, with a 12px window inset. */
+.sm-chat-stat-dialog-panel {
+  position: fixed;
+  z-index: 1100;
+  box-sizing: border-box;
+  /* Size to the widest row so provider/model stays on one line, within a cap.
+     Both bounds yield to a viewport narrower than themselves (12px margins),
+     so a fixed floor cannot push the panel past the placement clamp. */
+  width: max-content;
+  min-width: min(300px, calc(100vw - 24px));
+  max-width: min(440px, calc(100vw - 24px));
+  padding: 16px;
+  border: 0;
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-specific-menu);
+  backdrop-filter: var(--sm-menu-backdrop-filter);
+  --sm-elevation-stroke-color: var(--sm-alias-border-l1);
+  box-shadow: var(--sm-elevation-prominent);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-label-secondary);
+  cursor: default;
+  max-height: calc(100dvh - 12px - max(12px, var(--sm-frame-overlay-top, 12px)));
+  overflow-x: hidden;
+  overflow-y: auto;
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  position-area: none;
+  /* Anchor insets stay linear because scroll compensation runs after layout;
+     a clamp would drift from a sticky trigger while the transcript grows. */
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: calc(anchor(top) + 8px);
+  left: anchor(left);
+  right: 12px;
+  position-try-fallbacks: --sm-stat-window, --sm-stat-opposite, --sm-stat-wide-opposite, --sm-stat-tall, --sm-stat-viewport;
+  align-self: end;
+  justify-self: start;
+  height: fit-content;
+  min-height: 0;
+  margin: 0;
+}
+
+/* Dialog heading row: the section name left, the section's headline value
+   right, both at the primary weight. */
+.sm-chat-stat-dialog-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  color: var(--sm-alias-label-primary);
+  font-weight: 500;
+}
+
+/* Rule under each section heading, above its rows. */
+.sm-chat-stat-dialog-title-rule {
+  margin-bottom: 10px;
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-chat-stat-dialog-title-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Section-heading glyph seated left of the section name. */
+.sm-chat-stat-dialog-title-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sm-chat-stat-dialog-title-label svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.sm-chat-stat-dialog-details {
+  display: grid;
+  grid-template-columns: minmax(76px, auto) minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 0;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-chat-stat-dialog-details dt,
+.sm-chat-stat-dialog-details dd {
+  min-width: 0;
+  margin: 0;
+}
+
+.sm-chat-stat-dialog-details dd {
+  color: var(--sm-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sm-chat-stat-dialog-details .sm-chat-stat-dialog-route {
+  overflow-wrap: anywhere;
+}
+
+.sm-chat-stat-dialog-reasoning {
+  color: var(--sm-alias-label-tertiary);
+  white-space: nowrap;
+}
+
+@position-try --sm-stat-window {
+  position-area: none;
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: calc(anchor(top) + 8px);
+  left: 12px;
+  right: 12px;
+  margin: 0;
+  align-self: safe end;
+  justify-self: safe end;
+}
+
+@position-try --sm-stat-opposite {
+  top: calc(anchor(bottom) + 8px);
+  bottom: 12px;
+  align-self: start;
+}
+
+@position-try --sm-stat-wide-opposite {
+  top: calc(anchor(bottom) + 8px);
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  align-self: start;
+  justify-self: safe end;
+}
+
+@position-try --sm-stat-tall {
+  position-area: none;
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: 12px;
+  left: anchor(left);
+  right: 12px;
+  margin: 0;
+  align-self: safe start;
+  justify-self: start;
+}
+
+@position-try --sm-stat-viewport {
+  position-area: none;
+  inset: max(12px, var(--sm-frame-overlay-top, 12px)) 12px 12px;
+  margin: 0;
+  align-self: safe start;
+  justify-self: safe end;
+}

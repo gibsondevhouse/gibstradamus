@@ -1,0 +1,33 @@
+/* Ported from deepseek-harness/packages/client/ui-entry-customization/src/client/EntryMenu.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-entry-customization-entry-menu-entry-name { display: flex; align-items: center; gap: 8px; }
+.sm-entry-customization-entry-menu-entry-title { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+.sm-entry-customization-entry-menu-active-mark { flex: none; margin-left: auto; }
+.sm-entry-customization-entry-menu-entry-icon { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: none; }
+.sm-entry-customization-entry-menu-sidebar-entry { position: relative; }
+.sm-entry-customization-entry-menu-sidebar-entry .sm-entry-customization-entry-menu-entry-name { padding-right: 28px; }
+.sm-entry-customization-entry-menu-sidebar-entry .sm-entry-customization-entry-menu-active-mark {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+.sm-entry-customization-entry-menu-pin-anchor { position: absolute; right: 6px; top: 0; bottom: 0; display: flex; align-items: center; }
+.sm-entry-customization-entry-menu-pin-button { width: 22px; height: 22px; padding: 0; color: var(--sm-alias-label-tertiary); }
+
+.sm-entry-customization-entry-menu-sidebar-entry .sm-entry-customization-entry-menu-pin-button:active:not(:disabled) { background: transparent; }
+
+@media (hover: hover) {
+  .sm-entry-customization-entry-menu-sidebar-entry:hover > div:first-child > button { background: var(--sm-alias-interactive-bg-hover); }
+  .sm-entry-customization-entry-menu-sidebar-entry .sm-entry-customization-entry-menu-pin-button:hover:not(:disabled) {
+    color: var(--sm-alias-label-primary);
+    background: transparent;
+  }
+  .sm-entry-customization-entry-menu-pin-anchor { opacity: 0; }
+  .sm-entry-customization-entry-menu-sidebar-entry .sm-entry-customization-entry-menu-active-mark { opacity: 1; }
+  .sm-entry-customization-entry-menu-sidebar-entry:hover .sm-entry-customization-entry-menu-pin-anchor,
+  html[data-input-modality='keyboard'] .sm-entry-customization-entry-menu-sidebar-entry:focus-within .sm-entry-customization-entry-menu-pin-anchor { opacity: 1; }
+  .sm-entry-customization-entry-menu-sidebar-entry:hover .sm-entry-customization-entry-menu-active-mark,
+  html[data-input-modality='keyboard'] .sm-entry-customization-entry-menu-sidebar-entry:focus-within .sm-entry-customization-entry-menu-active-mark { opacity: 0; }
+}

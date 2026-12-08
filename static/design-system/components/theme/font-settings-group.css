@@ -1,0 +1,10 @@
+/* Ported from deepseek-harness/packages/client/ui-theme/src/client/FontSettingsGroup.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The group owns the bottom separator; its rows draw only the internal ones. */
+.sm-theme-font-settings-group {
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-theme-font-settings-group > :only-child,
+.sm-theme-font-settings-group > :nth-child(2) > :last-child {
+  border-bottom: 0;
+}

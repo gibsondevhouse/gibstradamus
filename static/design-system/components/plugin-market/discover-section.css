@@ -1,0 +1,467 @@
+/* Ported from deepseek-harness/packages/client/ui-plugin-market/src/client/DiscoverSection.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Discover tab: toolbar, entry list, entry page, and the source and install dialogs. Card, detail, and fact
+   metrics follow the Installed tab of the Plugins page. */
+
+.sm-plugin-market-discover-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sm-plugin-market-discover-section-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-plugin-market-discover-section-market-button {
+  max-width: 240px;
+  margin-left: -8px;
+  font-weight: 500;
+}
+
+.sm-plugin-market-discover-section-market-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-plugin-market-discover-section-index-menu-name {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.sm-plugin-market-discover-section-search {
+  flex: 1;
+  min-width: 120px;
+}
+
+.sm-plugin-market-discover-section-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sm-plugin-market-discover-section-muted,
+.sm-plugin-market-discover-section-meta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-plugin-market-discover-section-meta {
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.sm-plugin-market-discover-section-strong {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.sm-plugin-market-discover-section-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-plugin-market-discover-section-failure {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sm-plugin-market-discover-section-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-state-warn-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-plugin-market-discover-section-notice > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--sm-alias-state-warn-primary);
+}
+
+.sm-plugin-market-discover-section-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-plugin-market-discover-section-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 -8px;
+  padding: 8px;
+  border-radius: var(--sm-radius-xl);
+}
+
+@media (hover: hover) {
+  .sm-plugin-market-discover-section-card:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-plugin-market-discover-section-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-lg);
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-plugin-market-discover-section-image {
+  object-fit: contain;
+}
+
+.sm-plugin-market-discover-section-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sm-plugin-market-discover-section-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The title button covers the whole card, so the card opens the entry; the action stays above it. */
+.sm-plugin-market-discover-section-card-open {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-plugin-market-discover-section-card-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--sm-radius-xl);
+}
+
+.sm-plugin-market-discover-section-card-open:focus-visible {
+  outline: none;
+}
+
+.sm-plugin-market-discover-section-card-open:focus-visible::after {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.sm-plugin-market-discover-section-description {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sm-alias-label-tertiary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.sm-plugin-market-discover-section-card-end {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-plugin-market-discover-section-blocked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sm-plugin-market-discover-section-more {
+  align-self: center;
+}
+
+.sm-plugin-market-discover-section-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 64px 0;
+  text-align: center;
+}
+
+.sm-plugin-market-discover-section-empty-title {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.sm-plugin-market-discover-section-empty > button {
+  margin-top: 8px;
+}
+
+.sm-plugin-market-discover-section-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sm-plugin-market-discover-section-crumb {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sm-alias-label-tertiary);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-plugin-market-discover-section-crumb:hover {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-plugin-market-discover-section-crumb:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.sm-plugin-market-discover-section-crumb-icon {
+  transform: rotate(90deg);
+}
+
+.sm-plugin-market-discover-section-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sm-plugin-market-discover-section-detail-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+.sm-plugin-market-discover-section-detail-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--sm-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+.sm-plugin-market-discover-section-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.sm-plugin-market-discover-section-detail-document {
+  margin-top: 16px;
+}
+
+.sm-plugin-market-discover-section-detail-document:empty {
+  display: none;
+}
+
+.sm-plugin-market-discover-section-section-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.sm-plugin-market-discover-section-facts {
+  margin: 0;
+}
+
+.sm-plugin-market-discover-section-facts div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 2px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-plugin-market-discover-section-facts dt {
+  flex: none;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-plugin-market-discover-section-facts dd {
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.sm-plugin-market-discover-section-facts code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--sm-alias-bg-module-platform);
+  box-decoration-break: clone;
+  font-family: var(--sm-font-family-code);
+  font-size: 12px;
+}
+
+.sm-plugin-market-discover-section-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.sm-plugin-market-discover-section-dialog {
+  width: min(480px, calc(100vw - 32px));
+}
+
+.sm-plugin-market-discover-section-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sm-plugin-market-discover-section-source-list,
+.sm-plugin-market-discover-section-versions {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-plugin-market-discover-section-source-row,
+.sm-plugin-market-discover-section-version-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-plugin-market-discover-section-source-error {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-state-error-primary);
+  overflow-wrap: anywhere;
+}
+
+.sm-plugin-market-discover-section-source-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sm-plugin-market-discover-section-source-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.sm-plugin-market-discover-section-source-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sm-plugin-market-discover-section-confirm-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sm-plugin-market-discover-section-skeleton-fill {
+  background: var(--sm-alias-bg-skeleton);
+  animation: sm-plugin-market-discover-section-market-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+}
+
+.sm-plugin-market-discover-section-icon.sm-plugin-market-discover-section-skeleton-fill {
+  border-color: transparent;
+}
+
+.sm-plugin-market-discover-section-skeleton-bar {
+  display: block;
+  height: 12px;
+  margin: 4px 0;
+  border-radius: var(--sm-radius-xs);
+}
+
+.sm-plugin-market-discover-section-skeleton-title { width: min(144px, 60%); }
+.sm-plugin-market-discover-section-skeleton-description { width: min(280px, 85%); }
+
+@keyframes sm-plugin-market-discover-section-market-skeleton {
+  0% { opacity: 1; }
+  40% { opacity: 0.6; }
+  80%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-plugin-market-discover-section-skeleton-fill { animation: none; }
+}
+
+.sm-plugin-market-discover-section-link {
+  color: var(--sm-alias-link);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .sm-plugin-market-discover-section-link:hover {
+    text-decoration: underline;
+  }
+}

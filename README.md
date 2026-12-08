@@ -1,0 +1,34 @@
+# gibstradamus
+
+Local AI chatbot built with SvelteKit, Skill Monger's design system, and Ollama.
+
+## Stack
+
+- **Framework:** SvelteKit (Svelte 5 runes) + strict TypeScript (`pnpm`)
+- **UI Kit:** Skill Monger Design System (`static/design-system/`)
+- **Model Layer:** Official `ollama` JS SDK (`POST /api/chat` NDJSON streaming)
+- **Rendering:** `marked` + `dompurify` + `shiki` (`css-variables` theme)
+- **Quality:** Biome (`pnpm lint`), `svelte-check` (`pnpm check`), Vitest (`pnpm test`), `pnpm gate`
+
+## Run locally
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Optional overrides in `.env` (defaults shown in `.env.example`):
+
+- `OLLAMA_HOST=http://127.0.0.1:11434`
+- `OLLAMA_MODEL=gemma4:e4b-it-qat`
+- `OLLAMA_NUM_CTX=131072` (context window sent to Ollama; its own default is far smaller and silently drops long history)
+
+## Verify
+
+```bash
+pnpm gate
+```
+
+## Support and licence
+
+This is a personal, single-user tool with no support promise. Fork it if it's useful. MIT licensed (see `LICENSE`); the design system in `static/design-system/` carries its own MIT notice.

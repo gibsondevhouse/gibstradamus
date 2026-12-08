@@ -1,0 +1,20 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-sidechat/src/client/views.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-sidechat-views {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sm-sidechat-views-notice {
+  margin: 0;
+  padding: 12px 16px;
+  color: var(--sm-alias-label-secondary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+}
+
+.sm-sidechat-views-title-icon {
+  flex-shrink: 0;
+}

@@ -1,0 +1,106 @@
+/* Ported from deepseek-harness/packages/client/ui-message-feedback/src/client/FeedbackDialog.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The card width leaves four categories on the first row and three on the
+   second. The doubled selector overrides the Modal card geometry. */
+.sm-message-feedback-feedback-dialog.sm-message-feedback-feedback-dialog {
+  gap: 24px;
+  width: min(488px, 100%);
+  border-radius: var(--sm-radius-panel);
+}
+
+.sm-message-feedback-feedback-dialog-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sm-message-feedback-feedback-dialog-chip {
+  height: 28px;
+  padding: 0 12px;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+@media (hover: hover) {
+  .sm-message-feedback-feedback-dialog-chip:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-message-feedback-feedback-dialog-chip:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.sm-message-feedback-feedback-dialog-chip:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.sm-message-feedback-feedback-dialog-chip-active {
+  border-color: var(--sm-alias-button-primary-fill);
+  background: var(--sm-alias-button-primary-fill);
+  color: var(--sm-alias-label-primary-foreground);
+}
+
+@media (hover: hover) {
+  .sm-message-feedback-feedback-dialog-chip-active:hover:not(:disabled) {
+    border-color: var(--sm-alias-button-primary-fill);
+    background: var(--sm-alias-button-primary-fill);
+    color: var(--sm-alias-label-primary-foreground);
+  }
+}
+
+/* The field starts at three short lines, grows with its text where supported,
+   and scrolls after the cap. */
+.sm-message-feedback-feedback-dialog-detail {
+  display: block;
+  width: 100%;
+  min-height: 116px;
+  max-height: 280px;
+  box-sizing: border-box;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-bg-layer-1);
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  field-sizing: content;
+  resize: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.sm-message-feedback-feedback-dialog-detail::placeholder {
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-message-feedback-feedback-dialog-detail:focus {
+  outline: none;
+  border-color: var(--sm-alias-border-l3);
+  box-shadow: 0 0 0 1px var(--sm-alias-state-business-primary);
+}
+
+.sm-message-feedback-feedback-dialog-submit {
+  width: 100%;
+  height: 44px;
+  border-radius: var(--sm-radius-lg);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-message-feedback-feedback-dialog-chip,
+  .sm-message-feedback-feedback-dialog-detail {
+    transition: none;
+  }
+}

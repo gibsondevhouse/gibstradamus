@@ -1,0 +1,61 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-general/src/client/HostReleasePrompt.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-general-host-release-prompt-dialog {
+  width: min(480px, 100%);
+}
+
+.sm-settings-general-host-release-prompt-transitions {
+  display: grid;
+  grid-template-columns: max-content minmax(0, max-content) 56px minmax(0, max-content);
+  justify-content: start;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-settings-general-host-release-prompt-label {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-settings-general-host-release-prompt-release {
+  font-family: var(--sm-font-family-code);
+  overflow-wrap: anywhere;
+}
+
+.sm-settings-general-host-release-prompt-solid {
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-settings-general-host-release-prompt-faded {
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* Both connectors share one 1px stroke; only style and color differ. */
+.sm-settings-general-host-release-prompt-line {
+  position: relative;
+  height: 0;
+  border-top-width: 1px;
+}
+
+/* Arrowhead at the end of the connector, centered on its stroke. */
+.sm-settings-general-host-release-prompt-line::after {
+  position: absolute;
+  top: -3.5px;
+  right: -1px;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-left: 5px solid currentColor;
+  content: '';
+}
+
+.sm-settings-general-host-release-prompt-done {
+  border-top-style: solid;
+  border-top-color: var(--sm-alias-state-success-primary);
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-settings-general-host-release-prompt-pending {
+  border-top-style: dashed;
+  border-top-color: var(--sm-alias-label-tertiary);
+  color: var(--sm-alias-label-tertiary);
+}

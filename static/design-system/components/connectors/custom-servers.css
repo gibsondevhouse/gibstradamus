@@ -1,0 +1,244 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-connectors/src/client/CustomServers.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-connectors-custom-servers-section,
+.sm-connectors-custom-servers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The list keeps its distance from the official connectors above it; a server's page starts under the Plugins page's crumb. */
+.sm-connectors-custom-servers-section {
+  margin-top: 24px;
+}
+
+.sm-connectors-custom-servers-heading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-connectors-custom-servers-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sm-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+.sm-connectors-custom-servers-notice-action {
+  flex: none;
+}
+
+.sm-connectors-custom-servers-empty {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* The geometry of the Plugins page's Add plugin button. */
+.sm-connectors-custom-servers-add-server {
+  height: 32px;
+  font-size: 13px;
+  line-height: 20px;
+  padding: 0 12px;
+  border-radius: var(--sm-radius-md);
+}
+
+.sm-connectors-custom-servers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A row has an official connector row's geometry; its actions move below the name once both no longer fit. */
+.sm-connectors-custom-servers-server {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 -8px;
+  padding: 8px;
+}
+
+.sm-connectors-custom-servers-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-lg);
+}
+
+.sm-connectors-custom-servers-main {
+  display: flex;
+  flex: 1 1 160px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sm-connectors-custom-servers-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.sm-connectors-custom-servers-summary,
+.sm-connectors-custom-servers-reason {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.sm-connectors-custom-servers-summary {
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-connectors-custom-servers-reason {
+  color: var(--sm-alias-state-error-primary);
+  overflow-wrap: anywhere;
+}
+
+.sm-connectors-custom-servers-probe {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-label-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-connectors-custom-servers-failure {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-state-error-primary);
+  overflow-wrap: anywhere;
+}
+
+.sm-connectors-custom-servers-actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.sm-connectors-custom-servers-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.sm-connectors-custom-servers-detail-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.sm-connectors-custom-servers-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--sm-alias-border-l3);
+}
+
+.sm-connectors-custom-servers-footer-end {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.sm-connectors-custom-servers-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sm-connectors-custom-servers-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sm-connectors-custom-servers-segments {
+  align-self: flex-start;
+}
+
+.sm-connectors-custom-servers-label {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-connectors-custom-servers-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sm-connectors-custom-servers-rows > legend {
+  padding: 0;
+}
+
+@media (max-width: 480px) {
+  .sm-connectors-custom-servers-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .sm-connectors-custom-servers-row > :nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.sm-connectors-custom-servers-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-connectors-custom-servers-arg-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-connectors-custom-servers-add {
+  align-self: flex-start;
+}
+
+.sm-connectors-custom-servers-problems {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--sm-alias-state-error-primary);
+}

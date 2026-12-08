@@ -1,0 +1,131 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/chat/MessageIconActions.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Shared message IconActions row (user + assistant). Parent modules own
+   layout offsets via the composed className. Row containers gate visibility
+   by recency through data-actions-reveal. */
+
+.sm-chat-message-icon-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(28px + var(--sm-content-font-delta, 0px));
+}
+
+/* The user clock keeps the secondary tier. */
+.sm-chat-message-icon-actions-time-start {
+  padding-right: 12px;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+  color: var(--sm-alias-label-tertiary);
+  white-space: nowrap;
+}
+
+/* Assistant-tail metadata keeps the smaller information size while sharing
+   the action icons' resting color. */
+.sm-chat-message-icon-actions-time-end {
+  font-size: calc(var(--sm-content-font-size-secondary, 13px) - 1px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+  color: inherit;
+  white-space: nowrap;
+}
+
+.sm-chat-message-icon-actions-end-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-left: 8px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* Earlier user-authored flow rows and opted-in turn tails reveal the complete
+   actions row on hover or focus-within. Opacity keeps layout stable, and
+   devices without hover keep every row visible. */
+@media (hover: hover) {
+  [data-actions-reveal='hover'] .sm-chat-message-icon-actions,
+  :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']):has(
+    ~ :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering'])
+  ) .sm-chat-message-icon-actions {
+    opacity: 0;
+    transition: opacity 80ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sm-chat-message-icon-actions {
+      transition: none;
+    }
+  }
+
+  [data-actions-reveal='hover']:hover .sm-chat-message-icon-actions,
+  [data-actions-reveal='hover']:focus-within .sm-chat-message-icon-actions,
+  :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']):has(
+    ~ :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering'])
+  ):hover .sm-chat-message-icon-actions,
+  :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering']):has(
+    ~ :is([data-chat-flow-kind='user'], [data-chat-flow-kind='steering'])
+  ):focus-within .sm-chat-message-icon-actions {
+    opacity: 1;
+  }
+
+  /* A slot entry marks an action in progress with data-action-ongoing, such as
+     a reply being read aloud. Its row stays revealed so the action can be
+     stopped without hovering the row first. */
+  [data-actions-reveal='hover'] .sm-chat-message-icon-actions:has([data-action-ongoing]),
+  [data-actions-reveal='hover'] .sm-chat-message-icon-actions:has([aria-expanded='true']) {
+    opacity: 1;
+  }
+}
+
+.sm-chat-message-icon-actions-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(28px + var(--sm-content-font-delta, 0px));
+  height: calc(28px + var(--sm-content-font-delta, 0px));
+  padding: 6px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+}
+
+/* Action glyphs follow the content font-size delta. */
+.sm-chat-message-icon-actions-action svg {
+  width: calc(15px + var(--sm-content-font-delta, 0px));
+  height: calc(15px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-chat-message-icon-actions[data-clock='end'] .sm-chat-message-icon-actions-action svg {
+  flex: none;
+  width: calc(16px + var(--sm-content-font-delta, 0px));
+  height: calc(16px + var(--sm-content-font-delta, 0px));
+}
+
+@media (hover: hover) {
+  .sm-chat-message-icon-actions-action:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+/* Unavailable stays focusable and hoverable so Tooltip can explain why. */
+.sm-chat-message-icon-actions-action[data-unavailable] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+@media (hover: hover) {
+  .sm-chat-message-icon-actions-action[data-unavailable]:hover {
+    background: transparent;
+    color: var(--sm-alias-label-tertiary);
+  }
+}
+
+.sm-chat-message-icon-actions-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

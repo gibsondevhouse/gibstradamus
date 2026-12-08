@@ -1,0 +1,59 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-documentpreview/src/client/image/ImageBody.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The frame follows the scroller's width, so the image's percentage maximum
+   resolves against the pane and never scrolls horizontally; a taller image
+   grows the frame and scrolls vertically. */
+.sm-sidebar-documentpreview-image-body-frame {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 100%;
+  height: max-content;
+  min-height: 100%;
+  padding: 12px;
+  font-family: var(--sm-font, sans-serif);
+  white-space: normal;
+}
+
+.sm-sidebar-documentpreview-image-body-frame:has([data-document-loading]) {
+  height: 100%;
+}
+
+/* A wider image shrinks to the pane's width at its aspect ratio; a smaller
+   one keeps its intrinsic size. The auto margins centre it either way. */
+.sm-sidebar-documentpreview-image-body-surface {
+  display: block;
+  flex: none;
+  max-width: none;
+  margin: auto;
+}
+
+.sm-sidebar-documentpreview-image-body-surface[hidden] { display: none; }
+
+.sm-sidebar-documentpreview-image-body-image {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  border-radius: var(--sm-radius-md);
+  user-select: none;
+}
+
+.sm-sidebar-documentpreview-image-body-status {
+  font-family: var(--sm-font);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 10px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.sm-sidebar-documentpreview-image-body-image[data-pan="available"] { cursor: grab; }
+.sm-sidebar-documentpreview-image-body-image[data-pan="active"] { cursor: grabbing; }

@@ -1,0 +1,211 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/TerminalBlock.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-terminal-block {
+  --sm-terminal-radius: var(--sm-radius-lg);
+  --sm-terminal-line-height: 22px;
+  /* Rebindable by consumers (CodeBlock's --sm-code-block-content-font
+     pattern): a surface wanting the smaller code size rebinds this together
+     with --sm-terminal-line-height on its own container. */
+  --sm-terminal-font: var(--sm-font-markdown-code-block);
+  /* The card's own left inset, holding the run-state dot in a column of its own
+     so it never competes with the commands for horizontal space. */
+  --sm-terminal-gutter: 30px;
+
+  position: relative;
+  margin: 16px 0;
+  /* The gutter is the card's OWN padding, not a margin: every consumer rewrites
+     `margin` wholesale (each render site sets its own indent), which silently
+     cancelled the reservation and let the dot fall outside the card into a
+     container that clips it. Owning the reservation here keeps the invariant
+     with the component that depends on it. */
+  padding-left: var(--sm-terminal-gutter);
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-markdown-code-block);
+  border-radius: var(--sm-terminal-radius);
+  /* Clip the banner to the card's own radius: when a consumer adds a border,
+     the banner's equal corner radius no longer nests inside it and leaves a
+     notch at the corner. Nothing inside renders out of the box. */
+  overflow: hidden;
+}
+
+/* The status pill and copy control top-align to the FIRST prompt row (their
+   heights are capped to the prompt line, so on a multi-line command they sit
+   with the first command instead of floating mid-banner). */
+.sm-terminal-block-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  /* Pulled back across the card's gutter padding so the banner spans the FULL
+     surface, then re-inset by the same amount so the prompt text and the dot
+     keep their positions. The banner shares the card's own surface (no banner
+     token): the l2 divider below is the section boundary. */
+  margin-left: calc(-1 * var(--sm-terminal-gutter));
+  padding: 9px 14px 9px var(--sm-terminal-gutter);
+  border-top-left-radius: var(--sm-terminal-radius);
+  border-top-right-radius: var(--sm-terminal-radius);
+  /* A long multi-line command scrolls inside the banner (same cap as the
+     IN/OUT card's sections) instead of pushing the output off screen. */
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+/* Banner scrollbar floats off the card edge like the output's. */
+.sm-terminal-block-header::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--sm-radius-sm);
+}
+
+.sm-terminal-block-header::-webkit-scrollbar-track {
+  margin: 6px;
+}
+
+/* Full-width l2 hairline between the command banner and the body — the same
+   divider the IN/OUT card draws between its sections. A banner-only card (a
+   running command that has printed nothing yet) draws none. */
+.sm-terminal-block[data-body] .sm-terminal-block-header {
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+/* One row per command line. The prompt column is the only element allowed to
+   shrink; the status pill and the copy control keep their intrinsic width. */
+.sm-terminal-block-prompt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  font: var(--sm-terminal-font);
+}
+
+.sm-terminal-block-prompt-line {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  line-height: var(--sm-terminal-line-height);
+}
+
+/* Out of flow inside the card's own gutter padding, so the reservation and the
+   dot move together and no consumer margin can pull them apart; the dot neither
+   indents its command nor depends on the command's text metrics to line up.
+   Centered against the first visual line box, not the code font's baseline. */
+.sm-terminal-block-run-state {
+  position: absolute;
+  left: calc(-1 * var(--sm-terminal-gutter) + 8px);
+  top: calc(var(--sm-terminal-line-height) / 2);
+  transform: translateY(-50%);
+}
+
+/* The dot is aria-hidden; this is its text label for assistive technology. */
+.sm-terminal-block-run-state-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sm-terminal-block-cwd {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* Each authored command line scrolls independently of its prompt and status.
+   `pre` preserves whitespace; hosts can opt into wrapping with `pre-wrap`. */
+.sm-terminal-block-command {
+  --sm-command-whitespace: var(--sm-terminal-command-whitespace, pre);
+  flex: 1 1 16ch;
+  min-width: min(16ch, 100%);
+  color: var(--sm-alias-label-primary);
+}
+
+/* Capped to the prompt's line height (Pill's own 24px height would exceed a
+   smaller-font prompt row and stretch the banner). Sticky against the
+   banner's own scroll so the pill and the copy control stay in reach while a
+   long command scrolls underneath. */
+.sm-terminal-block-status {
+  flex: none;
+  position: sticky;
+  top: 0;
+  height: var(--sm-terminal-line-height);
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-terminal-block-copy-button {
+  flex: none;
+  position: sticky;
+  top: 0;
+  /* Card surface, not transparent: the control is sticky over the banner's
+     own scroll, so scrolled command text must not bleed through it. */
+  background-color: var(--sm-alias-markdown-code-block);
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--sm-alias-label-secondary);
+  cursor: pointer;
+  font: var(--sm-font-xs-13);
+  line-height: var(--sm-terminal-line-height);
+}
+
+/* Vertical scrolling lives on the OUTPUT, not the card root: a root scroller
+   would run its scrollbar over the banner (and the copy control), while here
+   the banner stays pinned and the bar sits inside the output's right padding.
+   Unset, the max-height is none and the auto overflow never engages. */
+.sm-terminal-block-output {
+  max-height: var(--sm-terminal-output-max-height, none);
+  padding: 12px 14px 12px 0;
+  font: var(--sm-terminal-font);
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+/* Both output scrollbars (vertical cap, horizontal pre overflow) float 2px
+   off the card edge: a transparent border clips the thumb inward so it never
+   hugs the rounded corner. */
+.sm-terminal-block-output::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--sm-radius-sm);
+}
+
+/* Track end-margins keep the thumb's travel out of the card's rounded
+   corners in both directions. */
+.sm-terminal-block-output::-webkit-scrollbar-track {
+  margin: 6px;
+}
+
+/* Default `pre`: alignment is the payload of terminal output. Hosts opt
+   into wrapping long lines by rebinding the variable to `pre-wrap`, which
+   also keeps the output region from ever scrolling sideways; overflow-wrap
+   is inert while white-space stays `pre`. */
+.sm-terminal-block-line {
+  min-height: var(--sm-terminal-line-height);
+  white-space: var(--sm-terminal-line-whitespace, pre);
+  overflow-wrap: anywhere;
+}
+
+.sm-terminal-block-expand {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .sm-terminal-block-expand:hover {
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-terminal-block-empty {
+  padding: 12px 14px 12px 0;
+  font: var(--sm-terminal-font);
+  color: var(--sm-alias-label-tertiary);
+}

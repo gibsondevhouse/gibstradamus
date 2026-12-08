@@ -1,0 +1,45 @@
+/* Ported from deepseek-harness/packages/client/ui-agent-team/src/client/TeamCommandRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-agent-team-team-command-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.sm-agent-team-team-command-row-title { font-weight: 400; }
+
+.sm-agent-team-team-command-row-separator {
+  flex: none;
+  width: 2px;
+  height: 2px;
+  margin: 0 8px;
+  border-radius: 1px;
+  background: var(--sm-alias-label-caption);
+}
+
+.sm-agent-team-team-command-row-summary {
+  min-width: 0;
+  overflow: hidden;
+  flex: 1 1 auto;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-agent-team-team-command-row-summary[data-error],
+.sm-agent-team-team-command-row-body[data-error] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-agent-team-team-command-row-body {
+  max-height: 260px;
+  margin: 4px 0 4px 4px;
+  padding: 12px 16px;
+  overflow: auto;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-markdown-code-block);
+  color: var(--sm-alias-label-primary);
+  font: var(--sm-font-markdown-code-block-small);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

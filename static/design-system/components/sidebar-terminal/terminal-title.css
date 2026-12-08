@@ -1,0 +1,5 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-terminal/src/client/TerminalTitle.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-sidebar-terminal-terminal-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-sidebar-terminal-terminal-title-name { width: 120px; min-width: 48px; max-width: 100%; padding: 0 4px; color: inherit; font: inherit; background: var(--sm-alias-bg-layer-1); border: 0.5px solid var(--sm-alias-border-l3); border-radius: var(--sm-radius-sm); outline: none; }
+.sm-sidebar-terminal-terminal-title-name:focus { border-color: var(--sm-alias-state-business-primary); }
+.sm-sidebar-terminal-terminal-title-badge { display: inline-flex; flex: none; }

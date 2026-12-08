@@ -1,0 +1,95 @@
+/* Ported from deepseek-harness/packages/client/ui-open-in-app/src/client/OpenTargetButton.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Compact split actions sit within the document header's 28px control row. */
+
+.sm-open-in-app-open-target-button-menu-anchor {
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+}
+
+.sm-open-in-app-open-target-button-split {
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  height: 24px;
+  overflow: hidden;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-sm);
+  font-family: var(--sm-font-family);
+}
+
+.sm-open-in-app-open-target-button-main,
+.sm-open-in-app-open-target-button-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--sm-alias-label-primary);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Keep both compact targets at 24px without spending layout width on the frame. */
+.sm-open-in-app-open-target-button-split[data-size='compact'] {
+  border: 0;
+  box-shadow: inset 0 0 0 0.5px var(--sm-alias-border-l4);
+}
+
+.sm-open-in-app-open-target-button-main {
+  gap: 4px;
+  min-width: 24px;
+  padding: 3px 5px;
+}
+
+.sm-open-in-app-open-target-button-chevron {
+  min-width: 24px;
+  padding: 3px 4px 3px 3px;
+  border-left: 0.5px solid var(--sm-alias-border-l4);
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-open-in-app-open-target-button-main:focus-visible,
+.sm-open-in-app-open-target-button-chevron:focus-visible {
+  background: var(--sm-alias-interactive-bg-hover);
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .sm-open-in-app-open-target-button-main:hover:not(:disabled),
+  .sm-open-in-app-open-target-button-chevron:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+/* Pending disables clicks without a restyle; only hover feedback pauses. */
+.sm-open-in-app-open-target-button-main:disabled,
+.sm-open-in-app-open-target-button-chevron:disabled {
+  cursor: default;
+}
+
+.sm-open-in-app-open-target-button-app-icon {
+  object-fit: contain;
+}
+
+/* The unavailable preview emphasizes the same actions with a labeled button. */
+.sm-open-in-app-open-target-button-split[data-size='large'] {
+  height: 36px;
+  border-radius: var(--sm-radius-md);
+  border-color: var(--sm-alias-border-l2);
+}
+
+.sm-open-in-app-open-target-button-split[data-size='large'] .sm-open-in-app-open-target-button-main {
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.sm-open-in-app-open-target-button-split[data-size='large'] .sm-open-in-app-open-target-button-chevron {
+  padding: 6px 10px;
+}
+
+.sm-open-in-app-open-target-button-skeleton { display: inline-block; flex: none; border-radius: var(--sm-radius-xs); background: var(--sm-alias-interactive-bg-hover); }

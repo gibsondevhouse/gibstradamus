@@ -1,0 +1,32 @@
+/* Ported from deepseek-harness/packages/client/ui-action-cards/src/client/SettingsRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-action-cards-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-action-cards-settings-row-title {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.sm-action-cards-settings-row-description {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.sm-action-cards-settings-row-info-button {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  color: var(--sm-alias-label-caption);
+}

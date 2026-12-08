@@ -1,0 +1,183 @@
+/* Ported from deepseek-harness/packages/client/ui-attachment/src/FileCard.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-attachment-file-card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: 240px;
+  height: 64px;
+  padding: 0 12px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-specific-input-major, transparent);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.sm-attachment-file-card-failed {
+  border-color: var(--sm-alias-state-error-primary);
+}
+
+.sm-attachment-file-card-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.sm-attachment-file-card-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  corner-shape: round;
+  animation: sm-attachment-file-card-file-card-spin 0.8s linear infinite;
+}
+
+@keyframes sm-attachment-file-card-file-card-spin {
+  to { transform: rotate(360deg); }
+}
+
+.sm-attachment-file-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 0;
+}
+
+.sm-attachment-file-card-retry {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sm-attachment-file-card-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--sm-alias-label-primary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.sm-attachment-file-card-meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.sm-attachment-file-card-meta-failed {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-attachment-file-card-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--sm-alias-button-contrast-fill);
+  color: var(--sm-alias-label-primary-inverted);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.sm-attachment-file-card-remove:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .sm-attachment-file-card:hover .sm-attachment-file-card-remove {
+    opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .sm-attachment-file-card-remove {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-attachment-file-card-remove {
+    transition: none;
+  }
+}
+
+.sm-attachment-file-card:focus-within .sm-attachment-file-card-name {
+  padding-right: 18px;
+}
+
+@media (hover: hover) {
+  .sm-attachment-file-card:hover .sm-attachment-file-card-name {
+    padding-right: 18px;
+  }
+}
+
+.sm-attachment-file-card-remove-failed {
+  background: var(--sm-alias-state-error-primary);
+  color: var(--sm-alias-label-on-color);
+  opacity: 1;
+}
+
+.sm-attachment-file-card-progress-track {
+  position: absolute;
+  right: 12px;
+  bottom: 5px;
+  left: 12px;
+  overflow: hidden;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--sm-specific-file-upload-track);
+}
+
+.sm-attachment-file-card-progress-bar {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sm-alias-brand-primary);
+  animation: sm-attachment-file-card-file-card-progress 1.2s ease-in-out infinite alternate;
+}
+
+.sm-attachment-file-card-progress-bar[style] {
+  animation: none;
+}
+
+@keyframes sm-attachment-file-card-file-card-progress {
+  from { transform: translateX(-70%); }
+  to { transform: translateX(220%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-attachment-file-card-spinner,
+  .sm-attachment-file-card-progress-bar {
+    animation: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .sm-attachment-file-card-remove {
+    opacity: 1;
+  }
+}

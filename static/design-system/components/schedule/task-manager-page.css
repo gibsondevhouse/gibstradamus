@@ -1,0 +1,1597 @@
+/* Ported from deepseek-harness/packages/client/ui-schedule/src/client/TaskManagerPage.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-schedule-task-manager-page {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-bg-base);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sm-schedule-task-manager-page-list-pane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The mock's `.page-scroll` with `.automation-content` inside it: the content
+   column takes the whole scroll viewport so the mock's centered 960px column
+   reaches the scrollbar, while the heading, the filters, the search field, the
+   catalog notices, and the rows scroll as one region. */
+.sm-schedule-task-manager-page-page-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  /* A 9px rail carries the 5px thumb inset 2px from the pane edge (rendered by
+     ui-theme styles/scrollbar.css). */
+  --sm-scrollbar-width: 9px;
+  --sm-scrollbar-thumb-border: 2px;
+}
+
+/* Matches the Plugins page's 960px column and responsive inline insets. */
+.sm-schedule-task-manager-page-page-content {
+  max-width: calc(960px + 2 * clamp(24px, 4vw, 48px));
+  margin: 0 auto;
+  /* Inline and bottom insets only: the 28px top inset belongs to the heading
+     row, which starts at the window's top edge. */
+  padding: 0 clamp(24px, 4vw, 48px) 48px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100%;
+}
+
+@media (max-width: 767px) {
+  .sm-schedule-task-manager-page-page-content {
+    padding-inline: 20px;
+  }
+}
+
+/* Page title and creation actions. */
+.sm-schedule-task-manager-page-page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* The column's former top inset: the row starts at the window's top edge, so
+     the whole strip above the heading belongs to the row's own box. */
+  padding-top: 28px;
+  margin-bottom: 24px;
+}
+
+/* macOS hiddenInset titlebar: the Plugins page's head carries the frame's top
+   clearance above its own 28px inset, so both pages keep the same 76px total. */
+[data-platform='darwin'] .sm-schedule-task-manager-page-page-heading {
+  padding-top: calc(28px + var(--sm-frame-top-clearance, 0px));
+}
+
+/* The first-level page title, on the Plugins page's own `pageTitle` step
+   (20px/28px/500): this page and that page are sibling first-level entries, so
+   their titles share one size. The theme carries no size token for this step,
+   which is why every first-level page states the same literal. */
+.sm-schedule-task-manager-page-page-heading h1 {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+/* The Plugins toolbar: the heading's trailing group on its 16px gap. */
+.sm-schedule-task-manager-page-creation-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+/* Header actions use the standard-control radius at their compact page height. */
+.sm-schedule-task-manager-page-header-action {
+  height: 32px;
+  font-size: 13px;
+  line-height: 20px;
+  padding: 0 12px;
+  border-radius: var(--sm-radius-md);
+}
+
+/* The existing Plugins page's adjacent creation menu. */
+.sm-schedule-task-manager-page-create-group { display: inline-flex; align-items: stretch; }
+.sm-schedule-task-manager-page-create-primary { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.sm-schedule-task-manager-page-create-more {
+  height: 32px;
+  width: 32px;
+  padding: 0;
+  border-radius: 0 var(--sm-radius-md) var(--sm-radius-md) 0;
+  border-left: 0.5px solid color-mix(in srgb, var(--sm-alias-label-primary-foreground) 30%, transparent);
+}
+.sm-schedule-task-manager-page-create-menu [role='menuitem'] { gap: 10px; padding: 6px 12px; }
+.sm-schedule-task-manager-page-target-menu { width: 320px; max-width: calc(100vw - 48px); }
+.sm-schedule-task-manager-page-target-menu [role='menuitem'] { height: 72px; box-sizing: border-box; gap: 10px; padding: 6px 12px; }
+.sm-schedule-task-manager-page-target-menu-item { display: flex; flex-direction: column; gap: 2px; white-space: normal; }
+.sm-schedule-task-manager-page-target-menu-description {
+  display: -webkit-box;
+  max-height: 36px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-label-secondary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.sm-schedule-task-manager-page-workspace-menu { width: 320px; max-width: calc(100vw - 48px); }
+.sm-schedule-task-manager-page-workspace-menu [role='menuitem'] { gap: 10px; padding: 6px 12px; }
+.sm-schedule-task-manager-page-workspace-menu-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sm-schedule-task-manager-page-workspace-menu-item > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.sm-schedule-task-manager-page-workspace-menu-path { line-height: 18px; }
+.sm-schedule-task-manager-page-task-editor { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 20px; }
+.sm-schedule-task-manager-page-editor-field { display: grid; gap: 8px; font-size: 14px; min-width: 0; }
+.sm-schedule-task-manager-page-editor-field > h3 { margin: 0; font: inherit; }
+.sm-schedule-task-manager-page-editor-field input::placeholder,
+.sm-schedule-task-manager-page-instruction::placeholder { color: var(--sm-alias-label-secondary); }
+.sm-schedule-task-manager-page-host-session-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px var(--detail-gutter); font-size: 13px; }
+.sm-schedule-task-manager-page-host-session-footer button { min-width: 0; max-width: 75%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 0; }
+.sm-schedule-task-manager-page-host-session-empty { color: var(--sm-alias-label-tertiary); }
+
+/* The mock's `.list-tools`: the one row of filter tabs, 8px between chips and
+   20px between the groups, with the list 14px below. */
+.sm-schedule-task-manager-page-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.sm-schedule-task-manager-page-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+/* Filter chips use the compact-control radius and retain a stable footprint. */
+.sm-schedule-task-manager-page-filter-tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-filter-tab:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-schedule-task-manager-page-filter-tab-active {
+  background: var(--sm-alias-interactive-bg-hover);
+  color: var(--sm-alias-label-primary);
+}
+
+/* The mock's `.searchbox`: the 40px field on the mock's 4px/12px inset, the
+   neutral hairline, the 10px radius, and the mock's `--muted` leading icon. The
+   mock brightens the border on hover and takes the brand stroke on focus
+   rather than drawing a ring around the control. */
+.sm-schedule-task-manager-page-search-tools {
+  --task-search-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sm-schedule-task-manager-page-catalog-more {
+  width: var(--task-search-height);
+  height: var(--task-search-height);
+  padding: 0;
+}
+
+.sm-schedule-task-manager-page-catalog-more[aria-expanded='true'] {
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+.sm-schedule-task-manager-page-search-field {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  height: var(--task-search-height);
+  margin: 0;
+  padding: 0 10px;
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-md);
+  color: var(--sm-alias-label-tertiary);
+  transition: border-color 0.15s;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-search-field:hover {
+    border-color: var(--sm-alias-border-l2);
+  }
+}
+
+.sm-schedule-task-manager-page-search-field:focus-within {
+  border-color: var(--sm-alias-state-business-primary);
+}
+
+/* The search atom's own box would double the field's hairline, so the wrapper
+   owns the border and the atom keeps only its leading icon and input. */
+.sm-schedule-task-manager-page-search-field > :first-child {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sm-schedule-task-manager-page-search-field > :first-child:focus-within {
+  border-color: transparent;
+}
+
+.sm-schedule-task-manager-page-search-field > :first-child svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sm-schedule-task-manager-page-search-field input::placeholder {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-schedule-task-manager-page-search-field input:focus-visible {
+  outline: none;
+}
+
+/* The custom right-side button owns clearing the search field. */
+.sm-schedule-task-manager-page-search-field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* The mock's `.searchbox .icon-btn`: the inline clear control keeps the 28px
+   target and pulls back into the field's 12px inset. */
+.sm-schedule-task-manager-page-search-clear {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-right: -6px;
+  padding: 0;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-schedule-task-manager-page-search-clear svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* The mock's `#rule-list`: the catalog notices and the rows share one column
+   with no box of their own. */
+.sm-schedule-task-manager-page-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+
+/* The Plugins page's `.cards` column: 2px between rows. */
+.sm-schedule-task-manager-page-list-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The row's hover surface spans the page column, flush with the search
+   field's edges; the 8px inset keeps the content inside it. */
+.sm-schedule-task-manager-page-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  height: auto;
+  padding: 8px;
+  border-radius: var(--sm-radius-lg);
+  text-align: left;
+  white-space: normal;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-row:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-schedule-task-manager-page-row-glyph {
+  flex: none;
+  width: 16px;
+  height: 20px;
+  margin-top: 2px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-schedule-task-manager-page-row-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The mock's `.rule-row h3`: the primary line at the 500 weight and the mock's
+   23px leading, on one line in place of the mock's wrapping heading. */
+.sm-schedule-task-manager-page-row-title {
+  overflow: hidden;
+  font-weight: 500;
+  line-height: 23px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The mock's `.rule-row .trigger-line`: one 13px summary line 2px under the
+   name. Status, frequency, and next time stay as separate inline spans. */
+.sm-schedule-task-manager-page-row-summary {
+  display: block;
+  margin-top: 2px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 13px;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+.sm-schedule-task-manager-page-metadata {
+  color: inherit;
+  font-size: 13px;
+  line-height: 21px;
+  overflow-wrap: anywhere;
+}
+
+.sm-schedule-task-manager-page-metadata + .sm-schedule-task-manager-page-metadata::before {
+  content: ' · ';
+  padding: 0 2px;
+}
+
+.sm-schedule-task-manager-page-selected-row {
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+/* An ended task reads dimmer as a whole row — its status word is gone, so the
+   lighter ink is what marks it — and returns to the usual steps while hovered
+   or selected. */
+.sm-schedule-task-manager-page-ended-row .sm-schedule-task-manager-page-row-title {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-schedule-task-manager-page-ended-row .sm-schedule-task-manager-page-row-summary {
+  color: var(--sm-alias-label-caption);
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-ended-row:hover .sm-schedule-task-manager-page-row-title {
+    color: inherit;
+  }
+}
+
+.sm-schedule-task-manager-page-ended-row.sm-schedule-task-manager-page-selected-row .sm-schedule-task-manager-page-row-title {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-ended-row:hover .sm-schedule-task-manager-page-row-summary {
+    color: var(--sm-alias-label-tertiary);
+  }
+}
+
+.sm-schedule-task-manager-page-ended-row.sm-schedule-task-manager-page-selected-row .sm-schedule-task-manager-page-row-summary {
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* The mock's `.notice`: the catalog loading and failure text keeps the caption
+   size and the mock's 20px leading instead of the host's inherited 16px, on the
+   mock's surface box with its 12px/14px padding, 9px gap, top alignment, 10px
+   radius, and 20px below. The mock's page reset zeroes the other sides; this
+   module owns that reset for the `<p>` form of the same class. */
+.sm-schedule-task-manager-page-notice {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-specific-sidebar-fill);
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.sm-schedule-task-manager-page-notice p {
+  flex: 1;
+  margin: 0;
+}
+
+.sm-schedule-task-manager-page-conflict-notice {
+  align-items: center;
+}
+
+/* Wrap the review action below its message in narrow detail panes. */
+.sm-schedule-task-manager-page-conflict-notice p {
+  flex-basis: 20em;
+  min-width: 0;
+}
+
+.sm-schedule-task-manager-page-conflict-notice > button {
+  margin-left: auto;
+}
+
+/* The centered state every panel without content shares: empty, deleted,
+   loading, and failure alike, on tertiary 14px/400 text with a caption-ink
+   glyph and no bold step. The list page renders its heading as an h2, the
+   others as an h3 or the failure's alert line, so all ride one declaration.
+   The children space themselves with their own margins instead of a container
+   gap. */
+.sm-schedule-task-manager-page-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 14px;
+}
+
+.sm-schedule-task-manager-page-empty h2,
+.sm-schedule-task-manager-page-empty h3,
+.sm-schedule-task-manager-page-empty .sm-schedule-task-manager-page-empty-title,
+.sm-schedule-task-manager-page-empty p {
+  margin: 0;
+}
+
+.sm-schedule-task-manager-page-empty h2,
+.sm-schedule-task-manager-page-empty h3,
+.sm-schedule-task-manager-page-empty .sm-schedule-task-manager-page-empty-title {
+  margin-bottom: 8px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* The mock's `.empty .icon`: the leading glyph keeps its 24px box from the
+   render and takes the mock's 12px below, one ink step lighter than the box. */
+.sm-schedule-task-manager-page-empty-glyph {
+  margin-bottom: 12px;
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-schedule-task-manager-page-empty-illustration {
+  flex: none;
+  width: 110px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+/* The mock's `.empty h3 + .btn`: the empty state's action keeps the mock's 16px
+   above. */
+.sm-schedule-task-manager-page-empty-action {
+  margin-top: 16px;
+}
+
+/* The mock's `.detail` override: the panel's left edge is the `l4` hairline,
+   while the width stays the repository's 0.5px invariant. */
+.sm-schedule-task-manager-page-detail {
+  --detail-gutter: 24px;
+  position: relative;
+  display: flex;
+  flex: 0 0 47%;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-left: 0.5px solid var(--sm-alias-border-l4);
+  background: var(--sm-alias-bg-base);
+}
+
+/* The panel takes focus programmatically for reader context (tabIndex -1);
+   without a preceding pointer event the browser would draw its default ring
+   around the whole region. */
+.sm-schedule-task-manager-page-detail:focus-visible {
+  outline: none;
+}
+
+/* The task tab is the whole pane, so its detail owns the pane's height. */
+.sm-schedule-task-manager-page-tab-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sm-schedule-task-manager-page-tab-body > .sm-schedule-task-manager-page-detail {
+  flex: 1 1 auto;
+  border-left: 0;
+}
+
+/* A tab without a task holds only its centered state, so the state takes the
+   pane's whole height and centers on both axes. */
+.sm-schedule-task-manager-page-tab-body > .sm-schedule-task-manager-page-empty {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+/* In the right-panel task tab the pane's own chrome sits above this bar, so the
+   bar states the cross size that lands its rule on the conversation header's
+   rule; the Tasks page's own detail column keeps the mock's 44px without a pane
+   above it. */
+.sm-schedule-task-manager-page-tab-body > .sm-schedule-task-manager-page-detail .sm-schedule-task-manager-page-detail-tabs-bar {
+  height: 37px;
+  min-height: 37px;
+}
+
+.sm-schedule-task-manager-page-tab-body > .sm-schedule-task-manager-page-detail .sm-schedule-task-manager-page-detail-tab {
+  padding-bottom: 9px;
+}
+
+/* Centers the strip-end 28px icon controls on the pane strip's own controls
+   above: dockkit `.strip` keeps a 6px end inset, so the actions give back all
+   of the bar's stepped gutter beyond those 6px at every breakpoint. */
+.sm-schedule-task-manager-page-tab-body > .sm-schedule-task-manager-page-detail .sm-schedule-task-manager-page-detail-actions {
+  margin-right: calc(6px - var(--detail-gutter));
+}
+
+/* The mock's `.detail-heading`: the task name is the first content of the
+   scrolling rule view, directly above the next-run line and with no separator
+   of its own between them. */
+.sm-schedule-task-manager-page-detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+/* The mock's `.edit-name` as plain text: the stored task name in the detail
+   pane's primary text at 500 weight, padded to a 32px line. */
+.sm-schedule-task-manager-page-readonly-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* The muted line under the title, inside the scrolling area and without a
+   separator or leading glyph; 13px on the mock's 20px step and its `--muted`
+   (`label-tertiary`) colour. */
+.sm-schedule-task-manager-page-next-run {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  margin-bottom: 20px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-schedule-task-manager-page-next-run p {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The countdown beside the absolute next run reads in the same color as the
+   stamp it follows, one sentence in one step. */
+.sm-schedule-task-manager-page-next-run-relative {
+  color: inherit;
+}
+
+/* The clock glyph before the task tab chip's text; the chip's title row
+   centres it on the text's line and spaces it, as the files chip does. Its ink
+   is pinned so it does not follow the chip's selected/unselected text color. */
+.sm-schedule-task-manager-page-tab-title-icon {
+  flex: none;
+  color: var(--sm-alias-label-secondary);
+}
+
+/* The panel's top strip is the mock's `.detail-titlebar`: the detail views on the
+   left, their actions at its right end, on the bar's 44px height, 20px gap, and
+   `--detail-gutter` inset; the right-panel placement below states 37px so its rule
+   meets the conversation header's. The actions' -8px inset matches
+   `.detail-actions`, and the rule's token and 0.5px width are the header's own. */
+.sm-schedule-task-manager-page-detail-tabs-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 var(--detail-gutter);
+  border-bottom: 0.5px solid var(--sm-alias-border-l3);
+}
+
+.sm-schedule-task-manager-page-create-title { margin: 0; font: inherit; font-weight: 500; }
+
+.sm-schedule-task-manager-page-detail-tabs {
+  display: flex;
+  flex: 1 1 auto;
+  /* The conversation header's `.tabs` strip: the same 36px gap with the tabs
+     bottom-aligned, and the padding/margin pair reserving the selected tab's
+     1px underline overhang so `overflow-x` never reads it as a second axis. */
+  align-self: flex-end;
+  gap: 36px;
+  min-width: 0;
+  padding-bottom: 1px;
+  margin-bottom: -1px;
+  overflow-x: auto;
+  /* A narrow strip still scrolls its tabs, without a visible bar (both engines). */
+  scrollbar-width: none;
+}
+
+.sm-schedule-task-manager-page-detail-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sm-schedule-task-manager-page-detail-actions {
+  flex: none;
+  align-items: center;
+  margin-right: -8px;
+}
+
+/* The strip's icon controls are the 28px square targets other header icon
+   buttons use, not the sm capsule's 0 10px sides, on the header icon buttons'
+   quiet tertiary ink. */
+.sm-schedule-task-manager-page-detail-icon-button {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* 13/16 text with 13px below it, the Tasks page's own 44px bar, so the label
+   reads vertically centered above the strip's 0.5px rule; the embedded task
+   tab's copy of this strip states its own step. */
+.sm-schedule-task-manager-page-detail-tab {
+  flex: none;
+  position: relative;
+  padding: 0 0 13px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+}
+
+.sm-schedule-task-manager-page-detail-tab::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.sm-schedule-task-manager-page-detail-tab[aria-selected="true"] {
+  color: var(--sm-alias-state-business-primary);
+}
+
+.sm-schedule-task-manager-page-detail-tab[aria-selected="true"]::after {
+  background: var(--sm-alias-state-business-primary);
+}
+
+/* The theme's WebKit bar takes layout space: the reservation keeps the content
+   box at one width while a transient status row or the footer's session notice
+   changes this region's height. The widened rail insets the thumb from the
+   panel edge, as on the list pane. */
+.sm-schedule-task-manager-page-detail-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 24px var(--detail-gutter) 28px;
+  padding-right: max(0px, calc(var(--detail-gutter) - var(--detail-scrollbar-space, 0px)));
+  scrollbar-gutter: stable;
+  --sm-scrollbar-width: 9px;
+  --sm-scrollbar-thumb-border: 2px;
+}
+
+.sm-schedule-task-manager-page-detail-records {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  scrollbar-gutter: auto;
+}
+
+.sm-schedule-task-manager-page-detail-records > .sm-schedule-task-manager-page-notice {
+  margin: 24px var(--detail-gutter) 0;
+}
+
+.sm-schedule-task-manager-page-delivery-history {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sm-schedule-task-manager-page-retention-end {
+  flex: none;
+  padding: 0 var(--detail-gutter) 16px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.sm-schedule-task-manager-page-retention-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sm-schedule-task-manager-page-retention-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-retention-info:hover {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-schedule-task-manager-page-retention-info:focus-visible {
+  outline: 2px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.sm-schedule-task-manager-page-retention-rule {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-bg-layer-1);
+}
+
+.sm-schedule-task-manager-page-retention-rule p {
+  margin: 0;
+}
+
+.sm-schedule-task-manager-page-retention-rule p + p {
+  margin-top: 6px;
+}
+
+.sm-schedule-task-manager-page-rule-rows {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 12px;
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-lg);
+}
+
+/* The searchable zone inventory is intentionally shorter than a general menu:
+   recent choices stay visible without letting the global list dominate the detail. */
+.sm-schedule-task-manager-page-zone-menu.sm-schedule-task-manager-page-zone-menu {
+  height: min(420px, calc(100dvh - 48px));
+  max-height: min(420px, calc(100dvh - 48px));
+}
+
+/* A stronger rule makes the unlabeled recent block read as a distinct section. */
+.sm-schedule-task-manager-page-zone-menu [role='separator'] {
+  height: 0.5px;
+  margin: 6px 4px;
+  background: var(--sm-alias-border-l3);
+}
+
+.sm-schedule-task-manager-page-rule-row,
+.sm-schedule-task-manager-page-rule-row-menu {
+  display: flex;
+  width: 100%;
+  border-bottom: 0.5px solid var(--sm-alias-border-l3);
+}
+
+.sm-schedule-task-manager-page-rule-row {
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.sm-schedule-task-manager-page-rule-rows > :last-child {
+  border-bottom: 0;
+}
+
+.sm-schedule-task-manager-page-rule-label {
+  flex: none;
+  color: var(--sm-alias-label-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* The mock's `.field-control`: every value control keeps its own box on the
+   rows container's 12px padding, so the chevron, the native time control, the
+   interval input, and the Weekday pills share one right edge. */
+.sm-schedule-task-manager-page-rule-control {
+  margin-right: 0;
+}
+
+.sm-schedule-task-manager-page-rule-rows .sm-schedule-task-manager-page-rule-control:focus-visible {
+  outline: 2px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+/* The menu trigger is the whole row so the row stays one click target, so the
+   value and the chevron sit in this face, which carries the hover fill and the
+   focus ring instead of the trigger's full-width box. */
+.sm-schedule-task-manager-page-rule-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: var(--sm-alias-label-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Every value control shares the interval stepper's capsule radius: 18px caps
+   at half of this 32px face, so hover fills read as one pill family. */
+.sm-schedule-task-manager-page-rule-value-face {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: var(--sm-radius-md);
+  transition: background 0.15s;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-rule-value:not(:disabled):hover .sm-schedule-task-manager-page-rule-value-face {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+/* The trigger's own ring would box the row label as well; the value face
+   carries the mock's 1px-offset brand ring instead. */
+.sm-schedule-task-manager-page-rule-rows .sm-schedule-task-manager-page-rule-value:focus-visible {
+  outline: none;
+}
+
+.sm-schedule-task-manager-page-rule-value:focus-visible .sm-schedule-task-manager-page-rule-value-face {
+  outline: 2px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+.sm-schedule-task-manager-page-rule-value-face > svg {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* A disabled value stays readable: tertiary rather than dimmed ink. A held
+   editor keeps the enabled tone for the length of one brief request. */
+.sm-schedule-task-manager-page-rule-value:disabled:not(.sm-schedule-task-manager-page-editor-held *) {
+  color: var(--sm-alias-label-tertiary);
+  cursor: default;
+}
+
+.sm-schedule-task-manager-page-rule-current {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-schedule-task-manager-page-zone-search {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: var(--sm-radius-md);
+  outline: none;
+  background: var(--sm-alias-bg-base);
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-schedule-task-manager-page-zone-search:focus {
+  border-color: var(--sm-alias-state-business-primary);
+}
+
+.sm-schedule-task-manager-page-rule-weekdays {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 6px 0;
+}
+
+.sm-schedule-task-manager-page-rule-input {
+  flex: 0 1 58%;
+  min-width: 0;
+  padding: 5px 8px;
+  margin-right: 0;
+  border: none;
+  border-radius: var(--sm-radius-md);
+  background: transparent;
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  font-size: 14px;
+  text-align: right;
+  transition: background 0.15s;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-rule-input:not(:disabled):hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-schedule-task-manager-page-rule-input:disabled:not(.sm-schedule-task-manager-page-editor-held *) {
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* The repeat interval and the month day sit in the settings font-size stepper
+   pill (ui-theme FontSizeRow.module.css `.stepper`): a 36px 18px-radius
+   module-fill pill whose right-edge arrow column shows on hover or focus. */
+.sm-schedule-task-manager-page-rule-interval-stepper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 36px;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-module-platform);
+}
+
+/* The input sizes the pill from its digit count (`--interval-digits`, set by
+   the component), and the 26px side padding keeps every digit clear of the
+   arrow column while the value stays pill-centered. */
+.sm-schedule-task-manager-page-rule-interval-input {
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  width: calc(var(--interval-digits, 1) * 1ch + 52px);
+  min-width: 72px;
+  height: 100%;
+  padding: 0 26px;
+  appearance: textfield;
+  border-radius: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* The pill replaces the native field chrome: no spin buttons, no hover fill of
+   its own, and no focus ring — the caret and the revealed arrows mark focus,
+   as in the settings stepper. */
+.sm-schedule-task-manager-page-rule-interval-input::-webkit-outer-spin-button,
+.sm-schedule-task-manager-page-rule-interval-input::-webkit-inner-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-rule-interval-input:not(:disabled):hover {
+    background: transparent;
+  }
+}
+
+.sm-schedule-task-manager-page-rule-rows .sm-schedule-task-manager-page-rule-interval-input:focus-visible {
+  outline: none;
+}
+
+.sm-schedule-task-manager-page-rule-interval-arrows {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-rule-interval-stepper:hover .sm-schedule-task-manager-page-rule-interval-arrows {
+    opacity: 1;
+  }
+}
+
+.sm-schedule-task-manager-page-rule-interval-stepper:focus-within .sm-schedule-task-manager-page-rule-interval-arrows {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .sm-schedule-task-manager-page-rule-interval-arrows { opacity: 1; }
+}
+
+.sm-schedule-task-manager-page-rule-interval-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--sm-alias-bg-layer-1) 75%, transparent);
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-rule-interval-arrow:hover:not(:disabled) {
+    background: var(--sm-alias-bg-layer-1);
+  }
+}
+
+.sm-schedule-task-manager-page-rule-interval-arrow:disabled:not(.sm-schedule-task-manager-page-editor-held *) {
+  color: var(--sm-alias-label-caption);
+  cursor: default;
+}
+
+/* The Date and Time rows open their picker from a read-only value button, which
+   keeps the input's own hover fill, focus ring, and disabled tone. */
+.sm-schedule-task-manager-page-picker-trigger {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.sm-schedule-task-manager-page-picker-trigger:disabled {
+  cursor: default;
+}
+
+.sm-schedule-task-manager-page-picker-icon {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* The mock's `.automation-detail .instruction`: the editable instruction box on
+   the panel's 12px padding, 10px radius, and 24px line rhythm, with the neutral
+   `--border` hairline that only the hover state brightens. The mock inherits the
+   box's 14px text from its page base; the right-Sidebar task tab has no such
+   base, so the size is stated here rather than inherited. */
+.sm-schedule-task-manager-page-instruction {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  /* The box keeps its 112px resting height and grows with the instruction up
+     to 160px, where its own scrollbar takes over; without field-sizing support
+     it stays at the resting height and scrolls. */
+  min-height: 112px;
+  max-height: 160px;
+  field-sizing: content;
+  margin: 0;
+  padding: 12px;
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-lg);
+  outline: 0;
+  background: var(--sm-alias-bg-base);
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 24px;
+  resize: none;
+  transition: border-color 0.15s;
+  /* The inset thumb and the vertical track margin keep the bar inside the
+     box's rounded corners (rendered by ui-theme styles/scrollbar.css). */
+  --sm-scrollbar-width: 9px;
+  --sm-scrollbar-thumb-border: 2px;
+  --sm-scrollbar-track-margin: 12px;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-instruction:hover {
+    border-color: var(--sm-alias-border-l2);
+  }
+}
+
+.sm-schedule-task-manager-page-instruction:focus {
+  border-color: var(--sm-alias-state-business-primary);
+}
+
+/* Delivery records follow the design mock: the clock glyph owns its own column
+   and every record line starts at the text column's left edge. The mock's
+   `.history-row` inherits its 14px body text and 22px leading from the page
+   base; the right-Sidebar task tab has no such base, so the row states the
+   body step here rather than leaving it to the host. */
+.sm-schedule-task-manager-page-delivery {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 -8px;
+  padding: 14px 8px;
+  border-radius: var(--sm-radius-lg);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* The scroll region's own 24px lead-in already spaces the first record; the
+   row's 14px on top of it read as a hole above the list. */
+.sm-schedule-task-manager-page-delivery:first-of-type {
+  padding-top: 0;
+}
+
+/* A timeline hairline joins consecutive rows' clock glyphs in place of row
+   separators: each row draws its own two segments 6px clear of its glyph, on
+   the glyph's centre (8px row padding + half the 16px glyph). The first row
+   omits the segment above its glyph and the last the one below, so a sole
+   record shows no line at all. The glyph sits 20px into a row (14px padding +
+   6px glyph margin), or 6px into the unpadded first row. */
+.sm-schedule-task-manager-page-delivery::before,
+.sm-schedule-task-manager-page-delivery::after {
+  position: absolute;
+  /* The glyph centre (8px row padding + half the 16px glyph) minus half the
+     hairline's own 0.5px, so the line sits exactly on the centre. */
+  left: 15.75px;
+  width: 0.5px;
+  background: var(--sm-alias-border-l3);
+}
+
+.sm-schedule-task-manager-page-delivery:not(:first-of-type)::before {
+  content: '';
+  top: 0;
+  height: 14px;
+}
+
+.sm-schedule-task-manager-page-delivery:not(:last-of-type)::after {
+  content: '';
+  top: 42px;
+  bottom: 0;
+}
+
+.sm-schedule-task-manager-page-delivery:first-of-type:not(:last-of-type)::after {
+  top: 28px;
+}
+
+.sm-schedule-task-manager-page-delivery-glyph {
+  flex: none;
+  margin-top: 6px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-schedule-task-manager-page-delivery-body {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.sm-schedule-task-manager-page-delivery-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sm-schedule-task-manager-page-delivery-time {
+  display: block;
+  color: var(--sm-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+}
+
+/* Instruction text sits in the row's text column at the mock's 13px/22px and
+   shows two lines until its toggle expands it. */
+.sm-schedule-task-manager-page-saved-prompt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 6px 0 0;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 13px;
+  line-height: 22px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sm-schedule-task-manager-page-saved-prompt[data-expanded] {
+  display: block;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+}
+
+/* The negative inline margin offsets the toggle's own padding, so its label
+   starts at the text column's left edge. */
+.sm-schedule-task-manager-page-saved-prompt-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 2px 0 0 -6px;
+  padding: 1px 6px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  font: inherit;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-saved-prompt-toggle:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-schedule-task-manager-page-saved-prompt-toggle:focus-visible {
+  outline: 2px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.sm-schedule-task-manager-page-detail-actions,
+.sm-schedule-task-manager-page-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sm-schedule-task-manager-page-detail-header {
+  flex-shrink: 0;
+}
+
+/* Save and discard remain below the shared editor's scrolling view. */
+.sm-schedule-task-manager-page-save-footer {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 20px var(--detail-gutter);
+  border-top: 0.5px solid var(--sm-alias-border-l4);
+  background: var(--sm-alias-bg-base);
+}
+
+.sm-schedule-task-manager-page-save-footer > button {
+  height: 32px;
+  font-size: 13px;
+}
+
+.sm-schedule-task-manager-page-save-notice {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The localized reason an edit, a run, or a manual create did not take effect. */
+.sm-schedule-task-manager-page-save-failure {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 12px 0 0;
+  background: var(--sm-alias-bg-base);
+  color: var(--sm-alias-state-error-primary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* The linked-Session notice keeps its own line under the rule card. */
+.sm-schedule-task-manager-page-detail-notice {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0 0 6px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  background: var(--sm-alias-bg-base);
+}
+
+.sm-schedule-task-manager-page-confirm-dialog {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 48px);
+}
+
+.sm-schedule-task-manager-page-confirm-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* The confirmation dialog's own surface is elevated, so the bar drawn against
+     it takes that rung's colours; the sheet's base-surface scrollers keep the
+     shell's pair. */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+}
+
+.sm-schedule-task-manager-page-confirm-dialog > :last-child {
+  flex-shrink: 0;
+}
+
+.sm-schedule-task-manager-page-delete-button {
+  color: var(--sm-alias-state-error-primary);
+  /* The outlined confirmation button keeps its border in the danger colour so
+     the destructive action reads as a bordered control, not bare text. */
+  --sm-button-outline-color: var(--sm-alias-state-error-primary);
+}
+
+/* The instruction only identifies the task here, so a long one stays a
+   three-line excerpt instead of growing the dialog. */
+.sm-schedule-task-manager-page-confirm-prompt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  margin: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-secondary);
+  font-size: 13px;
+  line-height: 22px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sm-schedule-task-manager-page :focus-visible {
+  outline: 2px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+/* Text fields match :focus-visible on pointer focus too, so the page ring
+   would flash on every click into them; their own border cues already mark
+   focus, so they opt out of the ring. */
+.sm-schedule-task-manager-page .sm-schedule-task-manager-page-editor-field input:focus-visible,
+.sm-schedule-task-manager-page .sm-schedule-task-manager-page-instruction:focus-visible {
+  outline: none;
+}
+
+/* The mock's `.automation-detail` gutter steps: 24px by default, 20px from the
+   `1100px` breakpoint down, and 16px at the narrowest one. */
+@media (max-width: 1100px) {
+  .sm-schedule-task-manager-page-detail {
+    --detail-gutter: 20px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sm-schedule-task-manager-page-has-details .sm-schedule-task-manager-page-list-pane {
+    display: none;
+  }
+
+  .sm-schedule-task-manager-page-detail {
+    flex-basis: 100%;
+    border-left: 0;
+  }
+
+  .sm-schedule-task-manager-page-detail-scroll {
+    padding-top: 20px;
+  }
+
+  .sm-schedule-task-manager-page-save-notice {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .sm-schedule-task-manager-page-detail {
+    --detail-gutter: 16px;
+  }
+
+  /* The mock narrows the title strip's gap at this width and closes the
+     actions' group gap between its icon buttons. */
+
+  .sm-schedule-task-manager-page-detail-tabs-bar {
+    gap: 16px;
+  }
+
+  .sm-schedule-task-manager-page-detail-actions {
+    gap: 0;
+  }
+}
+
+/* Touch devices take a 16px step on this page's text fields: iOS Safari zooms
+   the visual viewport for a focused field under that size and leaves the page
+   pannable after the keyboard closes, so the compact 13-14px steps above read
+   as a page wider than the screen. A fine pointer keeps those steps. */
+@media (pointer: coarse) {
+  .sm-schedule-task-manager-page-search-field input,
+  .sm-schedule-task-manager-page-editor-field input,
+  .sm-schedule-task-manager-page-instruction,
+  .sm-schedule-task-manager-page-rule-input,
+  .sm-schedule-task-manager-page-zone-search {
+    font-size: 16px;
+  }
+}
+
+/* Recommended tasks under the empty Enabled and All views: a two-column grid,
+   one column below 600px of content width. The heading starts on the tiles'
+   12px inset. */
+.sm-schedule-task-manager-page-recommendations {
+  container-type: inline-size;
+  margin-top: 8px;
+}
+
+.sm-schedule-task-manager-page-recommendations-heading {
+  margin: 0 0 6px;
+  padding: 0 12px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.sm-schedule-task-manager-page-recommendation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container (max-width: 600px) {
+  .sm-schedule-task-manager-page-recommendation-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sm-schedule-task-manager-page-recommendation {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  height: auto;
+  padding: 12px;
+  border-radius: var(--sm-radius-lg);
+  text-align: left;
+  white-space: normal;
+}
+
+/* Tiles take the empty illustration's background. Glyphs draw in
+   secondary ink (rose is a signal, not decoration), and each glyph's main
+   shape takes a 16% tint of it, which stays visible against the tile. */
+.sm-schedule-task-manager-page-tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-illustration-background);
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-schedule-task-manager-page-tile [data-fill] {
+  fill: currentColor;
+  fill-opacity: 0.16;
+}
+
+.sm-schedule-task-manager-page-tile-glyph {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.sm-schedule-task-manager-page-tile-plus {
+  display: none;
+  flex: none;
+}
+
+.sm-schedule-task-manager-page-recommendation:focus-visible .sm-schedule-task-manager-page-tile-glyph {
+  display: none;
+}
+
+.sm-schedule-task-manager-page-recommendation:focus-visible .sm-schedule-task-manager-page-tile-plus {
+  display: block;
+}
+
+@media (hover: hover) {
+  .sm-schedule-task-manager-page-recommendation:hover .sm-schedule-task-manager-page-tile-glyph {
+    display: none;
+  }
+
+  .sm-schedule-task-manager-page-recommendation:hover .sm-schedule-task-manager-page-tile-plus {
+    display: block;
+  }
+}
+
+.sm-schedule-task-manager-page-recommendation-content,
+.sm-schedule-task-manager-page-recommendation-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sm-schedule-task-manager-page-recommendation-content {
+  flex: 1;
+}
+
+.sm-schedule-task-manager-page-recommendation-title {
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.sm-schedule-task-manager-page-recommendation-description {
+  margin-top: 2px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-schedule-task-manager-page-recommendation-when {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-schedule-task-manager-page-when-glyph {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.sm-schedule-task-manager-page-list:not(.sm-schedule-task-manager-page-list-with-recommendations) > .sm-schedule-task-manager-page-empty {
+  flex: 1;
+  justify-content: center;
+  min-height: 280px;
+  box-sizing: border-box;
+}

@@ -1,0 +1,38 @@
+{
+	"name": "gibstradamus",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"lint": "biome check .",
+		"format": "biome format --write .",
+		"test": "vitest run",
+		"gate": "pnpm lint && pnpm check && pnpm test && pnpm build"
+	},
+	"dependencies": {
+		"dompurify": "^3.5.1",
+		"marked": "^18.4.1",
+		"ollama": "^0.6.4",
+		"shiki": "^4.6.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.10",
+		"@sveltejs/adapter-node": "^6.0.7",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@types/node": "^26.6.11",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.7.9",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2"
+	}
+}

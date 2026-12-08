@@ -1,0 +1,88 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/LensFilter.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The filter lens menu trigger, which shares the toolbar trigger's geometry and turns tinted while a lens is chosen. */
+
+.sm-forge-lens-filter-trigger {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  max-width: 220px;
+  height: 28px;
+  padding: 0 6px 0 8px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sm-forge-lens-filter-trigger[aria-expanded='true'] {
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+.sm-forge-lens-filter-trigger[data-active] {
+  background: var(--sm-alias-state-business-tertiary);
+  color: var(--sm-alias-state-business-primary);
+}
+
+@media (hover: hover) {
+  .sm-forge-lens-filter-trigger:not([data-active]):hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-forge-lens-filter-trigger:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -1px;
+}
+
+.sm-forge-lens-filter-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-forge-lens-filter-count {
+  flex: none;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.sm-forge-lens-filter-spin {
+  flex: none;
+  animation: sm-forge-lens-filter-lens-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-forge-lens-filter-spin {
+    animation: none;
+  }
+}
+
+@keyframes sm-forge-lens-filter-lens-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sm-forge-lens-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.sm-forge-lens-filter-row-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-forge-lens-filter-row-count {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+}

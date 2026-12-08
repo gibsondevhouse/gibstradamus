@@ -1,0 +1,548 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-files/src/client/FilesBody.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The `files` page: its header across the pane, then the content row. */
+.sm-sidebar-files-files-body-page {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  color: var(--sm-alias-label-primary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: 1.5;
+}
+
+/* Below the header: the pane's navigator. Like the document preview's
+   content row, it is the box a navigator that fills the row is positioned
+   against. */
+.sm-sidebar-files-files-body-content {
+  position: relative;
+  /* Child layers stay below the floating pane's resize handle. */
+  isolation: isolate;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The navigator takes its content row's height, on its own left rule, at the
+   pane's clamped width preference the component passes in. */
+.sm-sidebar-files-files-body-navigator {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--files-navigator-width);
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  /* The search bar's height, which also places the settings panel below it. */
+  --files-search-bar-height: 42px;
+  color: var(--sm-alias-label-primary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: 1.5;
+  background: var(--sm-alias-bg-base);
+  border-left: 0.5px solid var(--sm-alias-border-l3);
+}
+
+/* The `files` page's navigator fills the page below its header. */
+.sm-sidebar-files-files-body-whole-page {
+  flex: 1 1 auto;
+  width: auto;
+  border-left: 0;
+}
+
+/* The resize edge straddles the navigator's left rule. */
+.sm-sidebar-files-files-body-separator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  z-index: 1;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+/* A row narrower than FileNavigator `FILL_BELOW`. */
+.sm-sidebar-files-files-body-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: auto;
+  height: auto;
+  border-left: 0;
+}
+
+/* navigator-layout `FULLSCREEN_QUERY`: every layout fills the row. */
+@media (width < 768px) {
+  .sm-sidebar-files-files-body-navigator {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: auto;
+    height: auto;
+    border-left: 0;
+  }
+
+  .sm-sidebar-files-files-body-separator {
+    display: none;
+  }
+}
+
+/* Beside a preview in a row from FileNavigator `FILL_BELOW` on, the navigator
+   is a raised card inset by the tree body's own 8px so its corners show, at a
+   radius sized for a panel this narrow. The layer-1 background separates the
+   card in dark mode; its shadow is `--sm-elevation-prominent` with the l2
+   hairline, l3 in dark mode as on menu cards (ui-theme
+   styles/gradient-shadow-text.css). `light-dark()` follows the root
+   `color-scheme` the theme presenter sets. */
+@media (width >= 768px) {
+  .sm-sidebar-files-files-body-push,
+  .sm-sidebar-files-files-body-overlay {
+    background: var(--sm-alias-bg-layer-1);
+    border: 0;
+    border-radius: var(--sm-radius-lg);
+    --sm-elevation-stroke-color: light-dark(var(--sm-alias-border-l2), var(--sm-alias-border-l3));
+    box-shadow: var(--sm-elevation-prominent);
+    /* Elevated surface: the tree's scrollbar takes the l2 thumb pair (ui-theme
+       styles/scrollbar.css). */
+    --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+    --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  }
+
+  /* From store `PUSH_FROM` on: a flex item of the row that narrows the body.
+     The horizontal margins are store `PUSH_MARGINS`. */
+  .sm-sidebar-files-files-body-push {
+    align-self: stretch;
+    height: auto;
+    margin: 8px;
+  }
+
+  /* Below it: floating over the body's right part. */
+  .sm-sidebar-files-files-body-overlay {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    bottom: 8px;
+    z-index: 2;
+    height: auto;
+  }
+
+  /* The bar stops where the card's corners curve, so they do not clip it. */
+  .sm-sidebar-files-files-body-push .sm-sidebar-files-files-body::-webkit-scrollbar-track,
+  .sm-sidebar-files-files-body-overlay .sm-sidebar-files-files-body::-webkit-scrollbar-track {
+    margin: var(--sm-radius-lg) 2px;
+  }
+}
+
+.sm-sidebar-files-files-body-dragging {
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* The page's 38px row flush under the pane's strip: the root's path, then
+   reload and the directory actions. With the strip's 38px above, its rule lies where the conversation header's does
+   (ui-conversation ConversationRoot `.header`, 76px with the same rule).
+   Without a handoff, the final icon shares the upper collapse control’s column. */
+.sm-sidebar-files-files-body-header {
+  --files-handoff-display: none;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  align-items: center;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 6px 0 16px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l3);
+}
+
+/* Align the handoff to the upper glyph only when an entry or fallback supplies an element. */
+.sm-sidebar-files-files-body-header:has(
+  > .sm-sidebar-files-files-body-external-actions > [data-slot] > [data-slot-item] > *,
+  > .sm-sidebar-files-files-body-external-actions > [data-slot] > :not([data-slot-item])
+) {
+  --files-handoff-display: flex;
+  padding-right: 13.5px;
+}
+
+.sm-sidebar-files-files-body-external-actions {
+  display: var(--files-handoff-display);
+  flex: none;
+  align-items: center;
+}
+
+/* Only a split control needs the extra separation to align Search with Split. */
+.sm-sidebar-files-files-body-external-actions:has(button[aria-haspopup='menu']) {
+  margin-left: 4.5px;
+}
+
+/* The margin plus the header's gap keeps the path 16px clear of reload. */
+.sm-sidebar-files-files-body-path {
+  margin-right: 12px;
+}
+
+.sm-sidebar-files-files-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  /* The workspace list's 2px scrollbar offset (ui-workspace WorkspaceBrowser
+     `.list`): the bar sits 2px clear of the pane's edge, and the stable gutter
+     stands in for the right padding so the rows keep their inset whether or
+     not the tree overflows. */
+  margin-right: 2px;
+  padding: 8px 0 8px 8px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+/* The bar also stops 2px short of the body's ends, matching its 2px edge
+   offset. WebKit-only: the Firefox path has no track to inset. */
+.sm-sidebar-files-files-body::-webkit-scrollbar-track {
+  margin: 2px;
+}
+
+/* The navigator's line before its tree starts, in the tree's note style (ui-primitives `.note`). */
+.sm-sidebar-files-files-body-note {
+  margin: 0;
+  padding: 3px 10px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+}
+
+/* "No matches" with the information button whose tooltip names the filters. */
+.sm-sidebar-files-files-body-empty-note {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* The information button keeps the note's line height. */
+.sm-sidebar-files-files-body-info-button {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-block: -2px;
+  padding: 0;
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-sidebar-files-files-body-status {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 10px;
+}
+
+.sm-sidebar-files-files-body-status-line {
+  margin: 0;
+  color: var(--sm-alias-label-secondary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: 1.6;
+}
+
+/* The same icon button as the Sidebar's strip controls above it: a 28px
+   circle around a 15px glyph. */
+.sm-sidebar-files-files-body-tool {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  color: var(--sm-alias-label-secondary);
+  line-height: 1;
+  background: transparent;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  cursor: pointer;
+}
+
+.sm-sidebar-files-files-body-tool svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* The landscape folder needs the full 16px slot to match the adjacent glyphs visually. */
+.sm-sidebar-files-files-body-tool[data-files-navigator-toggle] svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (hover: hover) {
+  .sm-sidebar-files-files-body-tool:hover {
+    color: var(--sm-alias-label-primary);
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-sidebar-files-files-body-tool[aria-pressed='true'],
+.sm-sidebar-files-files-body-tool[aria-expanded='true'] {
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+/* The folder sheet before the chip's text; the chip's title row centres it
+   on the text's line and spaces it. */
+.sm-sidebar-files-files-body-title-icon {
+  flex: none;
+}
+
+/* The navigator's search bar above the tree: the settings control, the
+   field, the hidden-entry control, and the clear control in one bordered box,
+   drawn like the shared `Input` atom. */
+.sm-sidebar-files-files-body-search-bar {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: var(--files-search-bar-height);
+  padding: 8px 8px 4px;
+}
+
+.sm-sidebar-files-files-body-search-field {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0 2px;
+  background: var(--sm-alias-bg-layer-1);
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-md);
+}
+
+.sm-sidebar-files-files-body-search-field:focus-within {
+  border-color: var(--sm-alias-state-business-primary);
+}
+
+/* The bar's icon controls: the header tool at a size that fits inside the field. */
+.sm-sidebar-files-files-body-search-tool {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+}
+
+.sm-sidebar-files-files-body-search-tool svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sm-sidebar-files-files-body-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 4px;
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.sm-sidebar-files-files-body-search-input::placeholder {
+  color: var(--sm-alias-label-dimmed);
+}
+
+/* The bar's own clear control replaces the browser's. */
+.sm-sidebar-files-files-body-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* The results status between the bar and the results: the count, and a spinner while a search is under way. */
+.sm-sidebar-files-files-body-search-status {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  align-items: center;
+  min-height: 18px;
+  margin: 0;
+  padding: 2px 18px 0;
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxs-12);
+}
+
+/* One sentence of the results status: the count. */
+.sm-sidebar-files-files-body-search-status-line {
+  display: block;
+  min-width: 0;
+}
+
+.sm-sidebar-files-files-body-search-spinner {
+  flex: none;
+}
+
+/* A failed search in the results' place: the reason, and the retry control below it on the note's inset. */
+.sm-sidebar-files-files-body-search-failure {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  padding-bottom: 6px;
+}
+
+.sm-sidebar-files-files-body-search-retry {
+  margin-left: 10px;
+}
+
+/* The `.gitignore` choice above the add field, at a rule's height. */
+.sm-sidebar-files-files-body-settings-option {
+  border-top: none;
+}
+
+/* The live region stays mounted while the query is blank, without taking room. */
+.sm-sidebar-files-files-body-search-status-idle {
+  min-height: 0;
+  padding: 0;
+}
+
+/* The settings panel floats over the tree below the search bar, inside the navigator. */
+.sm-sidebar-files-files-body-settings {
+  position: absolute;
+  top: var(--files-search-bar-height);
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 6px 4px 6px 10px;
+  background: var(--sm-alias-bg-base);
+  border-radius: var(--sm-radius-lg);
+  outline: none;
+  box-shadow: var(--sm-elevation-prominent);
+}
+
+.sm-sidebar-files-files-body-settings-header {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  align-items: center;
+}
+
+.sm-sidebar-files-files-body-settings-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.sm-sidebar-files-files-body-settings-description {
+  flex: 0 0 auto;
+  margin: 0 0 4px;
+  padding-right: 6px;
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxs-12);
+}
+
+/* One rule, and the add field above them at the same height. */
+.sm-sidebar-files-files-body-rule {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 0 0 2px;
+  border-top: 0.5px solid var(--sm-alias-border-l3);
+}
+
+.sm-sidebar-files-files-body-add-rule {
+  padding-right: 6px;
+}
+
+/* The add row's plus glyph rides the tertiary ink, as the tree's folder glyph does. */
+.sm-sidebar-files-files-body-add-rule .sm-sidebar-files-files-body-icon {
+  flex: 0 0 auto;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* The add field draws no box of its own, so its row's rule marks where typing goes. */
+.sm-sidebar-files-files-body-add-rule:focus-within {
+  border-top-color: var(--sm-alias-state-business-primary);
+}
+
+.sm-sidebar-files-files-body-rule-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.sm-sidebar-files-files-body-rule-input::placeholder {
+  color: var(--sm-alias-label-dimmed);
+}
+
+.sm-sidebar-files-files-body-settings-error {
+  flex: 0 0 auto;
+  margin: 0 0 4px;
+  color: var(--sm-alias-state-error-primary);
+  font: var(--sm-font-xxs-12);
+}
+
+/* Only the list scrolls; the header and the add field stay put. */
+.sm-sidebar-files-files-body-rules {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+
+.sm-sidebar-files-files-body-rule-label {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.sm-sidebar-files-files-body-rule-check {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin: 0 1px;
+  accent-color: var(--sm-alias-state-business-primary);
+}
+
+.sm-sidebar-files-files-body-rule-check:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.sm-sidebar-files-files-body-rule-name {
+  min-width: 0;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+/* A rule the reader turned off stays listed, in the tertiary ink. */
+.sm-sidebar-files-files-body-rule-off .sm-sidebar-files-files-body-rule-name {
+  color: var(--sm-alias-label-tertiary);
+}
+
+@media (pointer: coarse) {
+  .sm-sidebar-files-files-body-search-tool {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sm-sidebar-files-files-body-navigator {
+    --files-search-bar-height: 50px;
+  }
+
+  .sm-sidebar-files-files-body-rule {
+    min-height: 44px;
+  }
+
+  /* Below 16px, mobile browsers zoom the page when a field takes focus. */
+  .sm-sidebar-files-files-body-search-input,
+  .sm-sidebar-files-files-body-rule-input {
+    font-size: 16px;
+  }
+}

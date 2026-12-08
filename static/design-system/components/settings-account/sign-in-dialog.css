@@ -1,0 +1,21 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-account/src/client/SignInDialog.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-account-sign-in-dialog { user-select: none; box-sizing: border-box; border: 0.5px solid var(--sm-alias-border-inverted); }
+.sm-settings-account-sign-in-dialog-content { display: flex; flex-direction: column; width: 100%; }
+.sm-settings-account-sign-in-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 22px 24px 12px; }
+.sm-settings-account-sign-in-dialog-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--sm-alias-label-primary); }
+.sm-settings-account-sign-in-dialog-close { box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 6px; border: 0; border-radius: var(--sm-radius-sm); background: transparent; color: var(--sm-alias-label-primary); cursor: pointer; }
+@media (hover: hover) {
+  .sm-settings-account-sign-in-dialog-close:hover { background: var(--sm-alias-interactive-bg-hover); }
+}
+.sm-settings-account-sign-in-dialog-actions { box-sizing: border-box; display: flex; justify-content: flex-end; align-items: center; width: 100%; padding: 0 24px; gap: 8px; }
+.sm-settings-account-sign-in-dialog-primary-button, .sm-settings-account-sign-in-dialog-secondary-button { box-sizing: border-box; min-width: 72px; height: 36px; border-radius: var(--sm-radius-md); font-size: 14px; line-height: 22px; }
+.sm-settings-account-sign-in-dialog-primary-button { padding: 0 16px; font-weight: 500; }
+.sm-settings-account-sign-in-dialog-secondary-button { padding: 0 14px; --sm-button-outline-color: var(--sm-alias-border-l2); }
+.sm-settings-account-sign-in-dialog-description { margin: 0; padding: 0 24px; font-size: 14px; line-height: 22px; color: var(--sm-alias-label-primary); }
+.sm-settings-account-sign-in-dialog-link { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.sm-settings-account-sign-in-dialog-spinner { flex: none; animation: sm-settings-account-sign-in-dialog-spin 1s linear infinite; }
+.sm-settings-account-sign-in-dialog-primary-button:has(.sm-settings-account-sign-in-dialog-spinner) { opacity: 1; }
+@keyframes sm-settings-account-sign-in-dialog-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .sm-settings-account-sign-in-dialog-spinner { animation: none; }
+}

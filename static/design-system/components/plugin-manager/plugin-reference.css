@@ -1,0 +1,11 @@
+/* Ported from deepseek-harness/packages/client/ui-plugin-manager/src/client/PluginReference.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-plugin-manager-plugin-reference-chip {
+  display: inline-flex;
+  vertical-align: baseline;
+}
+
+.sm-plugin-manager-plugin-reference-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

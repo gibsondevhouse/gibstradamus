@@ -1,0 +1,268 @@
+/* Ported from deepseek-harness/packages/extensions/ui-cordis/src/client/CordisDefineRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Cordis definition card: DisclosureRow chrome (leading/chevron/title come from
+   that primitive) plus this card's own trailing run switch and source body.
+   No running sweep: `cordis_define` settles in the same turn it starts. */
+
+.sm-cordis-define-row-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Definition cards name their source in primary ink; the chevron is secondary. */
+.sm-cordis-define-row-card .sm-cordis-define-row-title {
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-cordis-define-row-card .sm-cordis-define-row-chevron {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-cordis-define-row-title {
+  flex: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.sm-cordis-define-row {
+  gap: 0;
+}
+
+.sm-cordis-define-row-separator {
+  flex: none;
+  width: 2px;
+  height: 2px;
+  border-radius: 1px;
+  margin: 0 8px;
+  background: var(--sm-alias-label-caption);
+}
+
+.sm-cordis-define-row-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--sm-alias-label-secondary);
+}
+
+/* The purpose absorbs the remaining width and clips first: the name and the
+   switch are the two parts that must survive a narrow row. */
+.sm-cordis-define-row-purpose {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 24px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-cordis-define-row-error-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-cordis-define-row-request-error {
+  flex: none;
+  max-width: 40%;
+  overflow: hidden;
+  margin-left: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 24px;
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-cordis-define-row-readout {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-left: 8px;
+}
+
+/* Said once in the expanded body: this card records, the panel operates. */
+.sm-cordis-define-row-panel-hint {
+  margin: 4px 0 2px 4px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-cordis-define-row-status-label {
+  font-size: 12px;
+  line-height: 24px;
+  color: var(--sm-alias-label-caption);
+}
+
+/* The model's question, shown beside the approve/decline pair. */
+.sm-cordis-define-row-approval-prompt {
+  flex: none;
+  max-width: 40%;
+  overflow: hidden;
+  margin-left: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 24px;
+  color: var(--sm-alias-label-secondary);
+}
+
+/* A qualified success (nothing acknowledged the dispatch, or the browser half
+   parked on missing services): informational, so it must not read as the error
+   line beside it. */
+.sm-cordis-define-row-notice {
+  flex: none;
+  max-width: 40%;
+  overflow: hidden;
+  margin-left: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 24px;
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-cordis-define-row-switch {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+/* Terminal definitions (unloaded, or lost to a host restart) stay in the flow
+   as a greyed card: the define call is still in the session log, so removing
+   the row would leave a replay hole. */
+.sm-cordis-define-row-card[data-terminal] .sm-cordis-define-row-title,
+.sm-cordis-define-row-card[data-terminal] .sm-cordis-define-row-name,
+.sm-cordis-define-row-card[data-terminal] .sm-cordis-define-row-purpose,
+.sm-cordis-define-row-card[data-terminal] .sm-cordis-define-row-status-label {
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-cordis-define-row-card[data-terminal] .sm-cordis-define-row-separator {
+  background: var(--sm-alias-label-caption);
+}
+
+.sm-cordis-define-row-body-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.sm-cordis-define-row-source-card {
+  display: flex;
+  flex-direction: column;
+  margin: 4px 0 4px 4px;
+}
+
+.sm-cordis-define-row-source-tabs {
+  display: flex;
+  height: 32px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-cordis-define-row-source-tab {
+  position: relative;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+  font: var(--sm-font-xs-13);
+}
+
+@media (hover: hover) {
+  .sm-cordis-define-row-source-tab:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-cordis-define-row-source-tab:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.sm-cordis-define-row-source-tab-active {
+  color: var(--sm-alias-state-business-primary);
+}
+
+.sm-cordis-define-row-source-tab-active::after {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  height: 2px;
+  border-radius: 1px 1px 0 0;
+  background: var(--sm-alias-state-business-primary);
+  content: '';
+}
+
+.sm-cordis-define-row-source-tab:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+.sm-cordis-define-row-source-panel {
+  max-height: 260px;
+  overflow: auto;
+}
+
+.sm-cordis-define-row-source-code {
+  margin: 0;
+}
+
+.sm-cordis-define-row-code-section {
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+  margin: 4px 0 4px 4px;
+  overflow: auto;
+}
+
+.sm-cordis-define-row-section-label {
+  flex: none;
+  padding: 2px 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--sm-alias-label-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sm-cordis-define-row-output {
+  margin: 0;
+  padding: 8px 10px;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: 8px;
+  background: var(--sm-alias-markdown-code-block);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: var(--sm-font-markdown-code-block-small);
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-cordis-define-row-output[data-error] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-cordis-define-row-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

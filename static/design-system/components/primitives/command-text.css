@@ -1,0 +1,13 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/CommandText.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-command-text {
+  display: block;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: var(--sm-command-whitespace, pre);
+  overflow-wrap: anywhere;
+}
+
+.sm-command-text:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}

@@ -1,0 +1,86 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/SessionList.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* One icon in the Session row's resting seat, sized to the row's 20px line. */
+.sm-forge-session-list-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* Hover card section: the card keeps one dark surface in both themes, so it
+ * uses the hover card label and state tokens. */
+.sm-forge-session-list-hover {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sm-forge-session-list-hover-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sm-forge-session-list-hover-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 16px;
+  color: var(--sm-alias-hovercard-label-tertiary);
+}
+
+.sm-forge-session-list-hover-icon[data-tone='merged'] {
+  color: var(--sm-alias-hovercard-state-done);
+}
+
+.sm-forge-session-list-hover-icon[data-tone='closed'] {
+  color: var(--sm-alias-hovercard-state-error);
+}
+
+.sm-forge-session-list-hover-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sm-forge-session-list-hover-branch,
+.sm-forge-session-list-hover-title {
+  overflow: hidden;
+  color: var(--sm-alias-hovercard-label-primary);
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-session-list-hover-branch {
+  font-family: var(--sm-font-family-code);
+}
+
+.sm-forge-session-list-hover-note,
+.sm-forge-session-list-hover-more {
+  color: var(--sm-alias-hovercard-label-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.sm-forge-session-list-hover-separator {
+  margin: 0 4px;
+}
+
+.sm-forge-session-list-hover-note [data-checks='failure'] {
+  color: var(--sm-alias-hovercard-state-error);
+}
+
+/* The state and checks as one phrase for assistive technology, which skips the separator glyph. */
+.sm-forge-session-list-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,19 @@
+/* Ported from deepseek-harness/packages/client/ui-theme/src/client/FontFamilyRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Font-family fields; shared row text and separators live in FontSizeRow.module.css. */
+
+.sm-theme-font-family-row-field {
+  flex: 0 1 240px;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .sm-theme-font-family-row-field {
+    flex-basis: auto;
+  }
+}
+
+@media (pointer: coarse) {
+  .sm-theme-font-family-row-field input {
+    font-size: 16px;
+  }
+}

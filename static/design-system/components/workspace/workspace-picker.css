@@ -1,0 +1,42 @@
+/* Ported from deepseek-harness/packages/client/ui-workspace/src/client/WorkspacePicker.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The adoption error dialog's footer and message styles; the dialog itself is
+ * the shared Modal (same figma dialog family as the browser's own dialogs). */
+.sm-workspace-picker-modal-action {
+  min-width: 72px;
+}
+
+.sm-workspace-picker-modal-error,
+.sm-workspace-picker-menu-status {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.sm-workspace-picker-modal-error {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-workspace-picker-menu-status,
+.sm-workspace-picker-path-suffix {
+  color: var(--sm-alias-label-secondary);
+}
+
+/* A same-titled Workspace row: the title shrinks first and the path suffix
+ * keeps at least the leading segments that tell the rows apart. */
+.sm-workspace-picker-disambiguated {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sm-workspace-picker-title,
+.sm-workspace-picker-path-suffix {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-workspace-picker-path-suffix {
+  flex: none;
+  max-width: 75%;
+}

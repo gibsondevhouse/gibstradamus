@@ -1,0 +1,425 @@
+/* Ported from deepseek-harness/packages/client/ui-agent-preset/src/client/AgentPresetSection.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-agent-preset-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 720px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-agent-preset-section-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.sm-agent-preset-section-intro {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sm-alias-label-tertiary);
+  line-height: 22px;
+}
+
+/* Cards, not rows: a preset is a thing you pick, and the description is the
+   part that tells them apart — a row would bury it beside the actions. */
+.sm-agent-preset-section-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Separate the two rosters by 32px, including the section gap. */
+.sm-agent-preset-section-group + .sm-agent-preset-section-group {
+  margin-top: 8px;
+}
+
+.sm-agent-preset-section-group-head {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-agent-preset-section-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  /* Match neighboring cards within a row, without stretching shorter rows. */
+  gap: 12px;
+}
+
+.sm-agent-preset-section-card {
+  border: 0.5px solid var(--sm-alias-settings-card-stroke);
+  border-radius: var(--sm-radius-xl);
+  display: flex;
+  flex-direction: column;
+  background: var(--sm-alias-settings-card-fill);
+  transition: border-color .16s, background .16s;
+}
+
+
+@media (hover: hover) {
+  .sm-agent-preset-section-card:hover:not(.sm-agent-preset-section-card-active) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+/* The default preset reads as selected exactly like the Appearance cubes:
+   platform fill + the selected border. */
+.sm-agent-preset-section-card-active {
+  background: var(--sm-alias-bg-module-platform);
+  border-color: var(--sm-alias-border-selected);
+}
+
+/* Mode selection is off, not the preset itself: mute only the selectable
+   body while the independent view/copy/location actions stay fully usable. */
+/* A broken preset reads as damaged before anything else: the card cannot be
+   picked, so its border carries the warning the disabled body cannot. */
+.sm-agent-preset-section-card-broken {
+  border-color: var(--sm-alias-state-error-primary);
+}
+
+@media (hover: hover) {
+  .sm-agent-preset-section-card-broken:hover {
+    border-color: var(--sm-alias-state-error-primary);
+  }
+}
+
+.sm-agent-preset-section-broken-badge {
+  border-radius: 999px;
+  corner-shape: round;
+  padding: 1px 8px;
+  font-size: 11px;
+  line-height: 17px;
+  white-space: nowrap;
+  font-weight: 500;
+  background: var(--sm-alias-state-error-primary);
+  color: var(--sm-alias-bg-layer-3);
+}
+
+/* The discovery-reported reason, verbatim: it names the rows and the fix.
+   A real element rather than a generated tooltip, for two reasons: generated
+   content joins the card's accessible text, where this would repeat what the
+   alert already carries, and a tooltip is one `nowrap` line while this names
+   package specifiers one per line. */
+.sm-agent-preset-section-broken-tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--sm-radius-sm);
+  background: var(--sm-alias-label-primary);
+  color: var(--sm-alias-bg-layer-3);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s;
+}
+
+/* Focusing the card reveals it too: a broken card keeps its place in the tab
+   order (`aria-disabled`, not `disabled`), so this is the keyboard path to a
+   reason the card face no longer shows. */
+.sm-agent-preset-section-card-main:focus-visible .sm-agent-preset-section-broken-tip {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .sm-agent-preset-section-broken-badge:hover .sm-agent-preset-section-broken-tip {
+    opacity: 1;
+  }
+}
+
+.sm-agent-preset-section-card-main[aria-disabled='true'] {
+  cursor: default;
+}
+
+.sm-agent-preset-section-card-main:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+/* The same reason, for a screen reader. A pointer reveals the badge's tooltip
+   and a keyboard reveals it by focusing the card, but neither announces it;
+   this node is what does. Keeping it out of the card face is what lets a
+   picker card show the preset's own description rather than a package
+   specifier. */
+.sm-agent-preset-section-card-broken-reason {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (hover: none) {
+  .sm-agent-preset-section-card-broken-reason {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+/* The card body is the control that picks the preset. */
+.sm-agent-preset-section-card-main {
+  flex: 1;
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  border-radius: var(--sm-radius-xl) var(--sm-radius-xl) 0 0;
+}
+
+.sm-agent-preset-section-card-main:disabled {
+  cursor: default;
+}
+
+.sm-agent-preset-section-card-main:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+.sm-agent-preset-section-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  /* Anchors the broken badge's tooltip: the badge itself stays unpositioned so
+     the tooltip resolves against the card's own width instead of against a
+     badge that sits partway across it. A tooltip grown from the badge would
+     run past the card, and past the section for a card in the last column. */
+  position: relative;
+}
+
+.sm-agent-preset-section-card-identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.sm-agent-preset-section-card-name {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Bounded to four lines. A preset publishes its own description, so one long
+   one would otherwise stretch every card in its grid row. Clamping is CSS
+   alone: the whole text stays in the DOM for assistive
+   tech, and the card offers it on hover when it is actually cut off.
+   Descriptions start below their headings; spare height remains below them. */
+.sm-agent-preset-section-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--sm-alias-label-secondary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  /* A user-authored description may carry an unbreakable path or URL. */
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  .sm-agent-preset-section-card-desc {
+    -webkit-line-clamp: unset;
+  }
+}
+
+.sm-agent-preset-section-card-id {
+  flex-shrink: 0;
+  max-width: 35%;
+  font-family: var(--sm-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  line-height: 21px;
+  color: var(--sm-alias-label-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-agent-preset-section-card-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 6px 10px;
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-agent-preset-section-card-help {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.sm-agent-preset-section-help-button {
+  padding: 5px 6px;
+  min-height: 28px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-agent-preset-section-help-button:focus-visible {
+  color: var(--sm-alias-label-primary);
+}
+
+@media (hover: hover) {
+  .sm-agent-preset-section-help-button:hover {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+/* Icon-only actions: the label rides `data-tip` so the row stays quiet until
+   someone reaches for it. */
+.sm-agent-preset-section-icon-button {
+  position: relative;
+  appearance: none;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  padding: 6px;
+  background: none;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (hover: hover) {
+  .sm-agent-preset-section-icon-button:hover {
+    background: var(--sm-alias-bg-layer-1);
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-agent-preset-section-icon-button:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -1px;
+}
+
+.sm-agent-preset-section-icon-button::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: var(--sm-radius-sm);
+  background: var(--sm-alias-label-primary);
+  color: var(--sm-alias-bg-layer-3);
+  font-size: 11px;
+  line-height: 17px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s;
+}
+
+.sm-agent-preset-section-icon-button:focus-visible::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .sm-agent-preset-section-icon-button:hover::after {
+    opacity: 1;
+  }
+}
+
+.sm-agent-preset-section-dialog {
+  width: min(720px, 100%);
+}
+
+/* A declared composition can be long; the dialog scrolls it rather than grow. */
+.sm-agent-preset-section-viewer-code {
+  margin: 0;
+  padding: 12px;
+  max-height: min(60vh, 560px);
+  overflow: auto;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-alias-bg-layer-2);
+  color: var(--sm-alias-label-secondary);
+  font-family: var(--sm-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre;
+  tab-size: 2;
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+}
+
+.sm-agent-preset-section-error {
+  margin: 0;
+  font-size: 12px;
+  color: var(--sm-alias-state-error-primary);
+}
+
+/* The conversational authoring entry, after the card grid. Dashed like the
+   Models page's add affordances: it reads as a place a preset will appear,
+   not a command. */
+.sm-agent-preset-section-creator-button {
+  box-sizing: border-box;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  border: 1px dashed var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-lg);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  background: transparent;
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-agent-preset-section-creator-button:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-agent-preset-section-creator-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.sm-agent-preset-section-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

@@ -1,0 +1,250 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-browser/src/client/view/Browser.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-sidebar-browser {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-bg-base);
+}
+
+.sm-sidebar-browser-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  align-items: center;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 5px 6px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l3);
+}
+
+.sm-sidebar-browser-tool {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--sm-alias-label-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-sidebar-browser-tool:hover:not(:disabled) {
+    color: var(--sm-alias-label-primary);
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-sidebar-browser-tool:disabled {
+  color: var(--sm-alias-label-quaternary);
+  cursor: default;
+}
+
+.sm-sidebar-browser-sandbox-off {
+  color: var(--sm-alias-state-error-primary);
+  background: color-mix(in srgb, var(--sm-alias-state-error-primary) 10%, transparent);
+}
+
+.sm-sidebar-browser-address-box {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sm-sidebar-browser-address {
+  width: 100%;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 34px 0 9px;
+  color: var(--sm-alias-label-primary);
+  font: var(--sm-font-xxs-12);
+  background: var(--sm-alias-bg-layer-1);
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: var(--sm-radius-sm);
+}
+
+.sm-sidebar-browser-address-go {
+  position: absolute;
+  top: 0;
+  right: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.sm-sidebar-browser-address-box:focus-within .sm-sidebar-browser-address-go {
+  visibility: visible;
+  opacity: 1;
+}
+
+.sm-sidebar-browser-address-unknown {
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+
+  color: var(--sm-alias-label-tertiary);
+  background: var(--sm-alias-bg-layer-2);
+}
+
+.sm-sidebar-browser-address-unknown:focus {
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-bg-layer-1);
+}
+
+.sm-sidebar-browser-address-changed {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding-left: 8px;
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxxs-11);
+  line-height: 16px;
+  pointer-events: none;
+  background: var(--sm-alias-bg-layer-2);
+}
+
+.sm-sidebar-browser-address-box:focus-within .sm-sidebar-browser-address-changed {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.sm-sidebar-browser-address:focus {
+  outline: 1px solid var(--sm-alias-state-business-primary);
+  outline-offset: -1px;
+}
+
+.sm-sidebar-browser-frame {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: var(--sm-alias-bg-base);
+}
+
+.sm-sidebar-browser-content {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sm-sidebar-browser-viewport {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sm-sidebar-browser-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.sm-sidebar-browser-restore {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  overflow: auto;
+  text-align: center;
+}
+
+.sm-sidebar-browser-restore-label {
+  margin: auto 0 0;
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxs-12);
+}
+
+.sm-sidebar-browser-restore-title {
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: var(--sm-font-xs-13);
+  font-weight: 500;
+}
+
+.sm-sidebar-browser-restore-url {
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xxs-12);
+}
+
+.sm-sidebar-browser-restore > :last-child {
+  flex-shrink: 0;
+  margin-bottom: auto;
+}
+
+.sm-sidebar-browser-webview {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  -webkit-app-region: no-drag;
+}
+
+/* Native guest input must not consume a docking gesture's window events. */
+html:has([data-dockkit-pointer]) .sm-sidebar-browser-webview {
+  pointer-events: none;
+}
+
+.sm-sidebar-browser-start {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 24px;
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xs-13);
+  text-align: center;
+}
+
+.sm-sidebar-browser-failure {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  color: var(--sm-alias-state-error-primary);
+  font: var(--sm-font-xxxs-11);
+  background: color-mix(in srgb, var(--sm-alias-state-error-primary) 8%, transparent);
+}
+
+.sm-sidebar-browser-sandbox-warning {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xxxs-11);
+  background: var(--sm-alias-state-warn-tertiary);
+}
+
+.sm-sidebar-browser-limit {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 4px 10px;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxxs-11);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-top: 0.5px solid var(--sm-alias-border-l3);
+}
+
+.sm-sidebar-browser-title-icon {
+  flex: 0 0 auto;
+  margin-right: 4px;
+}

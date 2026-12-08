@@ -1,0 +1,150 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-documentpreview/src/client/pdf/PdfBody.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-sidebar-documentpreview-pdf-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  min-width: 100%;
+  padding: 12px;
+  overflow: visible;
+  background: var(--sm-alias-bg-document-preview);
+  font-family: var(--sm-font, sans-serif);
+  white-space: normal;
+}
+
+[data-document-zoom-mode="fixed"] .sm-sidebar-documentpreview-pdf-body {
+  width: max-content;
+}
+
+.sm-sidebar-documentpreview-pdf-body-page {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow-x: visible;
+}
+
+/* An unrendered page holds its place as a quiet block; the block itself is
+   the loading feedback, so no spinner competes with the centred open wait. */
+.sm-sidebar-documentpreview-pdf-body-placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: var(--sm-alias-bg-skeleton);
+}
+
+.sm-sidebar-documentpreview-pdf-body-canvas {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin-inline: auto;
+}
+
+.sm-sidebar-documentpreview-pdf-body-surface {
+  position: relative;
+  max-width: none;
+  margin-inline: auto;
+  box-shadow: var(--sm-elevation-prominent);
+}
+
+.sm-sidebar-documentpreview-pdf-body-surface[hidden] {
+  display: none;
+}
+
+.sm-sidebar-documentpreview-pdf-body-text {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* TextLayerBuilder selection styles follow pdfjs-dist/web/pdf_viewer.css. */
+.sm-sidebar-documentpreview-pdf-body-text .textLayer {
+  position: absolute;
+  inset: 0;
+  text-align: initial;
+  overflow: clip;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 0;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.sm-sidebar-documentpreview-pdf-body-text .textLayer[data-main-rotation="90"] {
+  transform: rotate(90deg) translateY(-100%);
+}
+
+.sm-sidebar-documentpreview-pdf-body-text .textLayer[data-main-rotation="180"] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+
+.sm-sidebar-documentpreview-pdf-body-text .textLayer[data-main-rotation="270"] {
+  transform: rotate(270deg) translateX(-100%);
+}
+
+.sm-sidebar-documentpreview-pdf-body-text :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+  user-select: text;
+}
+
+.sm-sidebar-documentpreview-pdf-body-text .textLayer > :not(.markedContent),
+.sm-sidebar-documentpreview-pdf-body-text .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.sm-sidebar-documentpreview-pdf-body-text .markedContent {
+  display: contents;
+}
+
+.sm-sidebar-documentpreview-pdf-body-text ::selection {
+  background: var(--sm-alias-bg-document-selection);
+  color: transparent;
+}
+
+.sm-sidebar-documentpreview-pdf-body-text br::selection {
+  background: transparent;
+}
+
+.sm-sidebar-documentpreview-pdf-body-text .textLayer .endOfContent {
+  display: block;
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  cursor: default;
+  user-select: none;
+}
+
+.sm-sidebar-documentpreview-pdf-body-text .selecting .endOfContent {
+  top: 0;
+}
+
+.sm-sidebar-documentpreview-pdf-body-status {
+  font-family: var(--sm-font);
+  white-space: normal;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sm-sidebar-documentpreview-pdf-body .sm-sidebar-documentpreview-pdf-body-status {
+  color: var(--sm-alias-label-document-preview);
+}

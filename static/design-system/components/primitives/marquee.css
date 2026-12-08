@@ -1,0 +1,48 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/Marquee.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Single-line text that clips with an ellipsis at rest. While it marquees
+   (data-marquee), the ellipsis drops, the inner span travels to the far edge
+   over the distance and time the hook measured, and both clipping edges fade
+   in over 12px instead of hard-cutting a character. */
+.sm-marquee-text {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* At the far edge the end fade lifts so the final character reads at full
+   strength: a zero-length animation, delayed by the travel's duration, swaps
+   the mask and holds it. */
+.sm-marquee-text[data-marquee] {
+  text-overflow: clip;
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  animation: sm-marquee-arrive 0s var(--sm-marquee-duration) forwards;
+}
+
+@keyframes sm-marquee-arrive {
+  to { mask-image: linear-gradient(to right, transparent, #000 12px); }
+}
+
+/* Inline at rest, so the ellipsis cuts between characters; a transform needs a box. */
+.sm-marquee-text[data-marquee] > .sm-marquee-travel {
+  display: inline-block;
+  animation: sm-marquee-travel var(--sm-marquee-duration) linear forwards;
+}
+
+@keyframes sm-marquee-travel {
+  to { transform: translateX(calc(-1 * var(--sm-marquee-range))); }
+}
+
+/* Reduced motion shows the far edge at once, so only the start edge hides text. */
+@media (prefers-reduced-motion: reduce) {
+  .sm-marquee-text[data-marquee] {
+    mask-image: linear-gradient(to right, transparent, #000 12px);
+    animation: none;
+  }
+
+  .sm-marquee-text[data-marquee] > .sm-marquee-travel {
+    animation: none;
+    transform: translateX(calc(-1 * var(--sm-marquee-range)));
+  }
+}

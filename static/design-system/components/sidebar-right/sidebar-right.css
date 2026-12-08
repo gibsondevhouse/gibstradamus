@@ -1,0 +1,306 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-right/src/client/shell/SidebarRight.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/*
+ * The Sidebar's own chrome only: the panel box, its two strip-end controls, and
+ * the placeholder tab bodies. Everything inside the split tree is styled by the
+ * docking kit; the expand button in the conversation header has its own sheet.
+ * Tokens only.
+ */
+
+/*
+ * One content tree uses the frame's width normally and fills the viewport in
+ * fullscreen. The frame retains a shown wide panel's track in both modes.
+ *
+ * Hidden, docked Grid items translate off the frame's right edge rather than
+ * unmounted, so showing and hiding are one slide in both presentations. The
+ * transform rides the same variables as the frame's track transition (ui-theme
+ * base.css); while squeezing, the panel's left edge and the conversation's right
+ * edge therefore travel together. Visibility flips after the slide so the box
+ * is out of reach once off-edge, and flips back before the slide starts.
+ *
+ * The normal panel is below frame overlays (20); fullscreen (40) covers the
+ * frame and remains below independently floating panels (60). The common
+ * content root owns no stacking context or transform.
+ */
+.sm-sidebar-right-session {
+  display: contents;
+}
+
+.sm-sidebar-right-session[hidden] {
+  display: none;
+}
+
+@property --sm-sidebar-right-panel-width {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.sm-sidebar-right-panel {
+  width: var(--sm-sidebar-right-panel-width);
+  --sm-dockkit-dock-layer: 10;
+  --sm-dockkit-float-layer: 60;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* Hidden docked items sit past the frame's right edge. Unclipped, they widen
+     the frame's scrollable overflow, and a caret reveal (PageUp in a text field
+     outside macOS) scrolls the `overflow: hidden` frame sideways. `clip` keeps
+     that overflow here without making the panel a scroll container, and does
+     not clip fixed floating children, whose containing block is the viewport. */
+  overflow: clip;
+  pointer-events: none;
+}
+
+/* A split pane slides the full panel width, not its own width. An open panel
+   needs this inherited distance only for items mounting during an animated opening. */
+.sm-sidebar-right-panel:not([data-sidebar-right-open]) {
+  --sm-sidebar-width: var(--sm-sidebar-right-panel-width);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sm-sidebar-right-panel[data-sidebar-right-opening] {
+    --sm-sidebar-width: var(--sm-sidebar-right-panel-width);
+  }
+}
+
+/* Only docked Grid items slide. Their common ancestor remains untransformed
+   and without a stacking context, so fixed floating children escape. */
+.sm-sidebar-right-panel [data-dockkit-host='dock'],
+.sm-sidebar-right-panel [data-dockkit-empty],
+.sm-sidebar-right-panel [data-dockkit-divider] {
+  transform: translateX(var(--sm-sidebar-width));
+  visibility: hidden;
+  transition:
+    transform var(--sm-transition-duration-slow) var(--sm-ease-in-out),
+    visibility 0s linear var(--sm-transition-duration-slow);
+}
+
+.sm-sidebar-right-panel[data-sidebar-right-open] [data-dockkit-host='dock'],
+.sm-sidebar-right-panel[data-sidebar-right-open] [data-dockkit-empty],
+.sm-sidebar-right-panel[data-sidebar-right-open] [data-dockkit-divider] {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--sm-transition-duration-slow) var(--sm-ease-in-out);
+}
+
+/* An item mounted by the opening has no closed style to slide from; it starts
+   at the closed position like the items already mounted. Only an opening
+   marks the panel, so items that mount while it stays open, or that a
+   Session switch shows, appear in place. */
+@starting-style {
+  .sm-sidebar-right-panel[data-sidebar-right-opening] [data-dockkit-host='dock'],
+  .sm-sidebar-right-panel[data-sidebar-right-opening] [data-dockkit-empty],
+  .sm-sidebar-right-panel[data-sidebar-right-opening] [data-dockkit-divider] {
+    transform: translateX(var(--sm-sidebar-width));
+  }
+}
+
+.sm-sidebar-right-panel[data-sidebar-right-panel='fullscreen'] {
+  --sm-dockkit-dock-layer: 40;
+}
+
+/* Dockkit owns its pane exclusions and marked strip rows. Electron composes
+   their boxes in DOM order: a pane subtracts its box, then a marked strip adds
+   its row back. ui-web excludes controls within that row and body portals;
+   this outer panel declares no additional region. */
+
+/* Windows keeps caption controls above fullscreen file and terminal panels. */
+[data-windows-titlebar] .sm-sidebar-right-panel[data-sidebar-right-panel='fullscreen'] {
+  max-width: calc(100vw - var(--sm-windows-sidebar-width));
+}
+
+[data-windows-titlebar] .sm-sidebar-right-panel[data-sidebar-right-panel='fullscreen'] [data-dockkit-column='0'][data-dockkit-pane] {
+  border-radius: var(--sm-windows-content-radius) 0 0 0;
+  corner-shape: round;
+}
+
+/* macOS fullscreen: the panel reaches the window's top-left corner, where the
+   hiddenInset traffic lights (x 16..~68) float over the first pane's tab
+   strip. Widen that strip's start inset (dockkit publishes the variable);
+   the second Grid column sits clear of the lights and uses the ordinary inset. */
+[data-platform='darwin'] .sm-sidebar-right-panel[data-sidebar-right-panel='fullscreen'] [data-dockkit-host='dock'][data-dockkit-column='0'] {
+  /* Lights end near x 68; 88 leaves the same 20px of air the conversation
+     header's leading controls keep after them (ui-sidebar HeaderLeadingControls). */
+  --sm-dockkit-strip-inline-start: 88px;
+}
+
+[data-platform='darwin'] .sm-sidebar-right-panel[data-sidebar-right-panel='fullscreen'] [data-dockkit-host='dock'][data-dockkit-column='1'] {
+  --sm-dockkit-strip-inline-start: 10px;
+}
+
+/* Window fullscreen hides the traffic lights (html[data-fullscreen], desktop
+   preload); the first pane's strip keeps only the ordinary inset. */
+[data-platform='darwin'][data-fullscreen] .sm-sidebar-right-panel[data-sidebar-right-panel='fullscreen'] [data-dockkit-host='dock'][data-dockkit-column='0'] {
+  --sm-dockkit-strip-inline-start: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-sidebar-right-panel [data-dockkit-host='dock'],
+  .sm-sidebar-right-panel [data-dockkit-empty],
+  .sm-sidebar-right-panel [data-dockkit-divider],
+  .sm-sidebar-right-panel[data-sidebar-right-open] [data-dockkit-host='dock'],
+  .sm-sidebar-right-panel[data-sidebar-right-open] [data-dockkit-empty],
+  .sm-sidebar-right-panel[data-sidebar-right-open] [data-dockkit-divider] {
+    transition: none;
+  }
+}
+
+/* The geometry of a message's action row button (ui-chat MessageIconActions),
+   shared with the kit's split control beside it: a 28px circle around a 15px glyph. */
+.sm-sidebar-right-icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  color: var(--sm-alias-label-secondary);
+  line-height: 1;
+  background: transparent;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  cursor: pointer;
+}
+
+.sm-sidebar-right-icon-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (hover: hover) {
+  .sm-sidebar-right-icon-button:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+/* The expand button's glyph, so collapse and expand share one affordance. */
+.sm-sidebar-right-collapse-glyph {
+  transform: scaleX(-1);
+}
+
+.sm-sidebar-right-panel-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+@media (pointer: coarse) {
+  /* Retain the footprint so hiding the control cannot change its room measurement. */
+  .sm-sidebar-right-panel-body [data-dockkit-split-control]:has(> [data-dockkit-split-blocked]) {
+    visibility: hidden;
+  }
+}
+
+.sm-sidebar-right-unavailable {
+  margin: 0;
+  padding: 12px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+}
+
+/* Keep the title's icon and text in dockkit's flex row while retaining occurrence markers. */
+.sm-sidebar-right-tab-title {
+  display: contents;
+}
+
+.sm-sidebar-right-tab-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/*
+ * An open that reveals an existing tab makes the pane holding it glow once
+ * (`flash.ts`), a softer, tighter version of the files navigator card's glow
+ * (ui-sidebar-files FilesBody `.push`): brand-colored in light mode, white in
+ * dark mode. Only a reveal of a tab already on screen glows; a reveal that
+ * switches tabs or expands the column is visible on its own. The
+ * marker alternates between two values with their own keyframes, so a
+ * repeated reveal restarts the glow; the marker goes when the animation ends.
+ * Reduced motion holds the glow steady for the same duration instead of
+ * fading it.
+ *
+ * A floating panel glows outward and keeps its own shadow beneath the glow.
+ * A docked pane fills the column, whose `overflow: clip` would cut an outward
+ * glow, so it glows inward on a pseudo-element at 7: above a CodeBlock's
+ * sticky banner (6) and below the kit's drop hints (10) and tab menu (70).
+ * The pane's cell is its stacking context, so the layer never covers another
+ * pane, a panel, or a portaled menu, and it takes no pointer events.
+ */
+.sm-sidebar-right-panel [data-dockkit-pane][data-sidebar-right-flash],
+.sm-sidebar-right-panel [data-dockkit-float][data-sidebar-right-flash] {
+  --sidebar-right-flash-color: var(--sm-specific-sidebar-right-flash);
+  --sidebar-right-flash-ring: color-mix(in srgb, var(--sidebar-right-flash-color) 48%, transparent);
+  --sidebar-right-flash-near: color-mix(in srgb, var(--sidebar-right-flash-color) 16%, transparent);
+  --sidebar-right-flash-far: color-mix(in srgb, var(--sidebar-right-flash-color) 10%, transparent);
+}
+
+.sm-sidebar-right-panel [data-dockkit-pane][data-sidebar-right-flash] {
+  position: relative;
+}
+
+.sm-sidebar-right-panel [data-dockkit-pane][data-sidebar-right-flash]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  --sidebar-right-flash-from:
+    inset 0 0 0 1px var(--sidebar-right-flash-ring),
+    inset 0 2px 4px 0 var(--sidebar-right-flash-near),
+    inset 0 0 10px 0 var(--sidebar-right-flash-far);
+  --sidebar-right-flash-to:
+    inset 0 0 0 1px transparent, inset 0 2px 4px 0 transparent, inset 0 0 10px 0 transparent;
+}
+
+.sm-sidebar-right-panel [data-dockkit-float][data-sidebar-right-flash] {
+  --sidebar-right-flash-from:
+    var(--sm-elevation-prominent),
+    0 0 0 1px var(--sidebar-right-flash-ring),
+    0 2px 4px 0 var(--sidebar-right-flash-near),
+    0 0 10px 0 var(--sidebar-right-flash-far);
+  --sidebar-right-flash-to:
+    var(--sm-elevation-prominent),
+    0 0 0 1px transparent, 0 2px 4px 0 transparent, 0 0 10px 0 transparent;
+}
+
+.sm-sidebar-right-panel [data-dockkit-pane][data-sidebar-right-flash]::after,
+.sm-sidebar-right-panel [data-dockkit-float][data-sidebar-right-flash] {
+  animation-duration: calc(var(--sm-transition-duration-slow) * 2);
+  animation-timing-function: var(--sm-ease-in-out);
+}
+
+.sm-sidebar-right-panel [data-dockkit-pane][data-sidebar-right-flash='odd']::after,
+.sm-sidebar-right-panel [data-dockkit-float][data-sidebar-right-flash='odd'] {
+  animation-name: sm-sidebar-right-flash-odd;
+}
+
+.sm-sidebar-right-panel [data-dockkit-pane][data-sidebar-right-flash='even']::after,
+.sm-sidebar-right-panel [data-dockkit-float][data-sidebar-right-flash='even'] {
+  animation-name: sm-sidebar-right-flash-even;
+}
+
+@keyframes sm-sidebar-right-flash-odd {
+  from { box-shadow: var(--sidebar-right-flash-from); }
+  to { box-shadow: var(--sidebar-right-flash-to); }
+}
+
+@keyframes sm-sidebar-right-flash-even {
+  from { box-shadow: var(--sidebar-right-flash-from); }
+  to { box-shadow: var(--sidebar-right-flash-to); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-sidebar-right-panel [data-dockkit-pane][data-sidebar-right-flash]::after,
+  .sm-sidebar-right-panel [data-dockkit-float][data-sidebar-right-flash] {
+    animation-timing-function: step-end;
+  }
+}

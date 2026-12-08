@@ -1,0 +1,126 @@
+/* Ported from deepseek-harness/packages/client/ui-conversation/src/client/skeleton/TodoPanel.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-conversation-todo-panel {
+  box-sizing: border-box;
+  flex: none;
+  overflow: hidden;
+  margin: 0 auto;
+  width: calc(
+    100% -
+    var(--sm-composer-side-clearance) -
+    var(--sm-composer-side-clearance) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset)
+  );
+  max-width: calc(
+    var(--sm-composer-card-max-width) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset)
+  );
+  border: 0;
+  --sm-elevation-stroke-color: var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-specific-menu);
+  backdrop-filter: var(--sm-menu-backdrop-filter);
+  box-shadow: var(--sm-elevation-panel);
+  /* The menu surface and the scrolling `.list` use the l2 scrollbar colors.
+     Declared here because the custom properties inherit into `.list` (see
+     ui-theme styles/scrollbar.css for the rebinding contract). */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+}
+
+.sm-conversation-todo-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 12px;
+}
+
+.sm-conversation-todo-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sm-conversation-todo-panel-lead {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-conversation-todo-panel-title {
+  flex: none;
+  font-size: 13px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-conversation-todo-panel-progress {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--sm-alias-label-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-conversation-todo-panel-chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-conversation-todo-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.sm-conversation-todo-panel-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-conversation-todo-panel-glyph {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+/* Figma strip is single-line; long items ellipsize with no inline expand. */
+.sm-conversation-todo-panel-content {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,372 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/JsonTree.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-json-tree {
+  --json-tree-property: var(--sm-alias-json-tree-property);
+  --json-tree-string: var(--sm-alias-json-tree-string);
+  --json-tree-number: var(--sm-alias-json-tree-number);
+  --json-tree-keyword: var(--sm-alias-json-tree-keyword);
+  --json-tree-punctuation: var(--sm-alias-json-tree-punctuation);
+  --json-tree-icon: var(--sm-alias-json-tree-icon);
+  --json-tree-hover: var(--sm-alias-json-tree-hover);
+
+  min-width: 0;
+  overflow: auto;
+  position: relative;
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-bg-layer-1);
+  font: 12px/16px var(--sm-font-family-code);
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+}
+
+.sm-json-tree-container {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 8px 8px 8px;
+  white-space: pre;
+}
+
+.sm-json-tree-expanded-top-level {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px 8px 14px;
+}
+
+.sm-json-tree-expanded-top-level:has(> .sm-json-tree-top-level-bracket[data-json-root-row][data-json-copy-active]) {
+  background: var(--json-tree-hover);
+}
+
+@media (hover: hover) {
+  .sm-json-tree-expanded-top-level:has(> .sm-json-tree-top-level-bracket[data-json-root-row]:hover) {
+    background: var(--json-tree-hover);
+  }
+}
+
+.sm-json-tree-expanded-top-level-container {
+  padding: 0;
+}
+
+.sm-json-tree-row.sm-json-tree-top-level-bracket {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.sm-json-tree-children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-json-tree-row {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 16px;
+  margin: 0;
+  padding: 0 0 0 10px;
+  list-style: none;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.sm-json-tree-row:not(.sm-json-tree-top-level-bracket)[data-json-copy-active]::after,
+.sm-json-tree-row:has(> .sm-json-tree-expander:focus-visible)::after {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--json-tree-row-height, 16px);
+  background: var(--json-tree-hover);
+  content: '';
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .sm-json-tree-row:not(.sm-json-tree-top-level-bracket):hover:not(:has(.sm-json-tree-row:hover))::after {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: var(--json-tree-row-height, 16px);
+    background: var(--json-tree-hover);
+    content: '';
+    pointer-events: none;
+  }
+}
+
+.sm-json-tree-row > span:not(.sm-json-tree-expander, .sm-json-tree-copy-slot) {
+  position: relative;
+  z-index: 1;
+}
+
+.sm-json-tree-label {
+  margin-right: 3px;
+  color: var(--json-tree-property);
+  font-weight: 400;
+}
+
+.sm-json-tree-clickable-label {
+  cursor: pointer;
+}
+
+.sm-json-tree-string-value {
+  color: var(--json-tree-string);
+}
+
+.sm-json-tree-string-field {
+  position: relative;
+  z-index: 1;
+  display: flow-root;
+}
+
+.sm-json-tree-string-text {
+  display: block;
+  max-height: calc(var(--json-tree-collapsed-lines) * 16px);
+  padding-left: 12px;
+  overflow: hidden;
+  text-indent: -12px;
+  word-break: break-all;
+}
+
+.sm-json-tree-string-raw {
+  margin: 4px 0 0 12px;
+  overflow: auto;
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  overflow-wrap: normal;
+  white-space: pre;
+  word-break: normal;
+}
+
+.sm-json-tree-string-actions {
+  position: absolute;
+  top: 1px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: fit-content;
+  height: 16px;
+}
+
+.sm-json-tree-string-raw[data-wrap='true'] {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.sm-json-tree-string-actions > .sm-json-tree-copy-slot {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sm-json-tree-string-toggle-slot {
+  display: flex;
+  float: right;
+  align-items: flex-end;
+  height: calc(var(--json-tree-collapsed-lines) * 16px);
+  margin-left: 2px;
+  shape-outside: inset(calc((var(--json-tree-collapsed-lines) - 1) * 16px) 0 0);
+  pointer-events: none;
+}
+
+.sm-json-tree-string-toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--sm-alias-label-secondary);
+  background: transparent;
+  font: inherit;
+  text-indent: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .sm-json-tree-string-toggle:hover {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-json-tree-string-toggle:focus-visible {
+  outline: 1px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+.sm-json-tree-row:has(> .sm-json-tree-string-field) {
+  --json-tree-row-height: 100%;
+}
+
+.sm-json-tree-summary {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-json-tree-number-value {
+  color: var(--json-tree-number);
+}
+
+.sm-json-tree-keyword-value {
+  color: var(--json-tree-keyword);
+}
+
+.sm-json-tree-other-value {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-json-tree-punctuation {
+  color: var(--json-tree-punctuation);
+}
+
+.sm-json-tree-preview {
+  color: var(--json-tree-punctuation);
+}
+
+.sm-json-tree-preview-property {
+  color: var(--json-tree-punctuation);
+}
+
+.sm-json-tree-preview-ellipsis {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-json-tree-copy-slot {
+  display: inline-flex;
+  width: 20px;
+  height: 16px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sm-json-tree-row > .sm-json-tree-copy-slot {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+}
+
+.sm-json-tree-row:has(> .sm-json-tree-string-field) > .sm-json-tree-copy-slot {
+  top: auto;
+  bottom: 0;
+}
+
+.sm-json-tree-row:has(> .sm-json-tree-copy-slot) > .sm-json-tree-string-field .sm-json-tree-string-toggle-slot {
+  padding-right: 24px;
+}
+
+.sm-json-tree-row[data-json-copy-active] > .sm-json-tree-copy-slot,
+.sm-json-tree-copy-slot:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .sm-json-tree-row:hover:not(:has(.sm-json-tree-row:hover)) > .sm-json-tree-copy-slot {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.sm-json-tree-action-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sm-radius-xs);
+  color: var(--sm-alias-label-secondary);
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-json-tree-action-button:hover {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-json-tree-action-button[aria-pressed='true'] {
+  color: var(--sm-alias-state-business-primary);
+}
+
+.sm-json-tree-action-button:focus-visible {
+  outline: 1px solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -1px;
+}
+
+.sm-json-tree-action-button[data-state='failed'] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-json-tree-expander {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 8px;
+  height: 16px;
+  margin: 0;
+  color: var(--json-tree-icon);
+  cursor: pointer;
+  user-select: none;
+}
+
+.sm-json-tree-expander::before {
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid currentColor;
+  content: '';
+  transform: scale(0.75);
+  transform-origin: 33.333% center;
+}
+
+.sm-json-tree-collapse-icon::before {
+  transform: rotate(90deg) scale(0.75);
+}
+
+@media (hover: hover) {
+  .sm-json-tree-expander:hover {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-json-tree-expander:focus-visible {
+  outline: none;
+}
+
+.sm-json-tree-collapsed-content {
+  margin: 0 1px;
+  color: var(--json-tree-punctuation);
+  cursor: pointer;
+}
+
+.sm-json-tree-collapsed-content::after {
+  content: '…';
+}
+
+@media (hover: none) {
+  .sm-json-tree-copy-slot { opacity: 1; pointer-events: auto; }
+
+  .sm-json-tree-row:has(> .sm-json-tree-copy-slot) { padding-right: 24px; }
+}

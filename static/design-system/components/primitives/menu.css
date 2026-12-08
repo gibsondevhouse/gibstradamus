@@ -1,0 +1,492 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/Menu.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Compact translucent dropdown card shared by feature menus. */
+.sm-menu-list,
+.sm-menu-submenu {
+  /* min-widths below are the design's outer card widths — include the pad. */
+  box-sizing: border-box;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 0;
+  --sm-elevation-stroke-color: var(--sm-alias-border-l1);
+  box-shadow: var(--sm-elevation-prominent);
+  /* Elevated surface: the scrollbar thumb takes the l2 elevation tokens. The
+     declaration sits on the card rather than on `.scrollable .viewport`
+     because the elevation is a property of this surface, and the custom
+     properties inherit down to whichever descendant actually scrolls (see
+     ui-theme styles/scrollbar.css for the rebinding contract). */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  --sm-menu-row-height: 34px;
+}
+
+/* Primary cards grow with their content between compact and readable bounds. */
+.sm-menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 100;
+  min-width: min(144px, calc(100vw - 24px));
+  max-width: min(360px, calc(100vw - 24px));
+}
+
+/* Legacy slots can render no rows; keep empty context popups out of layout. */
+.sm-menu-list[data-context-menu]:not([data-menu-popup]):not(:has([role='menuitem'])) {
+  display: none;
+}
+
+/* Every candidate reserves layout-window margins while browser zoom moves the page. */
+.sm-menu-portal {
+  --sm-menu-window-top: max(12px, var(--sm-frame-overlay-top, 12px));
+  position: fixed;
+  position-area: none;
+  top: max(var(--sm-menu-window-top), calc(anchor(bottom) + 4px));
+  bottom: 12px;
+  left: max(12px, anchor(left));
+  right: 12px;
+  justify-self: start;
+  align-self: start;
+  margin: 0;
+  position-try-fallbacks: --sm-menu-wide-below, --sm-menu-above, --sm-menu-wide-above, --sm-menu-window, --sm-menu-wide-window;
+  width: max-content;
+  height: fit-content;
+  z-index: 1100;
+}
+.sm-menu-portal[data-anchor-side='top'] {
+  top: var(--sm-menu-window-top);
+  bottom: max(12px, calc(anchor(top) + 4px));
+  align-self: end;
+  position-try-fallbacks: --sm-menu-wide-above, --sm-menu-below, --sm-menu-wide-below, --sm-menu-window, --sm-menu-wide-window;
+}
+.sm-menu-portal[data-anchor-side='right'] {
+  top: max(var(--sm-menu-window-top), anchor(top));
+  bottom: 12px;
+  left: max(12px, calc(anchor(right) + 4px));
+  right: 12px;
+  position-try-fallbacks: --sm-menu-left, --sm-menu-wide-below, --sm-menu-window, --sm-menu-wide-window;
+}
+.sm-menu-portal[data-anchor-align='end']:not([data-anchor-side='right']) {
+  left: 12px;
+  right: max(12px, anchor(right));
+  justify-self: end;
+  --sm-menu-wide-align: start;
+}
+.sm-menu-portal[data-match-anchor-width] { min-width: min(anchor-size(width), calc(100vw - 24px)); }
+.sm-menu-portal[data-context-menu] { --sm-menu-window-top: 12px; }
+
+@position-try --sm-menu-below {
+  top: max(var(--sm-menu-window-top), calc(anchor(bottom) + 4px));
+  bottom: 12px;
+  align-self: start;
+}
+@position-try --sm-menu-above {
+  top: var(--sm-menu-window-top);
+  bottom: max(12px, calc(anchor(top) + 4px));
+  align-self: end;
+}
+@position-try --sm-menu-wide-below {
+  top: max(var(--sm-menu-window-top), calc(anchor(bottom) + 4px));
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  align-self: start;
+  justify-self: safe var(--sm-menu-wide-align, end);
+}
+@position-try --sm-menu-wide-above {
+  top: var(--sm-menu-window-top);
+  bottom: max(12px, calc(anchor(top) + 4px));
+  left: 12px;
+  right: 12px;
+  align-self: end;
+  justify-self: safe var(--sm-menu-wide-align, end);
+}
+@position-try --sm-menu-left {
+  left: 12px;
+  right: max(12px, calc(anchor(left) + 4px));
+  justify-self: end;
+}
+/* A tall card keeps its trigger alignment before horizontal clamping is needed. */
+@position-try --sm-menu-window {
+  top: var(--sm-menu-window-top);
+  bottom: 12px;
+  align-self: safe start;
+}
+
+@position-try --sm-menu-wide-window {
+  top: var(--sm-menu-window-top);
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  align-self: safe start;
+  justify-self: safe var(--sm-menu-wide-align, end);
+}
+
+/* Open above the anchor (empty-state workspace chip: figma 122:9481). */
+.sm-menu-side-top {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.sm-menu-align-end {
+  left: auto;
+  right: 0;
+}
+
+/* Tall lists scroll within the layout viewport, independently of pinch zoom.
+ * Child cards use their own body portal, so a scrolling parent never clips them. */
+.sm-menu-scrollable {
+  max-height: calc(100vh - 12px - max(12px, var(--sm-frame-overlay-top, 12px)));
+  max-height: calc(100dvh - 12px - max(12px, var(--sm-frame-overlay-top, 12px)));
+}
+
+.sm-menu-viewport {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(var(--sm-menu-visible-rows) * var(--sm-menu-row-height));
+}
+
+.sm-menu-scrollable .sm-menu-viewport {
+  overflow-y: auto;
+}
+
+/* Pinned rows below the scroll region; l2 hairline (l1 is near-invisible on
+ * the menu surface) mirrors the .separator spacing. */
+.sm-menu-footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  margin-top: 3px;
+  padding-top: 3px;
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-menu-list[data-context-menu] .sm-menu-footer:has(> .sm-menu-separator:first-child) {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.sm-menu-search-rows {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sm-menu-list:has(> .sm-menu-search) {
+  min-width: min(216px, calc(100vw - 24px));
+}
+
+.sm-menu-search {
+  --sm-search-field-height: var(--sm-menu-row-height);
+}
+
+.sm-menu-search-status {
+  box-sizing: border-box;
+  min-block-size: var(--sm-menu-row-height);
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-menu-item-wrap {
+  position: relative;
+}
+
+/* Menu cell: compact text, icon, and selection spacing. */
+.sm-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: var(--sm-menu-row-height);
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--sm-radius-md);
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-label-primary);
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .sm-menu-item:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+/* Arrow navigation moves real focus, so the row the keyboard is on carries the
+   same fill the pointer gets: the fill is the row's focus indication, and the
+   browser's default ring would double it. */
+.sm-menu-item:focus-visible:not(:disabled) {
+  background: var(--sm-alias-interactive-bg-hover);
+  outline: none;
+}
+
+.sm-menu-dense-list {
+  --sm-menu-row-height: 30px;
+}
+
+.sm-menu-dense-list .sm-menu-item {
+  padding-block: 4px;
+}
+
+.sm-menu-dense-list .sm-menu-label {
+  padding-block: 3px;
+}
+
+.sm-menu-list.sm-menu-compact-list,
+.sm-menu-submenu.sm-menu-compact-list {
+  --sm-menu-row-height: 24px;
+  min-width: min(156px, calc(100vw - 24px));
+  padding: 4px;
+}
+
+.sm-menu-compact-list .sm-menu-item {
+  gap: 5px;
+  padding: 2px 6px;
+  border-radius: var(--sm-radius-sm);
+  font-size: 11px;
+  line-height: 17px;
+}
+
+.sm-menu-compact-list .sm-menu-item-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.sm-menu-compact-list .sm-menu-separator {
+  margin: 2px 6px;
+}
+
+.sm-menu-compact-list .sm-menu-label {
+  padding: 3px 6px;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+.sm-menu-item:disabled,
+.sm-menu-item[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sm-menu-item-icon {
+  display: inline-flex;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+  color: var(--sm-alias-menu-icon);
+}
+
+.sm-menu-item-icon svg,
+.sm-menu-check {
+  width: 14px;
+  height: 14px;
+}
+
+.sm-menu-compact-list .sm-menu-item-icon svg,
+.sm-menu-compact-list .sm-menu-check {
+  width: 12px;
+  height: 12px;
+}
+
+.sm-menu-item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-menu-shortcut {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.sm-menu-shortcut .sm-menu-shortcut-keys {
+  color: var(--sm-alias-label-caption);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+@media (pointer: coarse) {
+  html:not([data-input-modality='keyboard']) .sm-menu-shortcut {
+    display: none;
+  }
+}
+
+.sm-menu-check {
+  flex: none;
+  color: var(--sm-alias-label-primary);
+}
+
+/* Selected cell keeps the plain fill (marker is the trailing check); the
+ * class remains as a hook for owner-side emphasis. */
+.sm-menu-selected {
+  background: transparent;
+}
+
+/* Fill-mode selection: the row holds the hover fill instead of a check. */
+.sm-menu-selected-fill {
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+/* Destructive row: error text/icon, danger hover fill. */
+.sm-menu-danger {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-menu-danger .sm-menu-item-icon {
+  color: var(--sm-alias-state-error-primary);
+}
+
+@media (hover: hover) {
+  .sm-menu-danger:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--sm-alias-interactive-bg-hover-danger);
+  }
+}
+
+.sm-menu-danger:focus-visible:not(:disabled) {
+  background: var(--sm-alias-interactive-bg-hover-danger);
+  outline: none;
+}
+
+/* Heading row: non-interactive small grey text, padding aligned with items. */
+.sm-menu-label {
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* Separator endpoints align with the row content. The l2 stroke stays visible
+ * on the menu surface. */
+.sm-menu-separator {
+  height: 0.5px;
+  margin: 3px 8px;
+  background: var(--sm-alias-border-l2);
+}
+
+/* A data separator directly followed by a row that starts a group draws one
+ * line, not two; a group start on the list's first row draws none. */
+.sm-menu-separator + .sm-menu-separator,
+.sm-menu-separator + .sm-menu-item-wrap > .sm-menu-separator:first-child,
+.sm-menu-item-wrap:first-child > .sm-menu-separator:first-child {
+  display: none;
+}
+
+/* Count registrations that supply menu rows, not empty item roots. A single
+ * registration may supply a fragment of rows or wrap a row with its controls. */
+.sm-menu-viewport [data-slot-item] {
+  --menu-item-leading-separator: none;
+}
+
+.sm-menu-viewport [data-slot-item]:nth-child(n + 2 of [data-slot-item]:has(
+  > :is(.sm-menu-item-wrap, [role='menuitem']):not([hidden]),
+  > :not([hidden], [role='menu']) > :is(.sm-menu-item-wrap, [role='menuitem']):not([hidden])
+)) {
+  --menu-item-leading-separator: block;
+}
+
+[data-slot-item] > .sm-menu-item-wrap:first-child > .sm-menu-separator:first-child {
+  display: var(--menu-item-leading-separator, none);
+}
+
+/* A slot immediately after a data row continues its group order. A data
+ * separator in that position already draws the line before the first slot row. */
+.sm-menu-viewport > .sm-menu-item-wrap + [data-slot] .sm-menu-item-wrap:first-child > .sm-menu-separator:first-child {
+  display: block;
+}
+
+/* The parent card's anchor for an open child card: an unscrolled box matching the
+ * card. WebKit does not re-resolve anchors on the anchor-positioned card itself
+ * after it settles, and resolves rows inside the scrolling list without their
+ * scroll offset; a descendant box avoids both. */
+.sm-menu-submenu-anchor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Child cards stay mounted while switching between side and single-panel layouts.
+ * Both layouts use the parent card's anchor box as the default anchor, which
+ * browsers track through movement and zoom. JavaScript selects the layout and
+ * supplies the active row's offset within the parent card and the child card's
+ * natural height. */
+.sm-menu-submenu {
+  --sm-menu-window-top: max(12px, var(--sm-frame-overlay-top, 12px));
+  position: fixed;
+  position-anchor: var(--sm-submenu-parent);
+  position-visibility: always;
+  margin: 0;
+  z-index: 1101;
+  width: max-content;
+  min-width: min(163px, calc(100vw - 24px));
+  max-width: min(360px, calc(100vw - 24px));
+  max-height: calc(100dvh - 12px - var(--sm-menu-window-top));
+}
+.sm-menu-submenu[data-contextual] { --sm-menu-window-top: 12px; }
+
+/* Side card: beside the parent card with a 4px gap, top edge on the active row,
+ * moved up when its height does not fit below the row. The only placement
+ * fallback is the left side. */
+.sm-menu-submenu[data-submenu-layout='side'] {
+  top: max(var(--sm-menu-window-top), min(
+    calc(anchor(top) + var(--sm-submenu-row-offset, 0px)),
+    calc(100dvh - 12px - var(--sm-submenu-height, 0px))
+  ));
+  left: calc(anchor(right) + 4px);
+  right: 12px;
+  justify-self: start;
+  height: max-content;
+  position-try-fallbacks: --sm-submenu-left;
+}
+@position-try --sm-submenu-left {
+  left: 12px;
+  right: calc(anchor(left) + 4px);
+  justify-self: end;
+}
+
+/* Single-panel page: the child takes the parent card's place and at least its width. */
+.sm-menu-submenu[data-submenu-layout='page'] {
+  top: max(var(--sm-menu-window-top), anchor(top));
+  bottom: 12px;
+  left: max(12px, anchor(left));
+  right: 12px;
+  align-self: start;
+  justify-self: start;
+  height: fit-content;
+  min-width: min(anchor-size(width), calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+}
+
+/* Retain the parent's geometry and rows for placement and focus restoration. */
+.sm-menu-parent-page {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sm-menu-submenu > .sm-menu-item {
+  flex: none;
+}
+
+.sm-menu-list[data-menu-phase='dismiss'],
+.sm-menu-list[data-menu-phase='replace'] { pointer-events: none; }
+.sm-menu-list[data-context-menu].sm-menu-scrollable {
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+}

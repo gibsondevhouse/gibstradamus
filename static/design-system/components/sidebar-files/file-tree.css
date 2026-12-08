@@ -1,0 +1,121 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-files/src/client/FileTree.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The tree's rows; the caller's container owns the font, colour, padding, and scrolling. */
+.sm-sidebar-files-file-tree-level {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Every nested level indents by one step; the root level sits flush. */
+.sm-sidebar-files-file-tree-level .sm-sidebar-files-file-tree-level {
+  padding-left: calc(16px + 6px);
+}
+
+.sm-sidebar-files-file-tree-item {
+  margin: 0;
+  padding: 0;
+}
+
+.sm-sidebar-files-file-tree-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--sm-radius-md);
+}
+
+.sm-sidebar-files-file-tree-action {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  /* Rows abut, so the hover fill is the whole row; the tree's air is this
+     inset, not a gap between rows. */
+  padding: 5px 10px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: var(--sm-radius-md);
+  cursor: pointer;
+}
+
+/* Local Components can render nothing; empty wrappers must not take row space. */
+.sm-sidebar-files-file-tree-accessory:has(> [data-slot-factory-children='sidebar.files.tree:accessory']:only-child:empty),
+.sm-sidebar-files-file-tree-accessory:empty {
+  display: none;
+}
+
+.sm-sidebar-files-file-tree-accessory {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding-right: 10px;
+}
+
+@media (hover: hover) {
+  .sm-sidebar-files-file-tree-row:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+
+  .sm-sidebar-files-file-tree-current:hover {
+    background: var(--sm-alias-interactive-bg-active);
+  }
+}
+
+/* The caller's current file; hovering keeps its fill. */
+.sm-sidebar-files-file-tree-current {
+  background: var(--sm-alias-interactive-bg-active);
+}
+
+/* The folder glyph rides the tertiary ink, as the workspace tree's does (ui-workspace Rows `.slot`). */
+.sm-sidebar-files-file-tree-icon {
+  flex: 0 0 auto;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* The type's coloured sheet at the folder glyph's 16px; its colour is its own. */
+.sm-sidebar-files-file-tree-file-icon {
+  flex: 0 0 auto;
+}
+
+.sm-sidebar-files-file-tree-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* An entry the caller marks hidden: subdued, with the secondary ink that stays
+   readable in both themes. */
+.sm-sidebar-files-file-tree-hidden {
+  color: var(--sm-alias-label-secondary);
+}
+
+/* Neither an openable file nor a directory: shown so the directory is
+   reported whole, greyed so nobody tries to open it. */
+.sm-sidebar-files-file-tree-other {
+  color: var(--sm-alias-label-tertiary);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .sm-sidebar-files-file-tree-inactive:hover {
+    background: transparent;
+  }
+}
+
+.sm-sidebar-files-file-tree-note {
+  margin: 0;
+  padding: 3px 10px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+}
+
+/* The occurrences of the highlighted text in a name. */
+.sm-sidebar-files-file-tree-match {
+  color: var(--sm-alias-state-business-primary);
+  background: transparent;
+}

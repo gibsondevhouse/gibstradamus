@@ -1,0 +1,51 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/FileTypeIcon.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-file-type-icon {
+  /* The design platform has no violet token matching the supplied image/video artwork. */
+  --sm-file-type-violet: rgb(139, 118, 246);
+
+  color: var(--sm-file-type-icon-color, var(--sm-file-type-default-color));
+}
+
+.sm-file-type-icon-code {
+  --sm-file-type-default-color: var(--sm-static-blue-500);
+}
+
+.sm-file-type-icon-excel {
+  --sm-file-type-default-color: var(--sm-static-green-500);
+}
+
+.sm-file-type-icon-folder {
+  --sm-file-type-default-color: var(--sm-static-amber-400);
+}
+
+.sm-file-type-icon-html {
+  --sm-file-type-default-color: var(--sm-static-blue-500);
+}
+
+.sm-file-type-icon-image {
+  --sm-file-type-default-color: var(--sm-file-type-violet);
+}
+
+.sm-file-type-icon-markdown {
+  --sm-file-type-default-color: var(--sm-static-blue-500);
+}
+
+.sm-file-type-icon-other {
+  --sm-file-type-default-color: var(--sm-static-neutral-bluish-300);
+}
+
+.sm-file-type-icon-pdf {
+  --sm-file-type-default-color: var(--sm-static-red-600);
+}
+
+.sm-file-type-icon-ppt {
+  --sm-file-type-default-color: var(--sm-static-amber-500);
+}
+
+.sm-file-type-icon-video {
+  --sm-file-type-default-color: var(--sm-file-type-violet);
+}
+
+.sm-file-type-icon-word {
+  --sm-file-type-default-color: var(--sm-static-blue-450);
+}

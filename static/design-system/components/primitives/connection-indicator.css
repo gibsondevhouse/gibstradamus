@@ -1,0 +1,121 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/ConnectionIndicator.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-connection-indicator {
+  flex: none;
+  display: inline-grid;
+  grid-template-columns: 14px max-content;
+  align-items: center;
+  column-gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--sm-radius-sm);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out,
+    border-color 160ms ease-out,
+    opacity 150ms ease-out;
+  animation: sm-connection-indicator-enter 150ms ease-out;
+}
+
+.sm-connection-indicator-leaving {
+  opacity: 0;
+}
+
+@keyframes sm-connection-indicator-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+.sm-connection-indicator-warning {
+  background: var(--sm-alias-state-warn-tertiary);
+  color: var(--sm-alias-state-warn-label);
+  border-color: color-mix(in srgb, var(--sm-alias-state-warn-label) 20%, transparent);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-connection-indicator-warning:hover {
+    background: color-mix(
+      in srgb,
+      var(--sm-alias-state-warn-tertiary),
+      var(--sm-alias-state-warn-primary) 6%
+    );
+  }
+}
+
+.sm-connection-indicator-warning:active {
+  background: color-mix(
+    in srgb,
+    var(--sm-alias-state-warn-tertiary),
+    var(--sm-alias-state-warn-primary) 10%
+  );
+}
+
+.sm-connection-indicator-warning:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.sm-connection-indicator-success {
+  background: var(--sm-alias-state-success-tertiary);
+  color: var(--sm-alias-state-success-primary);
+  border-color: color-mix(in srgb, var(--sm-alias-state-success-primary) 20%, transparent);
+}
+
+.sm-connection-indicator-icon {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+
+.sm-connection-indicator-icon > svg {
+  color: inherit;
+}
+
+.sm-connection-indicator-label {
+  text-align: left;
+}
+
+.sm-connection-indicator-dots {
+  display: inline-block;
+  width: 1em;
+  text-align: left;
+}
+
+.sm-connection-indicator-second-dot {
+  animation: sm-connection-indicator-reveal-second-dot 1.5s step-end infinite;
+}
+
+.sm-connection-indicator-third-dot {
+  animation: sm-connection-indicator-reveal-third-dot 1.5s step-end infinite;
+}
+
+@keyframes sm-connection-indicator-reveal-second-dot {
+  0%, 33.32% { opacity: 0; }
+  33.33%, 100% { opacity: 1; }
+}
+
+@keyframes sm-connection-indicator-reveal-third-dot {
+  0%, 66.65% { opacity: 0; }
+  66.66%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-connection-indicator,
+  .sm-connection-indicator-second-dot,
+  .sm-connection-indicator-third-dot {
+    animation: none;
+  }
+
+  .sm-connection-indicator {
+    transition: none;
+  }
+}

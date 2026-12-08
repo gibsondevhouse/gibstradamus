@@ -1,0 +1,38 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/MenuGroup.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-menu-group {
+  position: relative;
+}
+
+.sm-menu-group-start {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sm-menu-group + .sm-menu-group {
+  margin-top: 3px;
+}
+
+.sm-menu-group-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 4px 7px 2px;
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.sm-menu-group-heading[data-stuck] {
+  background: var(--sm-alias-menu-group-header-fill);
+}
+
+html:not([data-platform='darwin']) .sm-menu-group-heading {
+  border-radius: var(--sm-radius-md);
+}

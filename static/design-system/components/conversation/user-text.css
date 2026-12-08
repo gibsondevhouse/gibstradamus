@@ -1,0 +1,13 @@
+/* Ported from deepseek-harness/packages/client/ui-conversation/src/client/user-text/UserText.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-conversation-user-text {
+  display: contents;
+}
+
+.sm-conversation-user-text-ellipsis {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

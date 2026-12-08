@@ -1,0 +1,8 @@
+/* Ported from deepseek-harness/packages/client/ui-action-cards/src/client/Card.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-action-cards-card { margin: 16px 0; border: 0.5px solid var(--sm-alias-border-l2); border-radius: var(--sm-radius-lg); overflow: hidden; background: var(--sm-alias-bg-layer-1); font-family: var(--sm-font-family); color: var(--sm-alias-label-primary); }
+.sm-action-cards-card-body { padding: 12px 20px 20px; }
+.sm-action-cards-card-title { display: block; font-size: 16px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.sm-action-cards-card-text { margin: 8px 0 0; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--sm-alias-label-secondary); }
+.sm-action-cards-card-toggle { margin: 8px 0 0; padding-inline: 0; height: auto; min-height: 24px; font-size: 12px; }
+.sm-action-cards-card-status { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: var(--sm-alias-label-secondary); }
+.sm-action-cards-card-footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 12px; }

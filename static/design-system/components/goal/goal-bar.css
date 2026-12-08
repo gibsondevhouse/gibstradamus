@@ -1,0 +1,147 @@
+/* Ported from deepseek-harness/packages/client/ui-goal/src/client/GoalBar.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* GoalBar: the second standalone card in the composer context stack (Figma
+   1236:32276). Its dock column (card cap minus four insets) matches Todo and
+   the Queue panel. */
+
+.sm-goal-bar-dock {
+  box-sizing: border-box;
+  width: calc(
+    100% -
+    var(--sm-composer-side-clearance) -
+    var(--sm-composer-side-clearance) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset) -
+    var(--sm-composer-dock-inset)
+  );
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.sm-goal-bar {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: calc(var(--sm-composer-card-max-width) - 4 * var(--sm-composer-dock-inset));
+  height: 36px;
+  margin: 0 auto;
+  padding: 4px 5px 4px 12px;
+  border: 0;
+  --sm-elevation-stroke-color: var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-md);
+  box-shadow: var(--sm-elevation-panel);
+}
+
+.sm-goal-bar::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--sm-specific-menu);
+  backdrop-filter: var(--sm-menu-backdrop-filter);
+  content: '';
+  pointer-events: none;
+}
+
+.sm-goal-bar-goal-glyph {
+  display: inline-flex;
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* Matches the Todo/Queue panel titles (13/24 medium, primary) so the three
+   composer-stack cards read as one family. */
+.sm-goal-bar-label {
+  flex: none;
+  font-size: 13px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-goal-bar-objective {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-label-primary-dimmed);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-goal-bar-error {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-state-error-primary);
+  font-size: 12px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container (max-width: 480px) {
+  .sm-goal-bar:has(> .sm-goal-bar-error) {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .sm-goal-bar-error {
+    order: 1;
+    flex: 1 0 100%;
+    padding: 0 0 4px 24px;
+  }
+}
+
+/* ---- Inline edit form ---- */
+
+/* The edit strip grows with a multi-line objective; actions stay on the last line. */
+.sm-goal-bar-edit-bar {
+  height: auto;
+  min-height: 36px;
+  align-items: flex-end;
+  /* The editor scrolls inside this elevated menu-surface strip. */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+}
+
+/* ---- Icon actions ---- */
+
+.sm-goal-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.sm-goal-bar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  corner-shape: round;
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-goal-bar-icon-btn:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-goal-bar-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

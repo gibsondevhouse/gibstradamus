@@ -1,0 +1,13 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/RowDragPreview.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-row-drag-preview {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+}
+
+.sm-row-drag-preview > :first-child {
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}

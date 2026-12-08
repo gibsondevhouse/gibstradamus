@@ -1,0 +1,115 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/SearchBlock.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-search-block {
+  --sm-search-radius: var(--sm-radius-lg);
+  --sm-search-line-height: 22px;
+
+  position: relative;
+  margin: 16px 0;
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-markdown-code-block);
+  border-radius: var(--sm-search-radius);
+}
+
+.sm-search-block-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  background: var(--sm-alias-markdown-code-block-banner);
+  border-top-left-radius: var(--sm-search-radius);
+  border-top-right-radius: var(--sm-search-radius);
+}
+
+.sm-search-block-summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--sm-font-xs-13);
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-search-block-copy-button {
+  flex: none;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--sm-alias-label-secondary);
+  cursor: pointer;
+  font: var(--sm-font-xs-13);
+}
+
+.sm-search-block-body {
+  padding: 8px 14px 12px 0;
+  font: var(--sm-font-markdown-code-block);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* No wrapping: a match line or a path keeps its content on one row and scrolls
+   sideways instead of folding. */
+.sm-search-block-line {
+  min-height: var(--sm-search-line-height);
+  padding-left: 14px;
+  white-space: pre;
+}
+
+/* The 1-based line number ahead of a grep match line, dimmed so the match text
+   stays the salient content. */
+.sm-search-block-line-number {
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* A file group's header: a bold path label plus its match count, the whole row
+   the collapse control. */
+.sm-search-block-file-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--sm-search-line-height);
+  padding: 0 14px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.sm-search-block-file-path {
+  min-width: 0;
+  font-weight: 600;
+  color: var(--sm-alias-label-primary);
+  white-space: pre;
+}
+
+.sm-search-block-file-count {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-search-block-expand {
+  display: block;
+  width: 100%;
+  padding: 0 14px;
+  border: none;
+  background-color: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .sm-search-block-expand:hover {
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-search-block-empty {
+  padding: 12px 14px;
+  font: var(--sm-font-markdown-code-block);
+  color: var(--sm-alias-label-tertiary);
+}

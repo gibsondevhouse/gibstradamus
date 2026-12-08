@@ -1,0 +1,68 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/DetailDocument.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-detail-document-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sm-detail-document {
+  min-width: 0;
+  /* A long README scrolls inside the section instead of pushing the page's later sections out of reach. */
+  max-height: min(560px, 60vh);
+  overflow-y: auto;
+  /* Horizontal rules separate the document from its neighbors; a full frame would clash with the images' own corners. */
+  border-block: 0.5px solid var(--sm-alias-border-l1);
+  /* Keep the scrollbar off the text and the text width independent of overflow. */
+  scrollbar-gutter: stable;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.sm-detail-document:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 3px;
+}
+
+.sm-detail-document-failure {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sm-detail-document-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-detail-document-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sm-detail-document-bar {
+  display: block;
+  height: 12px;
+  border-radius: var(--sm-radius-xs);
+  background: var(--sm-alias-bg-skeleton);
+  animation: sm-detail-document-plugin-detail-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+}
+
+.sm-detail-document-long { width: min(480px, 90%); }
+.sm-detail-document-short { width: min(240px, 50%); }
+
+@keyframes sm-detail-document-plugin-detail-skeleton {
+  0% { opacity: 1; }
+  40% { opacity: 0.6; }
+  80%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-detail-document-bar { animation: none; }
+}

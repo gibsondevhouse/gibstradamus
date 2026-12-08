@@ -1,0 +1,44 @@
+/* Ported from deepseek-harness/packages/client/ui-plan/src/client/PlanPreview.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-plan-preview-cards { display: flex; flex-direction: column; gap: 10px; }
+.sm-plan-preview-card {
+  --plan-card-fill: var(--sm-alias-card-fill);
+  --plan-card-hover: var(--sm-alias-card-fill-hover);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+  height: 60px;
+  padding: 8px 10px;
+  margin: 0;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-lg);
+  background: var(--plan-card-fill);
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+@media (hover: hover) {
+  .sm-plan-preview-card:hover { background: var(--plan-card-hover); }
+}
+.sm-plan-preview-card:focus-visible { outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary)); outline-offset: 3px; }
+.sm-plan-preview-card-icon { box-sizing: border-box; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0.5px solid var(--sm-alias-border-l1); border-radius: 10px; background: var(--sm-alias-card-tile-fill); }
+.sm-plan-preview-card-details { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.sm-plan-preview-card-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; line-height: 20px; }
+.sm-plan-preview-card-description { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--sm-alias-label-tertiary); font-size: 10px; line-height: 16px; }
+.sm-plan-preview-card-open { box-sizing: border-box; display: inline-flex; flex: none; align-items: center; height: 28px; padding: 4px 8px; border: 0.5px solid var(--sm-alias-border-l3); border-radius: var(--sm-radius-sm); background: var(--sm-alias-button-floating-fill); font-size: 12px; line-height: 18px; }
+.sm-plan-preview-review-link { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; color: var(--sm-alias-label-secondary); font: inherit; cursor: pointer; }
+@media (hover: hover) {
+  .sm-plan-preview-review-link:hover { color: var(--sm-alias-label-primary); }
+}
+.sm-plan-preview-review-link:focus-visible { outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary)); outline-offset: 3px; }
+.sm-plan-preview { position: relative; height: 100%; overflow: auto; padding: 20px 24px 40px; box-sizing: border-box; }
+.sm-plan-preview-document { color: var(--sm-alias-label-primary); font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
+.sm-plan-preview-message { padding: 24px; color: var(--sm-alias-label-secondary); font-size: 14px; }
+.sm-plan-preview-title-icon { flex: none; }
+@media (max-width: 767px) {
+  .sm-plan-preview { padding: 16px 18px 32px; }
+}

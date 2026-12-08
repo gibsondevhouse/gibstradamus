@@ -1,0 +1,32 @@
+/* Ported from deepseek-harness/packages/client/ui-tool/src/client/tool/components/QuestionToolRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-tool-question-tool-row-panel-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 0 10px;
+  height: calc(22px + var(--sm-content-font-delta, 0px));
+  border: none;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--sm-alias-button-floating-fill);
+  color: var(--sm-alias-label-primary);
+  font-family: inherit;
+  font-size: calc(var(--sm-content-font-size-secondary, 13px) - 1px);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 100ms ease;
+}
+
+.sm-tool-question-tool-row-panel-button svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (hover: hover) {
+  .sm-tool-question-tool-row-panel-button:hover {
+    background: var(--sm-alias-button-floating-hover);
+  }
+}

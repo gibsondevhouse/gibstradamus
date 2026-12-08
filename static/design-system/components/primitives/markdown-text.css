@@ -1,0 +1,613 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/markdown/MarkdownText.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Visual baseline: the upstream Markdown package's markdown.css, adapted to CSS
+   Modules. Cite pills and header anchors are absent (no matching DOM).
+   Token names match that sheet. */
+
+.sm-markdown-text-markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: var(--sm-font-markdown-base);
+  color: var(--sm-alias-label-primary);
+  /* Stacked rows of an image paragraph sit twice the half gap apart; the paragraph gap is the
+     distance between blocks that the image rules below preserve. */
+  --sm-markdown-image-half-gap: 8px;
+  --sm-markdown-paragraph-gap: 16px;
+}
+
+.sm-markdown-text-markdown strong {
+  font-weight: 600;
+}
+
+.sm-markdown-text-markdown h1 {
+  font: var(--sm-font-markdown-h1);
+  margin: 32px 0 16px;
+}
+
+.sm-markdown-text-markdown h2 {
+  font: var(--sm-font-markdown-h2);
+  margin: 32px 0 16px;
+}
+
+.sm-markdown-text-markdown h3 {
+  font: var(--sm-font-markdown-h3);
+  margin: 32px 0 16px;
+}
+
+.sm-markdown-text-markdown h4 {
+  font: var(--sm-font-markdown-h4);
+  margin: 16px 0;
+}
+
+.sm-markdown-text-markdown :where(h5, h6) {
+  font: var(--sm-font-markdown-base-strong);
+  margin: 16px 0;
+}
+
+.sm-markdown-text-markdown :where(h1, h2, h3, h4, h5, h6) strong {
+  font-weight: inherit;
+}
+
+.sm-markdown-text-markdown p {
+  margin: 16px 0;
+}
+
+/* Tighten h4–h6 against a following list (design: 8px gap). */
+.sm-markdown-text-markdown :where(h4, h5, h6) + :where(ul, ol) {
+  margin-top: 8px;
+}
+
+.sm-markdown-text-markdown :where(h4):has(+ :where(ul, ol)),
+.sm-markdown-text-markdown :where(h5):has(+ :where(ul, ol)),
+.sm-markdown-text-markdown :where(h6):has(+ :where(ul, ol)) {
+  margin-bottom: 8px;
+}
+
+.sm-markdown-text-markdown a,
+.sm-markdown-text-markdown .sm-markdown-text-file-link {
+  /* The upstream markdown.css uses brand-text (blue in newDesign); this sheet
+     keeps design-platform brand-text as near-black, so links use the
+     dedicated link alias instead. */
+  color: var(--sm-alias-link);
+  font-weight: 500;
+  transition: box-shadow var(--sm-transition-duration) var(--sm-ease-in-out);
+  position: relative;
+  text-decoration: none;
+  /* Transparent hit-area padding; literal zero-alpha only (no painted color). */
+  border-left: 3px solid rgb(255 255 255 / 0);
+  border-right: 3px solid rgb(255 255 255 / 0);
+  border-top: 2px solid rgb(255 255 255 / 0);
+  border-bottom: 2px solid rgb(255 255 255 / 0);
+  margin-left: -3px;
+  margin-right: -3px;
+}
+
+.sm-markdown-text-markdown a:focus {
+  outline: none;
+  text-decoration: underline dotted var(--sm-alias-link);
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .sm-markdown-text-markdown a:hover {
+    outline: none;
+    text-decoration: underline dotted var(--sm-alias-link);
+    text-underline-offset: 3px;
+  }
+}
+
+.sm-markdown-text-markdown a:focus-visible,
+.sm-markdown-text-file-mention:focus-visible {
+  box-shadow: 0 0 0 2px var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+}
+
+/* Inline icon boxes follow the text middle, preserving their internal whitespace.
+   Separate the link from preceding prose more than the icon from its label. */
+.sm-markdown-text-link-icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: calc(0.5cap - 0.55em);
+  margin-inline: 0.25em 0.125em;
+}
+
+.sm-markdown-text-markdown code .sm-markdown-text-link-icon {
+  margin-inline-start: 0;
+}
+
+.sm-markdown-text-markdown :where(ul, ol) {
+  margin: 16px 0;
+  padding-left: 18px;
+}
+
+.sm-markdown-text-markdown li:not(:first-child) {
+  margin-top: 6px;
+}
+
+.sm-markdown-text-markdown li > :where(ul, ol) {
+  margin-top: 4px;
+}
+
+.sm-markdown-text-markdown li::marker {
+  line-height: 24px;
+  color: var(--sm-alias-label-secondary);
+}
+
+/* Nested ol under ul/ol: markers inside (models sometimes emit this shape). */
+.sm-markdown-text-markdown :where(ul, ol) ol {
+  list-style-position: inside;
+  padding-left: 0;
+}
+
+.sm-markdown-text-markdown :where(ul, ol) ol li p {
+  display: inline;
+}
+
+.sm-markdown-text-markdown li > p {
+  margin: 8px 0;
+}
+
+.sm-markdown-text-markdown li > *:first-child {
+  margin-top: 0;
+}
+
+/* Keep list-nested code-block vertical margins (design: +4px vs other last children). */
+.sm-markdown-text-markdown li > *:last-child:not(.md-code-block, .sm-markdown-text-fence-seat) {
+  margin-bottom: 0;
+}
+
+.sm-markdown-text-markdown hr {
+  display: block;
+  border: none;
+  height: 0.5px;
+  margin: 32px 0;
+  background: var(--sm-alias-border-l2);
+}
+
+.sm-markdown-text-markdown blockquote {
+  border-left: 2px solid var(--sm-alias-label-caption);
+  margin: 16px 0 0;
+  padding-left: 14px;
+}
+
+.sm-markdown-text-markdown pre {
+  margin: 16px 0;
+  font-family: var(--sm-font-family-code);
+  overflow: auto;
+}
+
+.sm-markdown-text-markdown :not(pre) > code {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  font: var(--sm-font-markdown-code);
+  font-family: var(--sm-font-family-code);
+  font-size: 0.875em !important;
+  background-color: var(--sm-alias-markdown-inline-code);
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-sm);
+  padding: 0 5px;
+}
+
+.sm-markdown-text-markdown :where(h1, h2, h3, h4, h5, h6) code {
+  font: inherit;
+  font-family: var(--sm-font-family-code);
+}
+
+.sm-markdown-text-markdown .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.sm-markdown-text-markdown input[type='checkbox'] {
+  margin: 0 8px 0 0;
+  accent-color: var(--sm-alias-label-secondary);
+}
+
+.sm-markdown-text-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+/* Hover-capable inputs reveal a wide table's bar on hover or keyboard focus.
+   Other inputs keep native horizontal scrolling. Chromium never repaints state-conditioned
+   scrollbar STYLES (neither hover-conditioned `::-webkit-scrollbar*` rules
+   nor a :hover `scrollbar-color` change reaches the painted bar), so the
+   toggle is `overflow-x` itself — a layout change repaints reliably. The
+   resting padding matches the themed bar's height on the WebKit scrollbar
+   path. There, `scroll` reserves that height even when the table fits.
+   Other engines and overlay scrollbars may reserve a different height.
+   Wheel and trackpad scrolling need the pointer over the table, which is
+   already the hover that re-enables scrolling. */
+.sm-markdown-text-table-scroll.md-table-wide:focus-visible {
+  overflow-x: scroll;
+  padding-bottom: 0;
+}
+
+@media (hover: hover) {
+  .sm-markdown-text-table-scroll.md-table-wide {
+    overflow-x: hidden;
+    padding-bottom: var(--sm-scrollbar-width, 5px);
+  }
+
+  .sm-markdown-text-table-scroll.md-table-wide:hover {
+    overflow-x: scroll;
+    padding-bottom: 0;
+  }
+}
+
+/* Chromium keyboard-focuses scrollable containers by default; the ring uses
+   the sheet's link focus color. */
+.sm-markdown-text-table-scroll:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+}
+
+/* Many-column tables (the renderer's `md-table-wide` hook) keep their
+   natural width and scroll inside the wrapper; a hosting layout may widen
+   the wrapper through the hook (upstream chat TableWrapper parity). */
+.sm-markdown-text-table-scroll table {
+  border-collapse: collapse;
+  width: max-content;
+  max-width: max-content;
+}
+
+/* Tables under four columns, and any table inside a blockquote, fill the
+   column instead: cells wrap down to their minimum readable width, and the
+   wrapper's scroll only remains for the below-floor case (upstream chat
+   parity: `.wrapper:not(:has(th:nth-child(4), td:nth-child(4)))`). */
+.sm-markdown-text-table-fill table {
+  width: 100%;
+  max-width: none;
+}
+
+.sm-markdown-text-table-scroll th {
+  text-align: start;
+  padding: 10px 16px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l3);
+  border-top: none;
+  font: var(--sm-font-markdown-table-head);
+  max-width: 320px;
+  max-width: min(30vw, 320px);
+  min-width: 100px;
+}
+
+.sm-markdown-text-table-scroll td {
+  padding: 10px 16px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+  font: var(--sm-font-markdown-table);
+  max-width: 320px;
+  max-width: min(30vw, 320px);
+  min-width: 100px;
+}
+
+.sm-markdown-text-table-scroll th:first-child,
+.sm-markdown-text-table-scroll td:first-child {
+  padding-left: 0;
+}
+
+.sm-markdown-text-table-scroll td:last-child {
+  padding-right: 0;
+}
+
+.sm-markdown-text-table-scroll table code {
+  font-size: 11px;
+}
+
+.sm-markdown-text-markdown > *:first-child,
+.sm-markdown-text-markdown p:first-child {
+  margin-top: 0 !important;
+}
+
+.sm-markdown-text-markdown > *:last-child,
+.sm-markdown-text-markdown p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.sm-markdown-text-image-alt {
+  color: var(--sm-alias-label-tertiary);
+  font-style: italic;
+}
+
+.sm-markdown-text-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-base);
+  object-fit: contain;
+}
+
+/* Inline file mention: the same link language this sheet gives anchors (and
+   thereby URL-promoted inline code) — link-blue at rest, dotted underline only
+   on hover/focus. An underline at rest reads badly inside the code chip, where
+   it collides with monospace descenders and the pill background. */
+.sm-markdown-text-file-mention {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--sm-alias-link);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sm-markdown-text-file-link {
+  max-width: 100%;
+  text-align: inherit;
+}
+
+.sm-markdown-text-file-mention:focus {
+  outline: none;
+  text-decoration: underline dotted var(--sm-alias-link);
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .sm-markdown-text-file-mention:hover {
+    outline: none;
+    text-decoration: underline dotted var(--sm-alias-link);
+    text-underline-offset: 3px;
+  }
+}
+
+.sm-markdown-text-compact {
+  max-width: 100%;
+  --sm-markdown-image-half-gap: 2px;
+  --sm-markdown-paragraph-gap: 4px;
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(20px + var(--sm-content-font-delta-secondary, 0px));
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-markdown-text-compact :is(h1, h2, h3, h4, h5, h6) {
+  margin: 8px 0 4px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+}
+
+.sm-markdown-text-compact :is(p, ul, ol, blockquote) {
+  margin: 4px 0;
+}
+
+.sm-markdown-text-compact li:not(:first-child) {
+  margin-top: 2px;
+}
+
+.sm-markdown-text-compact li > p {
+  margin: 4px 0;
+}
+
+.sm-markdown-text-compact li::marker {
+  line-height: inherit;
+  color: inherit;
+}
+
+.sm-markdown-text-compact blockquote {
+  padding-left: 8px;
+}
+
+.sm-markdown-text-compact hr {
+  margin: 8px 0;
+}
+
+.sm-markdown-text-compact a,
+.sm-markdown-text-compact .sm-markdown-text-file-mention {
+  font-weight: inherit;
+  color: inherit;
+  text-decoration: underline dotted;
+}
+
+.sm-markdown-text-compact a:focus,
+.sm-markdown-text-compact .sm-markdown-text-file-mention:focus {
+  text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+  .sm-markdown-text-compact a:hover,
+  .sm-markdown-text-compact .sm-markdown-text-file-mention:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.sm-markdown-text-compact :not(pre) > code {
+  display: inline;
+  font: inherit;
+  font-family: var(--sm-font-family-code);
+  font-size: 1em !important;
+  border-radius: var(--sm-radius-xs);
+  padding: 0 3px;
+  box-decoration-break: clone;
+}
+
+.sm-markdown-text-markdown.sm-markdown-text-compact .md-code-block {
+  margin: 4px 0;
+  color: inherit;
+}
+
+.sm-markdown-text-compact .md-code-block > div:has(> [data-code-block-banner]) {
+  position: static;
+  z-index: auto;
+}
+
+/* Shiki writes token colors inline; compact code uses the surrounding text color. */
+.sm-markdown-text-compact pre,
+.sm-markdown-text-compact pre :is(code, span) {
+  color: inherit !important;
+}
+
+.sm-markdown-text-markdown.sm-markdown-text-compact .sm-markdown-text-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  margin: 4px 0;
+  padding-left: 0;
+}
+
+.sm-markdown-text-markdown.sm-markdown-text-compact .sm-markdown-text-table-scroll > table {
+  z-index: auto;
+}
+
+.sm-markdown-text-compact :is(th, td) {
+  padding: 4px 8px;
+  font: inherit;
+}
+
+.sm-markdown-text-compact th {
+  font-weight: 600;
+}
+
+.sm-markdown-text-compact .katex {
+  font-size: 1em;
+}
+
+/* Keep KaTeX's inline baseline and scroll the containing block only when needed. */
+.sm-markdown-text-compact p:has(.katex),
+.sm-markdown-text-compact h1:has(.katex),
+.sm-markdown-text-compact h2:has(.katex),
+.sm-markdown-text-compact h3:has(.katex),
+.sm-markdown-text-compact h4:has(.katex),
+.sm-markdown-text-compact h5:has(.katex),
+.sm-markdown-text-compact h6:has(.katex),
+.sm-markdown-text-compact ul:has(.katex),
+.sm-markdown-text-compact ol:has(.katex) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* KaTeX descenders can paint one pixel below a fractional line-box edge. */
+  padding-bottom: 1px;
+}
+
+.sm-markdown-text-compact .katex-display {
+  margin: 4px 0;
+}
+
+.sm-markdown-text-image-button {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  vertical-align: middle;
+  cursor: zoom-in;
+}
+.sm-markdown-text-image-button .sm-markdown-text-image { max-width: min(100%, 640px); max-height: 360px; }
+.sm-markdown-text-image-button:focus-visible { outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary)); outline-offset: 3px; }
+/* An image paragraph holds two or more previewable images and no other element. Each image takes
+   the half gap above and below, so wrapped rows sit 16px apart (4px in compact Markdown); the
+   paragraph's negative margins remove that half again at its outer edges. The gap is split because
+   vertical-align: middle centers an image's margin box on the line: a one-sided gap would move an
+   image by half the gap against text and images on the same line. */
+.sm-markdown-text-markdown p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button))) {
+  --sm-markdown-image-margin: var(--sm-markdown-image-half-gap);
+  margin-block: calc(-1 * var(--sm-markdown-image-half-gap));
+}
+.sm-markdown-text-markdown p > .sm-markdown-text-image-button { margin-block: var(--sm-markdown-image-margin, 0px); }
+/* Blocks in a list item sit 8px apart in the body variant, blocks in a blockquote 16px; the
+   compensation rules below read the gap of the element's own container. */
+.sm-markdown-text-markdown:not(.sm-markdown-text-compact) li > * { --sm-markdown-paragraph-gap: 8px; }
+.sm-markdown-text-markdown:not(.sm-markdown-text-compact) blockquote > * { --sm-markdown-paragraph-gap: 16px; }
+/* The base rules force a container's first and last paragraph margins to 0. */
+.sm-markdown-text-markdown p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button))):first-child {
+  margin-top: calc(-1 * var(--sm-markdown-image-half-gap)) !important;
+}
+.sm-markdown-text-markdown p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button))):last-child {
+  margin-bottom: calc(-1 * var(--sm-markdown-image-half-gap)) !important;
+}
+/* Selectors cannot see text, so these empty boxes restore the half gap when the first or last line
+   is text: they extend that line by the half gap away from the paragraph. A row of images is taller
+   than either box and contains it. */
+.sm-markdown-text-markdown p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button)))::before,
+.sm-markdown-text-markdown p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button)))::after {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: calc(1lh + var(--sm-markdown-image-half-gap));
+}
+.sm-markdown-text-markdown p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button)))::before { vertical-align: bottom; }
+.sm-markdown-text-markdown p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button)))::after { vertical-align: top; }
+/* The negative margin collapses with a neighbor's margin. These neighbors leave less than the
+   paragraph gap in the body variant: tables, a blockquote's bottom, a code block's 11px bottom, and
+   the 4px top of a list nested in a list item. Each margin below restores the paragraph gap. */
+.sm-markdown-text-markdown:not(.sm-markdown-text-compact) .sm-markdown-text-table-scroll + p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button))) {
+  margin-top: calc(var(--sm-markdown-paragraph-gap) - var(--sm-markdown-image-half-gap));
+}
+/* A blockquote has no bottom margin of its own, but its last child's margin collapses through it, so
+   the gap goes on the blockquote: it collapses with whatever comes through, and the following image
+   paragraph keeps its negative margin. */
+.sm-markdown-text-markdown:not(.sm-markdown-text-compact) blockquote:has(+ p > .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(+ p > :not(.sm-markdown-text-image-button))) {
+  margin-bottom: var(--sm-markdown-paragraph-gap);
+}
+.sm-markdown-text-markdown:not(.sm-markdown-text-compact) p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button))):has(+ .sm-markdown-text-table-scroll) {
+  margin-bottom: calc(var(--sm-markdown-paragraph-gap) - var(--sm-markdown-image-half-gap));
+}
+.sm-markdown-text-markdown:not(.sm-markdown-text-compact) :is(.sm-markdown-text-fence-seat, .md-code-block) + p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button))) {
+  margin-top: max(calc(-1 * var(--sm-markdown-image-half-gap)), calc(var(--sm-markdown-paragraph-gap) - var(--sm-markdown-image-half-gap) - 11px));
+}
+.sm-markdown-text-markdown li > p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button))):has(+ :is(ul, ol)) {
+  margin-bottom: max(calc(-1 * var(--sm-markdown-image-half-gap)), calc(var(--sm-markdown-paragraph-gap) - var(--sm-markdown-image-half-gap) - 4px));
+}
+/* Two adjacent negative margins collapse into one; the earlier image paragraph restores the gap instead. */
+.sm-markdown-text-markdown p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button))):has(+ p > .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(+ p > :not(.sm-markdown-text-image-button))) {
+  margin-bottom: calc(var(--sm-markdown-paragraph-gap) - var(--sm-markdown-image-half-gap));
+}
+/* Blockquotes and list items have no padding, so an image paragraph's negative margin at their edge
+   would collapse with margins outside them: it would lengthen a blockquote's bar, and a second
+   negative margin across two list items would be lost. On the side where an image paragraph starts
+   or ends the container, 1px of padding keeps the margin inside, and the paragraph's margin grows by
+   that 1px, so the container edge meets the images; the other side keeps its ordinary collapsing.
+   Inline paragraphs of nested ordered lists have no block margins and need no padding. */
+.sm-markdown-text-markdown blockquote:has(> p:first-child > .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> p:first-child > :not(.sm-markdown-text-image-button))),
+.sm-markdown-text-markdown li:not(:where(ul, ol) ol li):has(> p:first-child > .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> p:first-child > :not(.sm-markdown-text-image-button))) {
+  padding-top: 1px;
+}
+.sm-markdown-text-markdown blockquote:has(> p:last-child > .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> p:last-child > :not(.sm-markdown-text-image-button))),
+.sm-markdown-text-markdown li:not(:where(ul, ol) ol li):has(> p:last-child > .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> p:last-child > :not(.sm-markdown-text-image-button))) {
+  padding-bottom: 1px;
+}
+.sm-markdown-text-markdown :is(blockquote, li) > p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button))):first-child {
+  margin-top: calc(-1 * var(--sm-markdown-image-half-gap) - 1px) !important;
+}
+.sm-markdown-text-markdown :is(blockquote, li) > p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button))):last-child {
+  margin-bottom: calc(-1 * var(--sm-markdown-image-half-gap) - 1px) !important;
+}
+/* Paragraphs inside nested ordered lists render inline, where block margins do not apply; they keep the plain inline layout. */
+.sm-markdown-text-markdown :where(ul, ol) ol li p > .sm-markdown-text-image-button { margin-block: 0; }
+.sm-markdown-text-markdown :where(ul, ol) ol li p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button)))::before,
+.sm-markdown-text-markdown :where(ul, ol) ol li p:has(> .sm-markdown-text-image-button ~ .sm-markdown-text-image-button):not(:has(> :not(.sm-markdown-text-image-button)))::after {
+  content: none;
+}
+.sm-markdown-text-preview-name {
+  display: block;
+  margin-top: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* A fence that a delegate renders sits in this box, which takes a code
+   block's spacing among its siblings; the blocks inside it carry none, so
+   wrappers between the box and a block do not change the document rhythm. */
+.sm-markdown-text-fence-seat {
+  margin: 16px 0;
+}
+
+.sm-markdown-text-fence-seat:not(:last-child) {
+  margin-bottom: 11px;
+}
+
+.sm-markdown-text-markdown.sm-markdown-text-compact .sm-markdown-text-fence-seat {
+  margin: 4px 0;
+}
+
+.sm-markdown-text-markdown .sm-markdown-text-fence-seat :is(.md-code-block, .katex-display) {
+  margin-block: 0;
+}

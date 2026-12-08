@@ -1,0 +1,1426 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/review-page/ReviewPage.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The review page: a list column beside the detail of one change request. Below 880px of page width one column shows:
+   the list, or the detail with a back button. */
+.sm-forge-review-page {
+  container: forge-review / inline-size;
+  height: 100%;
+  min-height: 0;
+}
+
+.sm-forge-review-page-page {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  color: var(--sm-alias-label-primary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: 20px;
+}
+
+.sm-forge-review-page-page-list-hidden {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sm-forge-review-page-page-list-hidden > .sm-forge-review-page-list {
+  display: none;
+}
+
+.sm-forge-review-page-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 0.5px solid var(--sm-alias-border-l3);
+}
+
+.sm-forge-review-page-list-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 12px 8px 16px;
+}
+
+.sm-forge-review-page-list-title {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.sm-forge-review-page-search {
+  padding: 0 12px 8px;
+}
+
+.sm-forge-review-page-search > span {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.sm-forge-review-page-list-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 8px 12px;
+  overflow-y: auto;
+}
+
+.sm-forge-review-page-icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-forge-review-page-icon-button:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-forge-review-page-icon-button:focus-visible,
+.sm-forge-review-page-item:focus-visible,
+.sm-forge-review-page-section-header:focus-visible,
+.sm-forge-review-page-tab:focus-visible,
+.sm-forge-review-page-label-more:focus-visible,
+.sm-forge-review-page-open-url:focus-visible,
+.sm-forge-review-page-repository:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+.sm-forge-review-page-icon-button-active {
+  color: var(--sm-alias-state-business-primary);
+}
+
+.sm-forge-review-page-menu-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.sm-forge-review-page-menu-check {
+  flex: none;
+  color: var(--sm-alias-label-primary);
+}
+
+/* A repository below the row of its host. */
+.sm-forge-review-page-menu-nested {
+  padding-left: 16px;
+}
+
+.sm-forge-review-page-menu-value {
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-review-page-open-url {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  overflow: hidden;
+  border: 1px dashed var(--sm-alias-border-l2);
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-link);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sm-forge-review-page-section + .sm-forge-review-page-section {
+  margin-top: 8px;
+}
+
+.sm-forge-review-page-section-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-forge-review-page-section-header:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-forge-review-page-section-title {
+  font-weight: 600;
+}
+
+.sm-forge-review-page-section-count {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-forge-review-page-chevron {
+  transition: transform 120ms ease;
+}
+
+.sm-forge-review-page-chevron-closed {
+  transform: rotate(-90deg);
+}
+
+.sm-forge-review-page-section-empty,
+.sm-forge-review-page-section-more {
+  margin: 2px 8px 6px 26px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+}
+
+.sm-forge-review-page-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-forge-review-page-item {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-forge-review-page-item:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-forge-review-page-item[aria-current='true'] {
+  background: var(--sm-alias-interactive-bg-active);
+}
+
+.sm-forge-review-page-item-glyph {
+  display: inline-flex;
+  flex: none;
+  padding-top: 2px;
+}
+
+.sm-forge-review-page-item-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sm-forge-review-page-item-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+/* An item's small text on at most two lines: "repository#number · author" and the hint in the first column, the update
+   time in the second. The first column's line does not wrap; the hint follows it where both fit and wraps below it
+   where they do not. */
+.sm-forge-review-page-item-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 8px;
+  min-width: 0;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.sm-forge-review-page-item-facts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sm-forge-review-page-item-line {
+  display: flex;
+  flex: 0 1 auto;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* Where the line is too narrow the author gives way first, then the repository name; the number is never cut. */
+.sm-forge-review-page-item-name {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.sm-forge-review-page-item-repository {
+  flex: 0 1 auto;
+  min-width: 2ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-forge-review-page-item-number {
+  flex: none;
+}
+
+.sm-forge-review-page-item-author {
+  flex: 0 100000 auto;
+  min-width: 3ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-forge-review-page-item-time {
+  white-space: nowrap;
+}
+
+.sm-forge-review-page-item-hint {
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+/* The separator before a hint is drawn in the gap to its left. A hint that starts the second line has that gap outside
+   `.itemFacts`, which clips the separator there. */
+.sm-forge-review-page-item-facts > .sm-forge-review-page-item-hint {
+  position: relative;
+  flex: none;
+}
+
+.sm-forge-review-page-item-facts > .sm-forge-review-page-item-hint::before {
+  position: absolute;
+  left: -8px;
+  color: var(--sm-alias-label-tertiary);
+  content: '·';
+}
+
+.sm-forge-review-page-item-hint[data-tone='error'] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-forge-review-page-item-hint[data-tone='success'] {
+  color: var(--sm-alias-state-success-primary);
+}
+
+/* Compact view: one 32px row per change request, sized like a Session list row. */
+.sm-forge-review-page-compact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-forge-review-page-compact-item:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-forge-review-page-compact-item[aria-current='true'] {
+  background: var(--sm-alias-interactive-bg-active);
+}
+
+.sm-forge-review-page-compact-item:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+.sm-forge-review-page-compact-glyph {
+  display: inline-flex;
+  flex: none;
+}
+
+.sm-forge-review-page-compact-title {
+  flex: 1;
+}
+
+.sm-forge-review-page-compact-time {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 10px;
+}
+
+/* The hover card of a compact item uses the hover card's own colors over its dark fill. */
+.sm-forge-review-page-compact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 320px;
+  color: var(--sm-alias-hovercard-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.sm-forge-review-page-compact-card-title {
+  color: var(--sm-alias-hovercard-label-primary);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sm-forge-review-page-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  min-width: 0;
+  color: var(--sm-alias-hovercard-label-tertiary);
+}
+
+.sm-forge-review-page-compact-card .sm-forge-review-page-item-hint {
+  color: var(--sm-alias-hovercard-label-secondary);
+}
+
+.sm-forge-review-page-compact-card .sm-forge-review-page-item-hint[data-tone='error'] {
+  color: var(--sm-alias-hovercard-state-error);
+}
+
+.sm-forge-review-page-compact-card .sm-forge-review-page-item-hint[data-tone='success'] {
+  color: var(--sm-alias-hovercard-state-done);
+}
+
+.sm-forge-review-page-tab-badge {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--sm-alias-state-business-primary);
+  color: var(--sm-alias-label-primary-foreground);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+
+.sm-forge-review-page-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-review-page-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 2px 4px 8px;
+  padding: 8px 10px;
+  border-radius: var(--sm-radius-sm);
+  background: var(--sm-alias-card-fill);
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.sm-forge-review-page-notice-command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sm-forge-review-page-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* The notices of the hosts that could not be read, after the sections. */
+.sm-forge-review-page-notices {
+  padding-top: 10px;
+}
+
+.sm-forge-review-page-notices:first-child {
+  padding-top: 4px;
+}
+
+.sm-forge-review-page-notice-command code {
+  font-family: var(--sm-font-mono, ui-monospace, monospace);
+  overflow-wrap: anywhere;
+}
+
+/* Skeleton rows copy the boxes of `.sectionHeader`, `.item`, and `.compactItem`: each bar sits on the line of the
+   text it stands for, so the list does not move when the rows arrive. The fill and pulse are the changes view's. */
+.sm-forge-review-page-skeleton-header {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 8px;
+}
+
+.sm-forge-review-page-skeleton-heading {
+  width: 72px;
+  height: 10px;
+}
+
+.sm-forge-review-page-skeleton-item {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+}
+
+.sm-forge-review-page-skeleton-compact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+}
+
+.sm-forge-review-page-skeleton-glyph {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.sm-forge-review-page-skeleton-item .sm-forge-review-page-skeleton-glyph {
+  margin-top: 2px;
+}
+
+.sm-forge-review-page-skeleton-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* A 10px bar centered on a 20px title line. */
+.sm-forge-review-page-skeleton-bar {
+  height: 10px;
+  margin: 5px 0;
+}
+
+/* An 8px bar centered on the 18px meta line, 2px below the title as in `.itemText`. */
+.sm-forge-review-page-skeleton-meta {
+  height: 8px;
+  margin-top: 7px;
+}
+
+.sm-forge-review-page-skeleton-time {
+  flex: none;
+  width: 28px;
+  height: 8px;
+}
+
+/* The detail's skeleton. Each row has the height of the content it stands for: the state chip and the repository in
+   the 32px bar, the 28px title, the 20px line under it, the tabs, 22px lines of text, and 30px rows. */
+.sm-forge-review-page-skeleton-chip {
+  flex: none;
+  width: 82px;
+  height: 22px;
+  border-radius: 999px;
+  corner-shape: round;
+}
+
+.sm-forge-review-page-skeleton-repository {
+  flex: 1000 1 72px;
+  max-width: 236px;
+  height: 10px;
+}
+
+.sm-forge-review-page-skeleton-title {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  margin: 8px 0 4px;
+}
+
+.sm-forge-review-page-skeleton-title > span {
+  width: 62%;
+  height: 14px;
+}
+
+.sm-forge-review-page-skeleton-detail-meta {
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+
+.sm-forge-review-page-skeleton-detail-meta > span {
+  width: 46%;
+  height: 8px;
+}
+
+.sm-forge-review-page-skeleton-tab {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 8px 10px;
+  border-bottom: 2px solid transparent;
+}
+
+.sm-forge-review-page-skeleton-tab > span {
+  width: 28px;
+  height: 10px;
+}
+
+.sm-forge-review-page-skeleton-lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.sm-forge-review-page-skeleton-lines > span {
+  height: 10px;
+  margin: 6px 0;
+}
+
+.sm-forge-review-page-skeleton-lines > i {
+  height: 10px;
+}
+
+.sm-forge-review-page-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+}
+
+.sm-forge-review-page-skeleton-row > .sm-forge-review-page-skeleton-bar {
+  margin: 0;
+}
+
+.sm-forge-review-page-skeleton-avatar {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.sm-forge-review-page-skeleton-summary {
+  width: 112px;
+  height: 10px;
+  margin-left: auto;
+}
+
+.sm-forge-review-page-skeleton-headless {
+  padding-top: 4px;
+}
+
+.sm-forge-review-page-empty,
+.sm-forge-review-page-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 32px 16px;
+  color: var(--sm-alias-label-secondary);
+  text-align: center;
+}
+
+.sm-forge-review-page-centered {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.sm-forge-review-page-empty-title {
+  margin: 0;
+  color: var(--sm-alias-label-primary);
+  font-weight: 600;
+}
+
+.sm-forge-review-page-empty-hint {
+  max-width: 420px;
+  margin: 0;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+}
+
+.sm-forge-review-page-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sm-forge-review-page-detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sm-forge-review-page-detail-header {
+  padding: 12px 20px 0;
+  border-bottom: 0.5px solid var(--sm-alias-border-l3);
+}
+
+/* The bar is a container of its own: its width, not the page's, decides whether the link actions fold. The page's
+   rules name the page container, since an unnamed query inside the bar would read the bar. */
+.sm-forge-review-page-detail-bar {
+  container: forge-review-bar / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 32px;
+}
+
+.sm-forge-review-page-detail > .sm-forge-review-page-detail-bar {
+  padding: 12px 20px 0;
+}
+
+.sm-forge-review-page-back-button {
+  display: none;
+}
+
+.sm-forge-review-page-state-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--sm-alias-card-fill);
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+}
+
+/* A flex item wraps by its base size, so the repository link and the labels slot start small and grow: the bar then
+   keeps the actions on its first row. Free room goes to the repository link until its text fits, then to the labels,
+   which fold into a count; with no room left the repository name is cut and its number stays. */
+.sm-forge-review-page-repository {
+  display: flex;
+  flex: 1000 1 72px;
+  min-width: 0;
+  max-width: max-content;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.sm-forge-review-page-repository-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .sm-forge-review-page-repository:hover {
+    color: var(--sm-alias-link);
+  }
+}
+
+.sm-forge-review-page-number {
+  flex: none;
+  margin-left: 4px;
+}
+
+/* The least width holds the count the labels fold into. */
+.sm-forge-review-page-labels-slot {
+  flex: 1 1 0;
+  min-width: 36px;
+}
+
+.sm-forge-review-page-labels {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sm-forge-review-page-label {
+  flex: none;
+  padding: 0 8px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 999px;
+  corner-shape: round;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.sm-forge-review-page-label[data-hidden] {
+  position: absolute;
+  visibility: hidden;
+}
+
+.sm-forge-review-page-label-more {
+  flex: none;
+  padding: 0 8px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 999px;
+  corner-shape: round;
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+  cursor: default;
+}
+
+.sm-forge-review-page-header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Open on the code host, copy the link, read again: three icon buttons at the bar's end, after the merge action. */
+.sm-forge-review-page-link-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sm-forge-review-page-copied {
+  color: var(--sm-alias-state-success-primary);
+}
+
+/* The same three actions as one menu, which a narrow bar shows in place of the buttons. */
+.sm-forge-review-page-more-action {
+  display: none;
+}
+
+@container forge-review-bar (max-width: 719px) {
+  .sm-forge-review-page-link-actions {
+    display: none;
+  }
+
+  .sm-forge-review-page-more-action {
+    display: inline-flex;
+  }
+}
+
+.sm-forge-review-page-primary {
+  display: contents;
+}
+
+.sm-forge-review-page-ready-action {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-forge-review-page-detail-title {
+  margin: 8px 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+
+.sm-forge-review-page-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+}
+
+.sm-forge-review-page-branches {
+  font-family: var(--sm-font-mono, ui-monospace, monospace);
+  overflow-wrap: anywhere;
+}
+
+.sm-forge-review-page-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.sm-forge-review-page-tab {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sm-forge-review-page-tab[aria-selected='true'] {
+  border-bottom-color: var(--sm-alias-label-primary);
+  color: var(--sm-alias-label-primary);
+  font-weight: 600;
+}
+
+.sm-forge-review-page-added {
+  color: var(--sm-alias-state-success-primary);
+  font-weight: 400;
+}
+
+.sm-forge-review-page-deleted {
+  color: var(--sm-alias-state-error-primary);
+  font-weight: 400;
+}
+
+.sm-forge-review-page-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sm-forge-review-page-panel-fill {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sm-forge-review-page-changes {
+  flex: 1;
+  min-height: 0;
+}
+
+.sm-forge-review-page-changes[hidden] {
+  display: none;
+}
+
+.sm-forge-review-page-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 24px;
+  align-items: start;
+  padding: 16px 20px 24px;
+}
+
+.sm-forge-review-page-document {
+  min-width: 0;
+}
+
+.sm-forge-review-page-caption {
+  margin: 0 0 8px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.sm-forge-review-page-muted {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-forge-review-page-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* The activity under the description: one line per commit run, review, and change of state, and a card per comment. */
+.sm-forge-review-page-activity {
+  margin-top: 28px;
+}
+
+.sm-forge-review-page-activity-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 -8px;
+}
+
+.sm-forge-review-page-activity-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 20px;
+  text-align: left;
+}
+
+button.sm-forge-review-page-activity-line {
+  cursor: pointer;
+}
+
+button.sm-forge-review-page-activity-line:focus-visible,
+.sm-forge-review-page-activity-more:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  button.sm-forge-review-page-activity-line:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-forge-review-page-activity-nested {
+  padding-left: 32px;
+}
+
+.sm-forge-review-page-activity-glyph {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-forge-review-page-activity-glyph[data-tone='success'] {
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-forge-review-page-activity-glyph[data-tone='error'] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-forge-review-page-activity-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sm-forge-review-page-activity-actor {
+  font-weight: 500;
+}
+
+.sm-forge-review-page-activity-rest {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-forge-review-page-activity-time {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sm-forge-review-page-activity-end {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sm-forge-review-page-activity-sha {
+  font-family: var(--sm-font-mono, ui-monospace, monospace);
+}
+
+.sm-forge-review-page-activity-comment {
+  margin: 6px 8px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-md, 8px);
+}
+
+.sm-forge-review-page-activity-comment-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 6px;
+}
+
+.sm-forge-review-page-activity-tag {
+  padding: 0 6px;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--sm-alias-card-fill);
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* A comment reads as the page's main text: its compact Markdown takes the primary ink, and its links the link color. */
+.sm-forge-review-page-activity-body > [data-markdown-variant='compact'] {
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-forge-review-page-activity-body > [data-markdown-variant='compact'] a {
+  color: var(--sm-alias-link);
+}
+
+/* A long comment starts as its first lines; the control under it shows the rest. */
+.sm-forge-review-page-activity-clamp {
+  max-height: 120px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+
+.sm-forge-review-page-activity-more {
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: none;
+  color: var(--sm-alias-link);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sm-forge-review-page-activity-older {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin: 0 0 8px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+}
+
+.sm-forge-review-page-activity-older > .sm-forge-review-page-activity-more {
+  margin: 0;
+}
+
+/* The comment field: three lines that grow with the text, over a row that says where the comment goes and holds the
+   button that sends it. */
+.sm-forge-review-page-activity-compose {
+  margin-top: 12px;
+}
+
+.sm-forge-review-page-activity-composer {
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-md, 8px);
+  background: var(--sm-alias-bg-layer-1, transparent);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.sm-forge-review-page-activity-composer:focus-within {
+  border-color: var(--sm-alias-state-business-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sm-alias-state-business-primary) 16%, transparent);
+}
+
+.sm-forge-review-page-activity-composer textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 76px;
+  max-height: 240px;
+  padding: 10px 12px 4px;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-forge-review-page-activity-composer textarea::placeholder {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-forge-review-page-activity-composer-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+}
+
+.sm-forge-review-page-activity-composer-hint {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-review-page-activity-composer-keys {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+}
+
+.sm-forge-review-page-activity-send {
+  flex: none;
+  min-width: 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-forge-review-page-activity-composer,
+  .sm-forge-review-page-chevron {
+    transition: none;
+  }
+}
+
+.sm-forge-review-page-activity-error {
+  margin: 6px 0 0;
+  color: var(--sm-alias-state-error-primary);
+  font-size: 12px;
+}
+
+/* The status column: bordered blocks. A card holds rows of the Session panel's change request card on that card's
+   row grid, without the indent that aligns them under the card's title there. */
+.sm-forge-review-page-status-card,
+.sm-forge-review-page-status-section {
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-md, 8px);
+}
+
+.sm-forge-review-page-status-card[data-tone='error'] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--sm-alias-state-error-primary) 8%, transparent);
+}
+
+.sm-forge-review-page-status-rows {
+  /* Contains the visually hidden row labels. */
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto 12px;
+  gap: 0 8px;
+  padding: 4px;
+}
+
+.sm-forge-review-page-status-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0 12px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.sm-forge-review-page-status-summary {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--sm-alias-label-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-review-page-status-summary[data-tone='error'] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-forge-review-page-status-summary[data-tone='success'] {
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-forge-review-page-status-list {
+  padding: 0 4px 4px;
+}
+
+.sm-forge-review-page-status-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+/* The width of a reviewer's avatar, so every line of the column starts its text on one axis. */
+.sm-forge-review-page-status-icon {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  width: 20px;
+}
+
+.sm-forge-review-page-status-line-button {
+  cursor: pointer;
+}
+
+.sm-forge-review-page-status-line-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  .sm-forge-review-page-status-line-button:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-forge-review-page-status-line-button:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+.sm-forge-review-page-status-fold {
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+}
+
+.sm-forge-review-page-status-action {
+  color: var(--sm-alias-link);
+  font-size: 12px;
+}
+
+/* An action line that anchors a menu spans its block like the lines around it. */
+.sm-forge-review-page-status-anchor {
+  display: flex;
+}
+
+.sm-forge-review-page-placeholder {
+  justify-content: center;
+}
+
+.sm-forge-review-page-list-toggle {
+  display: inline-flex;
+}
+
+.sm-forge-review-page-nav-count {
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-forge-review-page-nav-count:not([data-wide]) {
+  display: inline-block;
+  min-width: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--sm-alias-state-business-primary);
+  color: var(--sm-alias-label-primary-foreground);
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.sm-forge-review-page-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container forge-review (max-width: 960px) {
+  .sm-forge-review-page-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container forge-review (max-width: 880px) {
+  .sm-forge-review-page-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sm-forge-review-page-page > .sm-forge-review-page-list {
+    border-right: 0;
+  }
+
+  .sm-forge-review-page-page-detail > .sm-forge-review-page-list,
+  .sm-forge-review-page-page:not(.sm-forge-review-page-page-detail) > .sm-forge-review-page-detail {
+    display: none;
+  }
+
+  .sm-forge-review-page-page-list-hidden.sm-forge-review-page-page-detail > .sm-forge-review-page-detail,
+  .sm-forge-review-page-page-list-hidden:not(.sm-forge-review-page-page-detail) > .sm-forge-review-page-list {
+    display: flex;
+  }
+
+  .sm-forge-review-page-back-button {
+    display: inline-flex;
+  }
+
+  .sm-forge-review-page-list-toggle {
+    display: none;
+  }
+
+  .sm-forge-review-page-detail-header,
+  .sm-forge-review-page-detail > .sm-forge-review-page-detail-bar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .sm-forge-review-page-summary {
+    padding: 12px;
+  }
+}
+
+/* The chat tab: suggested prompts and conversation actions above the embedded conversation. */
+.sm-forge-review-page-chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sm-forge-review-page-chat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l3);
+}
+
+.sm-forge-review-page-chat-prompts {
+  display: flex;
+  flex: 1 1 240px;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sm-forge-review-page-chat-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.sm-forge-review-page-conversation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}

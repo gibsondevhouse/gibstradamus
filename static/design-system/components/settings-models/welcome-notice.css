@@ -1,0 +1,37 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-models/src/client/WelcomeNotice.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-models-welcome-notice-copy {
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-settings-models-welcome-notice-copy p {
+  margin: 0;
+}
+
+.sm-settings-models-welcome-notice-copy p + p {
+  margin-top: 12px;
+}
+
+.sm-settings-models-welcome-notice-error {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-settings-models-welcome-notice-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.sm-settings-models-welcome-notice-primary {
+  min-width: 120px;
+}
+
+@media (max-width: 560px) {
+  .sm-settings-models-welcome-notice-primary {
+    width: 100%;
+  }
+}

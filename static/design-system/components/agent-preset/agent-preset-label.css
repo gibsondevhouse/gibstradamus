@@ -1,0 +1,32 @@
+/* Ported from deepseek-harness/packages/client/ui-agent-preset/src/client/AgentPresetLabel.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Session-header agent-preset label: static chrome, never a control. */
+
+.sm-agent-preset-label {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 180px;
+  padding: 0 2px 0 0;
+  height: 22px;
+  border-radius: var(--sm-radius-xs);
+  background: var(--sm-alias-fill-tsp-secondary);
+  font-size: 12px;
+  line-height: 22px;
+  color: var(--sm-alias-label-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-agent-preset-label-icon {
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+/* First sacrifice when the title row (the enclosing inline-size container)
+   runs out of width: the preset is passive chrome, so it yields before any
+   interactive header action loses its label. */
+@container (max-width: 540px) {
+  .sm-agent-preset-label {
+    display: none;
+  }
+}

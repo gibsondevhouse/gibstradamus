@@ -1,0 +1,3 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-account/src/client/AccountNotices.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Matches the signed-in launcher inset so the card edges align with the account row. */
+.sm-settings-account-account-notices { margin-inline: 2px; }

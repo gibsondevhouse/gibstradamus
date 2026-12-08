@@ -1,0 +1,69 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/chat/ContextInjectionRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Figma 10:2482: 24px Tool calls header, 4px gap, 141px code block cap.
+   SystemPromptRow reuses this sheet so both disclosures share one body. */
+
+.sm-chat-context-injection-row {
+  min-width: 0;
+}
+
+.sm-chat-context-injection-row[data-open] {
+  padding-bottom: 4px;
+}
+
+.sm-chat-context-injection-row-chevron {
+  color: var(--sm-alias-label-secondary);
+}
+
+/* Separator and producer name beside the role title: ToolRow's summary geometry,
+   so the two disclosure rows keep one 24px rhythm and one separator shape. */
+.sm-chat-context-injection-row-sep {
+  flex: none;
+  width: 2px;
+  height: 2px;
+  margin: 0 8px;
+  border-radius: 1px;
+  background: var(--sm-alias-label-caption);
+}
+
+.sm-chat-context-injection-row-source {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A notice's one-line account: the reason it rarely needs expanding. */
+.sm-chat-context-injection-row-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-chat-context-injection-row-body {
+  box-sizing: border-box;
+  /* Indent under the title, which starts at leading (16 + delta) + gap 6. */
+  width: calc(100% - 22px - var(--sm-content-font-delta, 0px));
+  max-height: 141px;
+  margin: 4px 0 0 calc(22px + var(--sm-content-font-delta, 0px));
+  overflow: auto;
+  padding: 10px 16px 12px 12px;
+  border: none;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-markdown-code-block);
+  color: var(--sm-alias-label-tertiary);
+  /* Figma 10:2482 code text: the form bodies inherit it from the scrollport. */
+  font: 400 11px/16px var(--sm-font-family-code);
+}
+
+.sm-chat-context-injection-row-tool-changes {
+  white-space: nowrap;
+}

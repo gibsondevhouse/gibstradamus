@@ -1,0 +1,85 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/chat/TurnUsagePanel.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Icon-row Turn-usage pill (data icon + turn total); its click-open dialog
+   wears the shared stat-dialog.module.css skin. */
+
+.sm-chat-turn-usage-panel {
+  display: inline-flex;
+  min-width: 0;
+}
+
+/* Adjacent stat pills (usage then time) rebate part of their combined internal
+   padding so the pair reads as one cluster inside the row's 8px flex gap,
+   while keeping 2px clear between their hover backgrounds. */
+.sm-chat-turn-usage-panel + .sm-chat-turn-usage-panel {
+  margin-left: -6px;
+}
+
+/* The information pills use the action icons' resting color. */
+.sm-chat-turn-usage-panel-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: calc(28px + var(--sm-content-font-delta, 0px));
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  font-size: calc(var(--sm-content-font-size-secondary, 13px) - 1px);
+  font-variant-numeric: tabular-nums;
+  line-height: calc(24px + var(--sm-content-font-delta, 0px));
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* A narrow column trims the label to an ellipsis instead of overflowing the
+   pill; the data glyph never shrinks. */
+.sm-chat-turn-usage-panel-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-chat-turn-usage-panel-trigger svg {
+  width: calc(15px + var(--sm-content-font-delta, 0px));
+  height: calc(15px + var(--sm-content-font-delta, 0px));
+  flex: none;
+}
+
+.sm-chat-turn-usage-panel-trigger[aria-expanded='true'] {
+  background: var(--sm-alias-interactive-bg-hover);
+  color: var(--sm-alias-label-tertiary);
+}
+
+@media (hover: hover) {
+  .sm-chat-turn-usage-panel-trigger:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-tertiary);
+  }
+}
+
+/* Narrow viewport: the pills collapse to bare icons with the sibling
+   `.action` geometry (28px circle, 6px padding, centered glyph); the
+   label-padding rebate no longer applies, so the pair keeps the row's plain
+   8px rhythm. The dialogs keep the words. */
+@media (max-width: 480px) {
+  .sm-chat-turn-usage-panel-trigger {
+    justify-content: center;
+    width: calc(28px + var(--sm-content-font-delta, 0px));
+    padding: 6px;
+  }
+
+  .sm-chat-turn-usage-panel-trigger .sm-chat-turn-usage-panel-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sm-chat-turn-usage-panel + .sm-chat-turn-usage-panel {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,89 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/TextShimmer.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-text-shimmer {
+  position: relative;
+  display: inline-grid;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: top;
+  color: inherit;
+}
+
+.sm-text-shimmer-content {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.sm-text-shimmer-text {
+  color: inherit;
+}
+
+.sm-text-shimmer-text[data-shimmer-text]::after {
+  content: attr(data-shimmer-text);
+}
+
+.sm-text-shimmer-decoration {
+  position: absolute;
+  inset: 0;
+  /* The moving mask must not enlarge any ancestor's scrollable area. */
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sm-text-shimmer-sweep {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-shimmer);
+  mask-image: linear-gradient(105deg, transparent 0%, black 40% 60%, transparent 100%);
+  transform: translateX(-100%);
+  animation-name: sm-text-shimmer-row-shimmer-sweep;
+}
+
+/* Semantic base colors stay on the real content; the overlay supplies one tint. */
+.sm-text-shimmer-sweep * {
+  color: inherit !important;
+}
+
+.sm-text-shimmer-sweep [data-shimmer-decoration] {
+  background: currentColor;
+}
+
+/* Opposite transforms keep every glyph aligned while their shared mask moves. */
+.sm-text-shimmer-highlight {
+  width: 100%;
+  height: 100%;
+  transform: translateX(100%);
+  animation-name: sm-text-shimmer-row-shimmer-highlight;
+}
+
+.sm-text-shimmer-sweep,
+.sm-text-shimmer-highlight {
+  animation-duration: 1.5s;
+  animation-delay: 0.3s;
+  animation-timing-function: steps(48, end);
+  animation-iteration-count: infinite;
+}
+
+@keyframes sm-text-shimmer-row-shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  66.6667%, 100% { transform: translateX(100%); }
+}
+
+@keyframes sm-text-shimmer-row-shimmer-highlight {
+  0% { transform: translateX(100%); }
+  66.6667%, 100% { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-text-shimmer-decoration {
+    display: none;
+  }
+
+  .sm-text-shimmer-sweep,
+  .sm-text-shimmer-highlight {
+    animation: none;
+  }
+}

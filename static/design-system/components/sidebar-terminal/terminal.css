@@ -1,0 +1,21 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-terminal/src/client/terminal.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-sidebar-terminal { display: flex; flex: 1; flex-direction: column; box-sizing: border-box; height: 100%; min-height: 0; padding-top: 8px; color: var(--sm-alias-label-primary); font-size: 13px; }
+.sm-sidebar-terminal-screen { flex: 1; min-height: 0; min-width: 0; overflow: hidden; padding: 8px; color: var(--sm-alias-label-primary); background: var(--sm-alias-bg-base); }
+.sm-sidebar-terminal-screen .xterm { height: 100%; }
+.sm-sidebar-terminal-screen .xterm-viewport { background: var(--sm-alias-bg-base); }
+.sm-sidebar-terminal-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 5px 12px; background: var(--sm-alias-bg-layer-2); }
+.sm-sidebar-terminal-error { margin: 0; padding: 10px 12px; overflow-wrap: anywhere; color: var(--sm-alias-label-primary); background: var(--sm-alias-bg-layer-2); }
+.sm-sidebar-terminal-empty { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; padding: 24px; overflow: auto; text-align: center; }
+.sm-sidebar-terminal-empty-message { max-width: 28ch; margin: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.sm-sidebar-terminal-action-icon { display: flex; }
+
+/* Cursor colors depend on its cell, so they must not update xterm's shared ANSI theme. */
+.sm-sidebar-terminal-screen .xterm-cursor { opacity: 1; }
+.sm-sidebar-terminal-screen .xterm .xterm-rows .xterm-cursor.xterm-cursor-block { background-color: var(--terminal-cursor); color: var(--terminal-cursor-accent); }
+.sm-sidebar-terminal-screen .xterm .xterm-rows .xterm-cursor.xterm-cursor-block:not(.xterm-cursor-blink) { background-color: var(--terminal-cursor) !important; color: var(--terminal-cursor-accent) !important; }
+.sm-sidebar-terminal-screen .xterm .xterm-rows .xterm-cursor.xterm-cursor-outline { outline-color: var(--terminal-cursor); }
+.sm-sidebar-terminal-screen .xterm .xterm-rows .xterm-cursor.xterm-cursor-bar { box-shadow: 1px 0 0 var(--terminal-cursor) inset; }
+.sm-sidebar-terminal-screen .xterm .xterm-rows .xterm-cursor.xterm-cursor-underline { border-bottom-color: var(--terminal-cursor); }
+.sm-sidebar-terminal-screen .xterm .xterm-rows.xterm-focus .xterm-cursor.xterm-cursor-block.xterm-cursor-blink { animation: sm-sidebar-terminal-cursor-blink 1s step-end infinite; }
+@media (prefers-reduced-motion: reduce) { .sm-sidebar-terminal-screen .xterm .xterm-rows.xterm-focus .xterm-cursor.xterm-cursor-block.xterm-cursor-blink { animation: none; } }
+@keyframes sm-sidebar-terminal-cursor-blink { 0% { background-color: var(--terminal-cursor); color: var(--terminal-cursor-accent); } 50% { background-color: var(--terminal-cursor-cell-background); color: var(--terminal-cursor-cell-foreground); } }

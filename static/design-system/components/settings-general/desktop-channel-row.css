@@ -1,0 +1,77 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-general/src/client/DesktopChannelRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Desktop update channel row: label plus selector pill. */
+
+.sm-settings-general-desktop-channel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 8px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-settings-general-desktop-channel-row-row-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 48px;
+}
+
+/* Narrow settings panel: the 48px gutter separates the label from its control
+   across a wide row and only squeezes the label here. */
+@media (max-width: 767px) {
+  html:not([data-windows-titlebar]):not([data-platform='darwin']) .sm-settings-general-desktop-channel-row-row-text {
+    padding-right: 16px;
+  }
+}
+
+.sm-settings-general-desktop-channel-row-title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-settings-general-desktop-channel-row-description {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-settings-general-desktop-channel-row-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-module-platform);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-settings-general-desktop-channel-row-selector:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-settings-general-desktop-channel-row-chevron {
+  flex: none;
+}
+
+.sm-settings-general-desktop-channel-row-spinner {
+  flex: none;
+  animation: sm-settings-general-desktop-channel-row-spin 1s linear infinite;
+}
+
+@keyframes sm-settings-general-desktop-channel-row-spin {
+  to { transform: rotate(360deg); }
+}

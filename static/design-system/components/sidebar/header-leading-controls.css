@@ -1,0 +1,32 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar/src/client/HeaderLeadingControls.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The frame's leadingSeat (ui-layout AppFrame) owns placement — position,
+   traffic-light clearance, no-drag; this box only lays out the two controls.
+   Same 8px rhythm as the conversation header's trailing controls
+   (ConversationRoot .headerUtilities/.headerCorner), so both ends of the
+   title row read as one control set. */
+.sm-sidebar-header-leading-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-sidebar-header-leading-controls-icon-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-sidebar-header-leading-controls-icon-button:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}

@@ -1,0 +1,63 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-voice-input/src/client/VoiceInput.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-voice-input-trigger { width: 28px; padding: 0; flex: none; }
+.sm-voice-input-trigger-anchor { display: inline-flex; flex: none; }
+.sm-voice-input-capture-row { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; min-height: 34px; }
+.sm-voice-input-round-button { width: 32px; height: 32px; padding: 0; border-radius: 50%; corner-shape: round; flex: none; background: var(--sm-specific-selector); }
+@media (hover: hover) {
+  .sm-voice-input-round-button:hover:not(:disabled) { background: var(--sm-alias-interactive-bg-hover-solid); }
+}
+.sm-voice-input-waveform { display: block; flex: 1; width: 0; height: 24px; min-width: 24px; color: var(--sm-alias-label-secondary); }
+.sm-voice-input-activity-message { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; font-size: 12px; color: var(--sm-alias-label-secondary); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sm-voice-input-inline-action { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sm-voice-input-preparation { display: flex; flex-direction: column; gap: 10px; padding: 14px; margin: 12px 0; border: 0.5px solid var(--sm-alias-border-l1); border-radius: 10px; font-size: 13px; }
+.sm-voice-input-preparation p { margin: 0; }
+.sm-voice-input-preparation-actions { display: flex; gap: 8px; }
+.sm-voice-input-preparation-actions:empty { display: none; }
+.sm-voice-input-preparation-error { color: var(--sm-alias-state-error-primary); overflow-wrap: anywhere; font-size: 12px; }
+.sm-voice-input-download-failure { display: grid; gap: 6px; overflow-wrap: anywhere; }
+.sm-voice-input-summary-row { min-height: 28px; height: auto; flex-wrap: nowrap; gap: 4px; }
+.sm-voice-input-summary-row > .sm-text-shimmer { flex: 1 1 auto; width: auto; min-width: 0; }
+.sm-voice-input-summary-row .sm-text-shimmer-content { flex-wrap: wrap; gap: 0 8px; }
+.sm-voice-input-summary-title { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.sm-voice-input-metric { font-size: 12px; color: var(--sm-alias-label-tertiary); }
+.sm-voice-input-selection-hint { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; font-size: 12px; color: var(--sm-alias-label-secondary); }
+.sm-voice-input-billing { display: grid; gap: 4px; font-size: 12px; color: var(--sm-alias-label-tertiary); }
+.sm-voice-input-link { justify-self: start; color: var(--sm-alias-link); text-decoration: none; }
+@media (hover: hover) { .sm-voice-input-link:hover { text-decoration: underline; } }
+.sm-voice-input-progress { width: 100%; height: 6px; accent-color: var(--sm-alias-button-primary-fill); }
+.sm-voice-input-steps { list-style: none; display: flex; flex-direction: column; gap: 14px; padding: 16px 0 2px; margin: 0; }
+.sm-voice-input-steps li { display: flex; align-items: flex-start; gap: 10px; line-height: 18px; }
+.sm-voice-input-steps li > :first-child { margin-top: 1px; }
+.sm-voice-input-steps li[data-step-state='pending'] { color: var(--sm-alias-label-tertiary); }
+.sm-voice-input-step-body { flex: 1; min-width: 0; }
+.sm-voice-input-step-progress { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.sm-voice-input-step-progress small { font-size: 11px; color: var(--sm-alias-label-tertiary); overflow-wrap: anywhere; }
+.sm-voice-input-preferences { display: grid; gap: 12px; font-size: 13px; margin: 18px 0; }
+.sm-voice-input-device-row, .sm-voice-input-preferences label, .sm-voice-input-source-choice label { display: grid; grid-template-columns: 100px minmax(120px, 280px); align-items: center; gap: 12px; }
+.sm-voice-input-preferences select, .sm-voice-input-source-choice select { border: 0.5px solid var(--sm-alias-border-l1); border-radius: 6px; padding: 6px 10px; background: transparent; color: inherit; font: inherit; }
+.sm-voice-input-preferences select:disabled { opacity: 0.5; cursor: default; }
+.sm-voice-input-source-choice { display: grid; gap: 6px; }
+.sm-voice-input-preferences p { margin: 0; }
+.sm-voice-input-settings-card { list-style: none; padding: 16px; border: 0.5px solid var(--sm-alias-border-l1); border-radius: 10px; }
+.sm-voice-input-settings-card > p { font-size: 13px; color: var(--sm-alias-label-secondary); margin: 8px 0 0; }
+.sm-voice-input-setup-estimate { display: grid; gap: 10px; padding: 12px; border-radius: 8px; background: var(--sm-alias-interactive-bg-hover); color: var(--sm-alias-label-secondary); line-height: 1.6; }
+.sm-voice-input-setup-estimate dl { display: grid; gap: 6px; margin: 0; }
+.sm-voice-input-setup-estimate dl > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; }
+.sm-voice-input-setup-estimate dt { color: var(--sm-alias-label-tertiary); }
+.sm-voice-input-setup-estimate dd { margin: 0; }
+.sm-voice-input-setup-estimate small { color: var(--sm-alias-label-tertiary); font-size: 12px; }
+
+.sm-voice-input-device-field { position: relative; display: block; min-width: 0; }
+.sm-voice-input-device-field select { width: 100%; }
+.sm-voice-input-device-field select.sm-voice-input-device-select-meter { padding-right: 72px; }
+.sm-voice-input-device-meter { position: absolute; top: 50%; right: 24px; display: inline-flex; transform: translateY(-50%); pointer-events: none; }
+.sm-voice-input-device-error { grid-column: 2; min-width: 0; color: var(--sm-alias-state-error-primary); overflow-wrap: anywhere; font-size: 12px; }
+.sm-voice-input-input-level { display: inline-flex; align-items: center; gap: 3px; flex: none; }
+.sm-voice-input-input-level > span { width: 3px; height: 12px; border-radius: 1px; background: var(--sm-alias-border-l1); }
+.sm-voice-input-input-level > span[data-active='true'] { background: var(--sm-alias-state-success-primary); }
+@media (max-width: 480px) {
+  .sm-voice-input-device-row, .sm-voice-input-preferences label, .sm-voice-input-source-choice label { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+
+  .sm-voice-input-device-error { grid-column: 1; }
+}

@@ -1,0 +1,225 @@
+/* Ported from deepseek-harness/packages/client/ui-conversation/src/client/skeleton/ContextMeter.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Context-occupancy control below the composer plus its click-open breakdown
+   panel (menu surface: elevation-prominent). */
+
+.sm-conversation-context-meter {
+  display: inline-flex;
+  flex: none;
+}
+
+.sm-conversation-context-meter-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 1px 8px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  font-family: inherit;
+  font-size: calc(var(--sm-content-font-size-secondary, 13px) - 1px);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: calc(20px + var(--sm-content-font-delta-secondary, 0px));
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sm-conversation-context-meter-trigger[aria-expanded='true'] {
+  background: var(--sm-alias-interactive-bg-hover);
+  color: var(--sm-alias-label-secondary);
+}
+
+@media (hover: hover) {
+  .sm-conversation-context-meter-trigger:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-conversation-context-meter-track {
+  fill: none;
+  stroke: var(--sm-alias-border-l3);
+  stroke-width: 2;
+}
+
+.sm-conversation-context-meter-fill {
+  fill: none;
+  stroke: var(--sm-alias-label-tertiary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sm-conversation-context-meter-panel {
+  position: fixed;
+  z-index: 1100;
+  box-sizing: border-box;
+  width: min(264px, calc(100vw - 24px));
+  padding: 12px;
+  border: 0;
+  border-radius: var(--sm-radius-lg);
+  background: var(--sm-specific-menu);
+  backdrop-filter: var(--sm-menu-backdrop-filter);
+  --sm-elevation-stroke-color: var(--sm-alias-border-l1);
+  box-shadow: var(--sm-elevation-prominent);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--sm-alias-label-secondary);
+  cursor: default;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 12px - max(12px, var(--sm-frame-overlay-top, 12px)));
+  overflow-x: hidden;
+  overflow-y: auto;
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  position-area: none;
+  /* Anchor insets stay linear because scroll compensation runs after layout;
+     a clamp would drift from a sticky trigger while the transcript grows. */
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: calc(anchor(top) + 8px);
+  left: anchor(left);
+  right: 12px;
+  position-try-fallbacks: --sm-context-window, --sm-context-opposite, --sm-context-wide-opposite, --sm-context-tall, --sm-context-viewport;
+  align-self: end;
+  justify-self: start;
+  height: fit-content;
+  min-height: 0;
+  margin: 0;
+}
+
+.sm-conversation-context-meter-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sm-conversation-context-meter-figures {
+  margin-left: auto;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-conversation-context-meter-percent {
+  font-weight: 500;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-conversation-context-meter-headline {
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* The headline brackets the reading, so the side a locale leaves empty must
+   drop out of the flex row rather than spend a gap. */
+.sm-conversation-context-meter-headline:empty {
+  display: none;
+}
+
+.sm-conversation-context-meter-bar {
+  display: flex;
+  gap: 1px;
+  margin: 10px 0 12px;
+  height: 4px;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--sm-alias-interactive-bg-hover);
+  overflow: hidden;
+}
+
+.sm-conversation-context-meter-segment {
+  flex: none;
+  min-width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--meter-tint, var(--sm-alias-label-tertiary));
+}
+
+.sm-conversation-context-meter-swatch {
+  display: inline-block;
+  margin-right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--meter-tint);
+  vertical-align: baseline;
+}
+
+.sm-conversation-context-meter-color-system {
+  --meter-tint: var(--sm-alias-chart-system);
+}
+
+.sm-conversation-context-meter-color-tools {
+  --meter-tint: var(--sm-alias-chart-tools);
+}
+
+.sm-conversation-context-meter-color-messages {
+  --meter-tint: var(--sm-alias-chart-messages);
+}
+
+.sm-conversation-context-meter-rows {
+  margin: 6px 0 0;
+}
+
+.sm-conversation-context-meter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.sm-conversation-context-meter-row dt {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-conversation-context-meter-row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--sm-alias-label-primary);
+}
+
+@position-try --sm-context-window {
+  position-area: none;
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: calc(anchor(top) + 8px);
+  left: 12px;
+  right: 12px;
+  margin: 0;
+  align-self: safe end;
+  justify-self: safe end;
+}
+
+@position-try --sm-context-opposite {
+  top: calc(anchor(bottom) + 8px);
+  bottom: 12px;
+  align-self: start;
+}
+
+@position-try --sm-context-wide-opposite {
+  top: calc(anchor(bottom) + 8px);
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  align-self: start;
+  justify-self: safe end;
+}
+
+@position-try --sm-context-tall {
+  position-area: none;
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: 12px;
+  left: anchor(left);
+  right: 12px;
+  margin: 0;
+  align-self: safe start;
+  justify-self: start;
+}
+
+@position-try --sm-context-viewport {
+  position-area: none;
+  inset: max(12px, var(--sm-frame-overlay-top, 12px)) 12px 12px;
+  margin: 0;
+  align-self: safe start;
+  justify-self: safe end;
+}

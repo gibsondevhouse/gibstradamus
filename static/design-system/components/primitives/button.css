@@ -1,0 +1,85 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/Button.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Button sizes share the global control-radius scale. */
+.sm-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  border-radius: var(--sm-radius-md);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+  background: transparent;
+  padding: 0 14px;
+}
+
+.sm-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.sm-button-md {
+  height: 36px;
+}
+
+/* Compact controls retain their dimensions across filled and outlined variants. */
+.sm-button-sm {
+  height: 28px;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 0 10px;
+  border-radius: var(--sm-radius-sm);
+}
+
+.sm-button-primary {
+  background: var(--sm-alias-button-primary-fill);
+  color: var(--sm-alias-label-primary-foreground);
+}
+
+@media (hover: hover) {
+  .sm-button-primary:hover:not(:disabled) {
+    background: var(--sm-alias-button-primary-hover);
+  }
+
+  .sm-button-ghost:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-button-ghost:active:not(:disabled) {
+  background: var(--sm-alias-interactive-bg-active);
+}
+
+/* The transparent border preserves layout; the inset stroke stays complete at fractional widths. */
+.sm-button-outline {
+  border: 0.5px solid transparent;
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--sm-hairline-width, 0.5px) var(--sm-button-outline-color, var(--sm-alias-border-l3));
+}
+
+@media (hover: hover) {
+  .sm-button-outline:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-button-toolbar {
+  background: var(--sm-alias-button-tool-bar-fill);
+}
+
+@media (hover: hover) {
+  .sm-button-toolbar:hover:not(:disabled) {
+    background: var(--sm-alias-button-tool-bar-hover);
+  }
+}
+
+.sm-button-icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+}

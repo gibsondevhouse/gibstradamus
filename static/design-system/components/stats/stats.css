@@ -1,0 +1,984 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-stats/src/client/stats.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Statistics table: turn totals, expandable step rows, time bars, tool accordion. */
+
+/* Full-height host: the table owns the viewport scroll and the composer
+   overlays its bottom edge, so the content reserves the published height. */
+.sm-stats {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  padding-bottom: calc(var(--sm-composer-height, 152px) + 8px);
+  overflow: hidden;
+  color: var(--sm-alias-label-primary);
+  font: var(--sm-font-xxs-12);
+}
+
+.sm-stats-scroll {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  /* No top padding: a sticky header sits at the scrollport top, and padding
+     here would leave a strip where rows scroll above it. */
+  padding: 0 20px 16px;
+  /* A boundary overscroll moves the whole scrollport, header included: the sticky
+     cell is positioned inside the painted content, so the rubber band carries it
+     and the damping eases it back. Refusing the bounce keeps the header on the
+     viewport edge, as Chat's transcript does. */
+  overscroll-behavior-y: none;
+}
+
+/* No top gap on any child: a margin above the table leaves a band above the
+   sticky header, so the header sits at the table's margin when the table has not
+   reached the top yet and snaps to the scrollport when it has. */
+
+.sm-stats-empty {
+  padding: 24px 0;
+  color: var(--sm-alias-label-secondary);
+}
+
+/* Table shared by the turn rows and their nested step rows. */
+.sm-stats-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font: var(--sm-font-xxs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scope | question | did | seven metrics | total time; fixed widths keep the
+   measurement columns visible instead of letting the did cell push them out. */
+.sm-stats-table col:nth-child(1) { width: 13%; }
+.sm-stats-table col:nth-child(2) { width: 15%; }
+.sm-stats-table col:nth-child(3) { width: 11%; }
+.sm-stats-table col:nth-child(4) { width: 8%; }
+.sm-stats-table col:nth-child(5) { width: 5.5%; }
+.sm-stats-table col:nth-child(6) { width: 6.5%; }
+.sm-stats-table col:nth-child(7) { width: 6%; }
+.sm-stats-table col:nth-child(8) { width: 6%; }
+.sm-stats-table col:nth-child(9) { width: 7.5%; }
+.sm-stats-table col:nth-child(10) { width: 6%; }
+.sm-stats-table col:nth-child(11) { width: 15.5%; }
+
+.sm-stats-th-left,
+.sm-stats-th {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+  background: var(--sm-alias-bg-layer-1);
+  background-clip: padding-box;
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxs-12);
+  font-weight: 500;
+  line-height: 1.25;
+  vertical-align: bottom;
+  white-space: normal;
+}
+
+.sm-stats-th-left {
+  text-align: left;
+}
+
+.sm-stats-th {
+  text-align: left;
+}
+
+/* Turn row: the whole row toggles its steps. */
+.sm-stats-turn-row {
+  cursor: pointer;
+}
+
+.sm-stats-turn-cell,
+.sm-stats-turn-metric,
+.sm-stats-turn-did,
+.sm-stats-prompt-cell-turn {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 6px 8px;
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+  border-bottom: 0.5px solid var(--sm-alias-border-l1);
+  white-space: nowrap;
+}
+
+.sm-stats-turn-cell {
+  overflow: hidden;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.sm-stats-turn-metric {
+  font-weight: 600;
+  text-align: left;
+}
+
+.sm-stats-turn-did {
+  white-space: nowrap;
+}
+
+.sm-stats-step-count {
+  color: var(--sm-alias-label-secondary);
+  font-weight: 400;
+}
+
+.sm-stats-toggle {
+  border-bottom: 0.5px dotted var(--sm-alias-border-l2);
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xxxs-11);
+  font-weight: 400;
+}
+
+/* The row label is a real button so the row toggles from the keyboard too. */
+.sm-stats-row-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.sm-stats-row-toggle:focus-visible {
+  outline: 1px solid var(--sm-alias-state-business-primary);
+  outline-offset: 2px;
+}
+
+/* Older-history control above the table: the keyboard fallback and load state. */
+/* Floats over the scrollport: a strip that appears and disappears would change
+   the height the reader pages through. It must not be sticky, because the header
+   row owns the sticky slot and would move whenever this shared it. */
+.sm-stats-older {
+  position: absolute;
+  top: 8px;
+  right: 20px;
+  left: 20px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sm-stats-older > * {
+  pointer-events: auto;
+}
+
+.sm-stats-older-status {
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xxs-12);
+}
+
+.sm-stats-turn-clock {
+  color: var(--sm-alias-label-tertiary);
+  font-weight: 400;
+}
+
+/* Step row: the left inset rule ties it to the turn above. */
+.sm-stats-step-row-clickable {
+  cursor: pointer;
+}
+
+.sm-stats-step-row-error {
+  background: color-mix(in srgb, var(--sm-alias-state-error-primary) 8%, transparent);
+}
+
+.sm-stats-step-cell {
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 8px 0 22px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l1);
+  box-shadow: inset 2px 0 0 var(--sm-alias-border-l1);
+  color: var(--sm-alias-label-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-stats-step-metric,
+.sm-stats-step-did,
+.sm-stats-prompt-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 8px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l1);
+  white-space: nowrap;
+}
+
+.sm-stats-step-metric {
+  text-align: left;
+}
+
+.sm-stats-compaction-row td,
+.sm-stats-event-row td {
+  border-bottom: 0.5px solid var(--sm-alias-border-l1);
+  background: var(--sm-alias-bg-layer-2);
+}
+
+.sm-stats-compaction-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 4px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 4px;
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xxxs-11);
+}
+
+/* Event/compaction scope: the tag and clock share a narrow first column. They
+   wrap instead of overflowing into the trigger/provider column when the table
+   is squeezed. */
+.sm-stats-row-tag-when {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.sm-stats-row-tag-when .sm-stats-compaction-tag {
+  max-width: 100%;
+  margin-right: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.sm-stats-row-tag-when .sm-stats-step-clock {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.sm-stats-event-row .sm-stats-step-cell,
+.sm-stats-compaction-row .sm-stats-step-cell {
+  height: auto;
+  min-height: 30px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  overflow: hidden;
+  white-space: normal;
+}
+
+.sm-stats-event-row .sm-stats-row-tag-when,
+.sm-stats-compaction-row .sm-stats-row-tag-when {
+  max-width: 100%;
+}
+
+.sm-stats-step-when {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  color: var(--sm-alias-label-secondary);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+.sm-stats-step-clock {
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-stats-step-gap {
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxxs-11);
+}
+
+/* Scope markers appended to the row label. */
+.sm-stats-state-running {
+  margin-left: 6px;
+  color: var(--sm-alias-chart-messages);
+  font-weight: 400;
+}
+
+.sm-stats-state-warn {
+  margin-left: 6px;
+  color: var(--sm-alias-state-warn-primary);
+  font-weight: 400;
+}
+
+.sm-stats-state-muted {
+  margin-left: 6px;
+  color: var(--sm-alias-label-secondary);
+  font-weight: 400;
+}
+
+.sm-stats-partial-hint {
+  color: var(--sm-alias-state-warn-primary);
+  font: var(--sm-font-xxxs-11);
+  font-weight: 400;
+}
+
+.sm-stats-detail-hint {
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxxs-11);
+  font-weight: 400;
+}
+
+/* User question: one clipped line, full text in the title. */
+.sm-stats-prompt-text {
+  display: inline-block;
+  max-width: 260px;
+  overflow: hidden;
+  color: var(--sm-alias-label-primary);
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+/* Did column: tool names, hints, and output sizes. */
+.sm-stats-prompt-clip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sm-stats-prompt-clip .sm-stats-prompt-text {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+}
+
+.sm-stats-trigger-pill {
+  flex: none;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 4px;
+  padding: 0 4px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 4px;
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xxxs-11);
+}
+
+/* Image-count pill: the trigger pill's material on an interactive button. */
+.sm-stats-image-pill {
+  margin-right: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sm-stats-prompt-text + .sm-stats-image-pill {
+  margin-left: 4px;
+}
+
+.sm-stats-image-pill[data-state='failed'] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+@media (hover: hover) {
+  .sm-stats-image-pill:hover {
+    background: var(--sm-alias-bg-layer-2);
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-stats-image-pill:focus-visible {
+  outline: 1px solid var(--sm-alias-state-business-primary);
+  outline-offset: 1px;
+}
+
+/* Prompt image preview inside the shared hover card: a small strip, or one large image. */
+.sm-stats-image-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 284px;
+}
+
+.sm-stats-image-thumb {
+  box-sizing: border-box;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 4px;
+  background: var(--sm-alias-bg-layer-2);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.sm-stats-image-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sm-stats-image-preview[data-single='true'] .sm-stats-image-thumb {
+  width: 100%;
+  height: 180px;
+}
+
+.sm-stats-image-preview[data-single='true'] .sm-stats-image-thumb img {
+  object-fit: contain;
+}
+
+.sm-stats-image-thumb:focus-visible {
+  outline: 1px solid var(--sm-alias-state-business-primary);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .sm-stats-image-thumb:hover {
+    border-color: var(--sm-alias-state-business-primary);
+  }
+}
+
+.sm-stats-image-thumb-status {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 76px;
+  min-height: 76px;
+  padding: 4px;
+  border: 0.5px dashed var(--sm-alias-border-l2);
+  border-radius: 4px;
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xxxs-11);
+  text-align: center;
+}
+
+.sm-stats-image-preview[data-single='true'] .sm-stats-image-thumb-status {
+  width: 100%;
+}
+
+.sm-stats-image-thumb-status[data-state='failed'] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-stats-image-thumb-status .sm-stats-chip {
+  margin-right: 0;
+}
+
+.sm-stats-answer-preview {
+  color: var(--sm-alias-label-tertiary);
+  font-weight: 400;
+}
+
+.sm-stats-did-clip {
+  display: inline-block;
+  max-width: 380px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.sm-stats-tool-name {
+  color: var(--stats-tool-color, var(--sm-alias-label-secondary));
+  font-weight: 500;
+}
+
+.sm-stats-did-hint {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-stats-did-sep {
+  margin: 0 4px;
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-stats-did-stat {
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-stats-added {
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-stats-removed {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-stats-count-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  margin: 0 3px;
+  padding: 0 5px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 2px;
+  background: var(--sm-alias-bg-layer-2);
+  color: var(--sm-alias-label-primary);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 14px;
+  vertical-align: bottom;
+}
+
+.sm-stats-fail-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 2px;
+  background: var(--sm-alias-state-error-primary);
+  color: var(--sm-alias-bg-base);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 14px;
+  vertical-align: bottom;
+}
+
+/* Turn did column: tool pills over the composition bar. */
+.sm-stats-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 380px;
+}
+
+.sm-stats-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 19px;
+  padding: 0 6px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 2px;
+  background: var(--sm-alias-bg-layer-2);
+  color: var(--sm-alias-label-primary);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.sm-stats-pill-muted {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-stats-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--stats-tool-color, var(--sm-alias-label-secondary));
+}
+
+.sm-stats-mix {
+  display: flex;
+  height: 4px;
+  max-width: 380px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: var(--sm-alias-bg-layer-2);
+  overflow: hidden;
+}
+
+.sm-stats-mix-segment {
+  display: block;
+  background: var(--stats-tool-color, var(--sm-alias-label-secondary));
+}
+
+/* Tool tone classes only set the shared custom property. */
+.sm-stats-tone0 {
+  --stats-tool-color: var(--sm-alias-chart-messages);
+}
+
+.sm-stats-tone1 {
+  --stats-tool-color: var(--sm-alias-state-success-primary);
+}
+
+.sm-stats-tone2 {
+  --stats-tool-color: var(--sm-alias-state-warn-primary);
+}
+
+.sm-stats-tone3 {
+  --stats-tool-color: var(--sm-alias-state-error-secondary);
+}
+
+.sm-stats-tone4 {
+  --stats-tool-color: var(--sm-alias-chart-tools);
+}
+
+.sm-stats-tone5 {
+  --stats-tool-color: var(--sm-alias-state-success-secondary);
+}
+
+.sm-stats-tone6 {
+  --stats-tool-color: var(--sm-alias-state-warn-label);
+}
+
+.sm-stats-tone7 {
+  --stats-tool-color: var(--sm-alias-label-caption);
+}
+
+/* Numeric columns: a fixed-width number with the context delta beside it. */
+.sm-stats-num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.sm-stats-num-delta {
+  display: inline-block;
+  margin-left: 4px;
+  font: var(--sm-font-xxxs-11);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.sm-stats-delta-up {
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-stats-delta-down {
+  color: var(--sm-alias-state-error-primary);
+}
+
+/* Time composition: turn bars are tall and outlined, step bars short and bare. */
+.sm-stats-time-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.sm-stats-bar-turn {
+  display: inline-block;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 40px;
+  height: 14px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 2px;
+  background: var(--sm-alias-bg-layer-2);
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.sm-stats-bar-step {
+  display: inline-block;
+  flex: 1;
+  min-width: 32px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--sm-alias-bg-layer-2);
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.sm-stats-bar-fill {
+  display: flex;
+  height: 100%;
+}
+
+.sm-stats-bar-segment {
+  display: block;
+  height: 100%;
+}
+
+.sm-stats-bar-ttft {
+  background: var(--sm-alias-chart-messages);
+  opacity: 0.5;
+}
+
+.sm-stats-bar-decode {
+  background: var(--sm-alias-chart-messages);
+}
+
+.sm-stats-bar-tool {
+  background: var(--sm-alias-state-warn-primary);
+}
+
+.sm-stats-bar-rest {
+  background: var(--sm-alias-label-caption);
+}
+
+.sm-stats-time-value {
+  min-width: 58px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.sm-stats-time-running {
+  min-width: 58px;
+  color: var(--sm-alias-chart-messages);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+/* Step-list controls of a long turn. */
+.sm-stats-more-cell {
+  padding: 2px 8px 8px;
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xxxs-11);
+  line-height: 1.9;
+  white-space: normal;
+}
+
+.sm-stats-more-text {
+  margin-right: 10px;
+}
+
+.sm-stats-chip,
+.sm-stats-chip-on {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 19px;
+  margin-right: 8px;
+  padding: 0 6px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 2px;
+  background: var(--sm-alias-bg-layer-2);
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.sm-stats-chip-on {
+  border-color: var(--sm-alias-state-business-primary);
+}
+
+.sm-stats-chip:focus-visible,
+.sm-stats-chip-on:focus-visible {
+  outline: 1px solid var(--sm-alias-state-business-primary);
+  outline-offset: 1px;
+}
+
+/* Tool detail accordion: one block per call. */
+.sm-stats-detail-cell {
+  padding: 6px 8px 12px 22px;
+  border-bottom: 0.5px solid var(--sm-alias-border-l1);
+  box-shadow: inset 2px 0 0 var(--sm-alias-border-l1);
+  font: var(--sm-font-xs-13);
+}
+
+.sm-stats-answer-section {
+  margin-bottom: 10px;
+}
+
+.sm-stats-answer-body {
+  overflow: auto;
+  max-height: 420px;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--sm-alias-bg-layer-2);
+  color: var(--sm-alias-label-primary);
+  word-break: break-word;
+}
+
+.sm-stats-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 8px;
+}
+
+.sm-stats-detail-title {
+  font: var(--sm-font-xs-strong-13);
+}
+
+.sm-stats-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.sm-stats-block {
+  margin-bottom: 10px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sm-stats-block-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  background: var(--sm-alias-bg-layer-2);
+  font: var(--sm-font-xxs-12);
+}
+
+.sm-stats-block-hint {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-stats-block-meta {
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxxs-11);
+  white-space: nowrap;
+}
+
+.sm-stats-block-sub {
+  padding: 4px 8px 0;
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxxs-11);
+}
+
+.sm-stats-block-empty {
+  display: block;
+  padding: 6px 8px;
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xxxs-11);
+}
+
+.sm-stats-copy {
+  height: 18px;
+  margin-left: auto;
+  padding: 0 8px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  cursor: pointer;
+  font: var(--sm-font-xxxs-11);
+}
+
+@media (hover: hover) {
+  .sm-stats-copy:hover {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-stats-copy:focus-visible {
+  outline: 1px solid var(--sm-alias-state-business-primary);
+  outline-offset: 1px;
+}
+
+/* Body text: monospaced, indentation preserved, capped height with scoped scroll. */
+.sm-stats-code {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 6px 8px;
+  max-height: 320px;
+  overflow: auto;
+  /* The code block scrolls on the detail cell's elevated surface: rebind the
+     scrollbar pair so the dark palette draws the l2 thumb, not the l1 one. */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  font: 12px/18px var(--sm-font-family-code);
+  tab-size: 2;
+  white-space: pre;
+}
+
+.sm-stats-code-wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sm-stats-code-line,
+.sm-stats-diff-add,
+.sm-stats-diff-del {
+  display: block;
+  white-space: pre;
+}
+
+.sm-stats-code-wrap .sm-stats-code-line,
+.sm-stats-code-wrap .sm-stats-diff-add,
+.sm-stats-code-wrap .sm-stats-diff-del {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sm-stats-diff-add {
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-stats-diff-del {
+  color: var(--sm-alias-state-error-primary);
+}
+
+/* Footer controls: the passive table summary plus expand/collapse everything. */
+.sm-stats-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 20px 0;
+  padding: 8px 0;
+  border-top: 0.5px solid var(--sm-alias-border-l1);
+  font: var(--sm-font-xxs-12);
+  flex-wrap: wrap;
+}
+
+.sm-stats-controls {
+  margin-left: auto;
+  min-width: 0;
+  justify-content: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  row-gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sm-stats-control-label {
+  color: var(--sm-alias-label-secondary);
+  white-space: nowrap;
+}
+
+.sm-stats-context-mode {
+  flex: none;
+}
+
+.sm-stats-totals-row td {
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+  background: var(--sm-alias-bg-layer-1);
+  font-weight: 600;
+}
+
+.sm-stats-totals-label {
+  color: var(--sm-alias-label-primary);
+  font-weight: 600;
+}
+
+.sm-stats-totals-meta {
+  color: var(--sm-alias-label-secondary);
+  font-weight: 400;
+}
+
+.sm-stats-button {
+  padding: 4px 10px;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: 6px;
+  background: var(--sm-alias-bg-layer-2);
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+@media (hover: hover) {
+  .sm-stats-button:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-stats-button:focus-visible {
+  outline: 1px solid var(--sm-alias-state-business-primary);
+  outline-offset: 1px;
+}
+
+.sm-stats-button-off {
+  padding: 4px 10px;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  cursor: default;
+  font-size: 12px;
+}

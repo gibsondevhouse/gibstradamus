@@ -1,0 +1,58 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-subagent/src/client/SubagentDefaultModelField.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-subagent-subagent-default-model-field-anchor {
+  align-self: center;
+  flex: none;
+  min-width: 0;
+  max-width: 60%;
+}
+
+.sm-settings-subagent-subagent-default-model-field-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  height: 34px;
+  padding: 0 12px;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-md);
+  background-color: var(--sm-alias-bg-layer-3);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+}
+
+.sm-settings-subagent-subagent-default-model-field-select:focus-visible {
+  outline: none;
+  border-color: var(--sm-alias-state-business-primary);
+}
+
+.sm-settings-subagent-subagent-default-model-field-select:disabled {
+  color: var(--sm-alias-label-tertiary);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .sm-settings-subagent-subagent-default-model-field-select:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-settings-subagent-subagent-default-model-field-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-settings-subagent-subagent-default-model-field-chevron {
+  flex: none;
+}
+
+.sm-settings-subagent-subagent-default-model-field-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

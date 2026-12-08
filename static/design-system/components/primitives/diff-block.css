@@ -1,0 +1,83 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/DiffBlock.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-diff-block {
+  overflow: hidden;
+}
+
+.sm-diff-block-body {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr);
+  padding: 6px 0 20px;
+  font: var(--sm-font-markdown-code-block);
+  overflow-x: auto;
+}
+
+.sm-diff-block-line {
+  box-sizing: border-box;
+  min-height: 1lh;
+  padding: 0 22px;
+  white-space: pre;
+}
+
+.sm-diff-block[data-code-wrap='true'] .sm-diff-block-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sm-diff-block[data-code-wrap='true'] .sm-diff-block-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sm-diff-block-path {
+  color: var(--sm-alias-label-secondary);
+  font-weight: 500;
+}
+
+.sm-diff-block-gap {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-diff-block-del::before {
+  content: '- ';
+}
+
+.sm-diff-block-del {
+  color: var(--sm-alias-state-error-primary);
+  background: var(--sm-alias-code-diff-deleted);
+  box-shadow: inset 3px 0 0 var(--sm-alias-state-error-primary);
+}
+
+.sm-diff-block-add::before {
+  content: '+ ';
+}
+
+.sm-diff-block-add {
+  color: var(--sm-alias-state-success-primary);
+  background: var(--sm-alias-code-diff-added);
+  box-shadow: inset 3px 0 0 var(--sm-alias-state-success-primary);
+}
+
+.sm-diff-block-context {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-diff-block-context::before {
+  content: '  ';
+}
+
+.sm-diff-block-expand {
+  display: block;
+  width: 100%;
+  padding: 0 22px;
+  border: none;
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .sm-diff-block-expand:hover {
+    color: var(--sm-alias-label-secondary);
+  }
+}

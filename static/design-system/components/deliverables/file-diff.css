@@ -1,0 +1,31 @@
+/* Ported from deepseek-harness/packages/client/ui-deliverables/src/client/FileDiff.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/** Shared comparison layout, header, states, and numbered diff lines for previews and review tabs. */
+.sm-deliverables-file-diff { --diff-empty-fill: color-mix(in srgb, var(--sm-alias-interactive-bg-hover) 50%, transparent); display: flex; flex-direction: column; box-sizing: border-box; width: 100%; min-height: 0; color: var(--sm-alias-label-primary); }
+.sm-deliverables-file-diff-header { display: flex; flex: 0 0 auto; gap: 6px; align-items: center; box-sizing: border-box; height: 38px; padding: 0 6px 0 8px; border-bottom: 0.5px solid var(--sm-alias-border-l3); }
+.sm-deliverables-file-diff-status { display: flex; gap: 12px; align-items: center; margin: 0; padding: 16px; font-size: 13px; color: var(--sm-alias-label-secondary); }
+.sm-deliverables-file-diff-body { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: auto; padding: 8px 0 16px; font: var(--sm-font-markdown-code-block); }
+.sm-deliverables-file-diff-columns { display: grid; flex: 1 1 auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 0; }
+/* One intrinsic-width track keeps every hunk and row painted across the scrollable content. */
+.sm-deliverables-file-diff-column, .sm-deliverables-file-diff-body[data-review-view='unified']:not([data-review-wrap]) { display: grid; grid-template-columns: minmax(max-content, 100%); align-content: start; }
+.sm-deliverables-file-diff-column { min-width: 0; overflow-x: scroll; overscroll-behavior: none; }
+.sm-deliverables-file-diff-column + .sm-deliverables-file-diff-column { border-left: 0.5px solid var(--sm-alias-border-l3); }
+.sm-deliverables-file-diff-side-line { display: grid; grid-template-columns: 3.5em max-content; box-sizing: border-box; min-width: 100%; width: max-content; min-height: 22px; line-height: 22px; white-space: pre; }
+.sm-deliverables-file-diff-note { margin: 0; padding: 4px 16px 8px; font: var(--sm-font-xs-13); color: var(--sm-alias-label-tertiary); }
+.sm-deliverables-file-diff-hunk { margin-bottom: 8px; }
+.sm-deliverables-file-diff-hunk-header { padding: 4px 16px; color: var(--sm-alias-label-tertiary); white-space: pre; }
+.sm-deliverables-file-diff-line { display: grid; grid-template-columns: 3.5em 3.5em 1.2em minmax(0, 1fr); box-sizing: border-box; min-height: 22px; line-height: 22px; white-space: pre; }
+.sm-deliverables-file-diff-split-line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 22px; line-height: 22px; white-space: pre; }
+.sm-deliverables-file-diff-cell { display: grid; grid-template-columns: 3.5em minmax(0, 1fr); box-sizing: border-box; min-width: 0; }
+.sm-deliverables-file-diff-cell + .sm-deliverables-file-diff-cell { border-left: 0.5px solid var(--sm-alias-border-l3); }
+.sm-deliverables-file-diff-number { padding-right: 8px; color: var(--sm-alias-label-tertiary); text-align: right; user-select: none; }
+.sm-deliverables-file-diff-sign { text-align: center; user-select: none; }
+.sm-deliverables-file-diff-text { padding-right: 16px; }
+.sm-deliverables-file-diff-body[data-review-wrap] .sm-deliverables-file-diff-line, .sm-deliverables-file-diff-body[data-review-wrap] .sm-deliverables-file-diff-split-line { white-space: pre-wrap; }
+.sm-deliverables-file-diff-body[data-review-wrap] .sm-deliverables-file-diff-text { overflow-wrap: anywhere; }
+.sm-deliverables-file-diff-add { --diff-gutter-fill: var(--sm-alias-file-diff-added-gutter); --diff-marker: var(--sm-alias-file-diff-added-marker); background: var(--sm-alias-file-diff-added-bg); }
+.sm-deliverables-file-diff-del { --diff-gutter-fill: var(--sm-alias-file-diff-deleted-gutter); --diff-marker: var(--sm-alias-file-diff-deleted-marker); background: var(--sm-alias-file-diff-deleted-bg); }
+.sm-deliverables-file-diff-add .sm-deliverables-file-diff-number, .sm-deliverables-file-diff-del .sm-deliverables-file-diff-number { background: var(--diff-gutter-fill); color: var(--diff-marker); }
+.sm-deliverables-file-diff-add .sm-deliverables-file-diff-number:first-child, .sm-deliverables-file-diff-del .sm-deliverables-file-diff-number:first-child { box-shadow: inset 3px 0 0 var(--diff-marker); }
+.sm-deliverables-file-diff-add .sm-deliverables-file-diff-sign, .sm-deliverables-file-diff-del .sm-deliverables-file-diff-sign { color: var(--diff-marker); }
+.sm-deliverables-file-diff-context .sm-deliverables-file-diff-text { color: var(--sm-alias-label-secondary); }
+.sm-deliverables-file-diff-empty { background: var(--diff-empty-fill); }

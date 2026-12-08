@@ -1,0 +1,8 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/AnimatedRows.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-animated-rows-exits {
+  position: absolute;
+  inset: 0;
+  contain: strict;
+  overflow: clip;
+  pointer-events: none;
+}

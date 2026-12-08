@@ -1,0 +1,13 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-subagent/src/client/SubagentCard.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-subagent-subagent-card-section {
+  min-width: 0;
+  padding: 16px 0;
+}
+
+.sm-settings-subagent-subagent-card-heading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--sm-alias-label-primary);
+}

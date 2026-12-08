@@ -1,0 +1,46 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/ReadBlock.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-read-block-line {
+  display: flex;
+  min-height: 1lh;
+  white-space: pre;
+}
+
+.sm-read-block-gutter {
+  flex: none;
+  width: var(--sm-read-gutter);
+  margin-right: 12px;
+  text-align: right;
+  color: var(--sm-alias-label-tertiary);
+  user-select: none;
+}
+
+.sm-read-block-content {
+  min-width: 0;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-read-block[data-code-wrap='true'] .sm-read-block-line {
+  white-space: pre-wrap;
+}
+
+.sm-read-block[data-code-wrap='true'] .sm-read-block-content {
+  overflow-wrap: anywhere;
+}
+
+.sm-read-block-expand {
+  display: block;
+  width: 100%;
+  padding: 0 0 0 calc(var(--sm-read-gutter) + 12px);
+  border: none;
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .sm-read-block-expand:hover {
+    color: var(--sm-alias-label-secondary);
+  }
+}

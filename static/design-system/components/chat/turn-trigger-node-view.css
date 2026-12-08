@@ -1,0 +1,52 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/chat/TurnTriggerNodeView.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-chat-turn-trigger-node-view {
+  min-width: 0;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: var(--sm-radius-xl);
+  background: var(--sm-alias-turn-trigger-bg, var(--sm-alias-markdown-code-block));
+  transition: background-color 100ms ease;
+}
+@media (hover: hover) {
+  .sm-chat-turn-trigger-node-view:hover { background: var(--sm-alias-turn-trigger-bg-hover, var(--sm-alias-interactive-bg-hover)); }
+}
+.sm-chat-turn-trigger-node-view-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--sm-alias-label-tertiary);
+  transition: color 100ms ease;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .sm-chat-turn-trigger-node-view-header:hover { color: var(--sm-alias-label-secondary); }
+}
+.sm-chat-turn-trigger-node-view-icon { display: inline-flex; flex: none; color: inherit; }
+.sm-chat-turn-trigger-node-view-continuation {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 0;
+  color: var(--sm-alias-label-tertiary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(20px + var(--sm-content-font-delta-secondary, 0px));
+  overflow-wrap: anywhere;
+}
+.sm-chat-turn-trigger-node-view-title { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--sm-content-font-size, 14px); }
+.sm-chat-turn-trigger-node-view-time { flex: none; margin-left: auto; color: inherit; font: var(--sm-font-xxs-12); }
+.sm-chat-turn-trigger-node-view-chevron, .sm-chat-turn-trigger-node-view-open-chevron { flex: none; color: inherit; }
+.sm-chat-turn-trigger-node-view-open-chevron { transform: rotate(180deg); }
+.sm-chat-turn-trigger-node-view-body { padding: 0 16px 12px 40px; }
+.sm-chat-turn-trigger-node-view-explanation { margin: 8px 0; color: var(--sm-alias-label-secondary); font: var(--sm-font-xxs-12); }
+.sm-chat-turn-trigger-node-view-content { max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: var(--sm-font-xxs-12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-chat-turn-trigger-node-view, .sm-chat-turn-trigger-node-view-header { transition: none; }
+}

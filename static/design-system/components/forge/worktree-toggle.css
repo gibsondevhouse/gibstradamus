@@ -1,0 +1,255 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/WorktreeToggle.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Worktree option at the right of the New Session row: the compact 28px chip
+   geometry and secondary ink of the composer mode controls. */
+.sm-forge-worktree-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sm-forge-worktree-toggle-toggle,
+.sm-forge-worktree-toggle-base,
+.sm-forge-worktree-toggle-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-forge-worktree-toggle-toggle:hover:not([data-disabled]),
+  .sm-forge-worktree-toggle-base:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-forge-worktree-toggle-toggle[data-disabled] {
+  color: var(--sm-alias-label-dimmed);
+  cursor: default;
+}
+
+.sm-forge-worktree-toggle-base {
+  gap: 4px;
+  max-width: 200px;
+  padding-right: 4px;
+}
+
+/* A chosen name leads; the base after it gives way first. */
+.sm-forge-worktree-toggle-named {
+  max-width: 280px;
+}
+
+.sm-forge-worktree-toggle-name-label {
+  flex: 0 1 auto;
+  min-width: 4em;
+  overflow: hidden;
+  color: var(--sm-alias-label-primary);
+  text-overflow: ellipsis;
+}
+
+.sm-forge-worktree-toggle-from-label {
+  flex: 0 100 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  text-overflow: ellipsis;
+}
+
+.sm-forge-worktree-toggle-current {
+  box-sizing: content-box;
+  max-width: 200px;
+  font-family: inherit;
+}
+
+.sm-forge-worktree-toggle-current svg {
+  flex: none;
+}
+
+.sm-forge-worktree-toggle-base:focus-visible,
+.sm-forge-worktree-toggle-current:focus-visible,
+.sm-forge-worktree-toggle-toggle:has(.sm-forge-worktree-toggle-checkbox:focus-visible) {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.sm-forge-worktree-toggle-base:disabled {
+  cursor: progress;
+}
+
+.sm-forge-worktree-toggle-checkbox {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--sm-alias-button-primary-fill);
+  cursor: inherit;
+}
+
+.sm-forge-worktree-toggle-checkbox:focus-visible {
+  outline: none;
+}
+
+.sm-forge-worktree-toggle-base-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-forge-worktree-toggle-chevron {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+  transition: transform 120ms ease;
+}
+
+.sm-forge-worktree-toggle-chevron-open {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-forge-worktree-toggle-chevron {
+    transition: none;
+  }
+}
+
+/* The base menu: the changes view's BaseMenu rows and labels, and the label of the footer row that names the branch. */
+.sm-forge-worktree-toggle-anchor {
+  flex: none;
+  min-width: 0;
+}
+
+.sm-forge-worktree-toggle-menu {
+  width: min(360px, calc(100vw - 24px));
+}
+
+.sm-forge-worktree-toggle-menu-root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  color: var(--sm-alias-label-primary);
+  font-size: 12px;
+}
+
+.sm-forge-worktree-toggle-rows {
+  max-height: 300px;
+  overflow: auto;
+  padding: 0 0 2px;
+}
+
+.sm-forge-worktree-toggle-group-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px 4px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.sm-forge-worktree-toggle-group-name {
+  flex: none;
+}
+
+.sm-forge-worktree-toggle-group-repository {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  font-family: var(--sm-font-family-code);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-worktree-toggle-option {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sm-forge-worktree-toggle-option-name {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--sm-font-family-code);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-worktree-toggle-remote-prefix {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-forge-worktree-toggle-tag {
+  flex: none;
+  padding: 0 5px;
+  border-radius: var(--sm-radius-xs);
+  background: var(--sm-alias-interactive-bg-hover);
+  color: var(--sm-alias-label-secondary);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.sm-forge-worktree-toggle-check {
+  flex: none;
+  margin-left: auto;
+  color: var(--sm-alias-state-business-primary);
+}
+
+.sm-forge-worktree-toggle-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-forge-worktree-toggle-footer-label {
+  flex: none;
+}
+
+.sm-forge-worktree-toggle-footer-value {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-worktree-toggle-footer-name {
+  font-family: var(--sm-font-family-code);
+}
+
+@media (max-width: 600px) {
+  .sm-forge-worktree-toggle {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
+
+  .sm-forge-worktree-toggle-base,
+  .sm-forge-worktree-toggle-named,
+  .sm-forge-worktree-toggle-current {
+    max-width: 120px;
+  }
+
+  .sm-forge-worktree-toggle-from-label {
+    display: none;
+  }
+}

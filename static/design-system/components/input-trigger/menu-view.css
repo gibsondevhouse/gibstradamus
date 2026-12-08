@@ -1,0 +1,292 @@
+/* Ported from deepseek-harness/packages/client/ui-input-trigger/src/client/MenuView.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-input-trigger-menu-view-menu {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  /* The overlay anchor is exactly the composer card's width; both insets pin
+     the menu edge to edge with border and padding kept inside. */
+  left: 0;
+  right: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  /* Fits the built-in rows without scrolling and still clamps at runtime to
+   * the space above the composer (inline max-height set in MenuView.tsx). */
+  max-height: 400px;
+  overflow: hidden;
+  /* Elevated surface: the scrollbar thumb takes the l2 elevation tokens
+     (see ui-theme styles/scrollbar.css for the rebinding contract). */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  /* A 6px draggable rail carries a quiet 2px thumb, inset from the card's
+     rounded ends. ui-theme's global scrollbar sheet renders these values. */
+  --sm-scrollbar-width: 6px;
+  --sm-scrollbar-thumb-border: 2px;
+  --sm-scrollbar-track-margin: 12px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  --sm-elevation-stroke-color: var(--sm-alias-border-l1);
+  box-shadow: var(--sm-elevation-prominent);
+}
+
+/* The hint covers content, not the scrollbar rail, and disappears once the
+   viewport reaches the final row. */
+.sm-input-trigger-menu-view-menu[data-overflow-below]::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  bottom: 4px;
+  left: 4px;
+  height: 16px;
+  background: linear-gradient(to bottom, transparent, var(--sm-specific-menu));
+  pointer-events: none;
+}
+
+.sm-input-trigger-menu-view-viewport {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sm-input-trigger-menu-view-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--sm-radius-md);
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-label-primary);
+  text-align: left;
+}
+
+/* One shared highlight: pointer motion parks it here through the hover event,
+   so there is no separate :hover tint competing with the keyboard's. */
+.sm-input-trigger-menu-view-item.sm-input-trigger-menu-view-active {
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+.sm-input-trigger-menu-view-section-title {
+  flex: none;
+  min-height: 23px;
+  padding: 5px 8px 2px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.sm-input-trigger-menu-view-section-title:not(:first-child) {
+  margin-top: 3px;
+}
+
+.sm-input-trigger-menu-view-item-icon {
+  display: inline-flex;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+  color: var(--sm-alias-menu-icon);
+}
+
+.sm-input-trigger-menu-view-item-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sm-input-trigger-menu-view-item-name {
+  flex: none;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The command name beside a localized title, in the description's ink so
+   the row reads title first. */
+.sm-input-trigger-menu-view-item-alias {
+  flex: none;
+  max-width: 20%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* Right-aligned so every description ends at the same edge and the titles
+   read as one left column. */
+.sm-input-trigger-menu-view-item-description {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* Trailing seat on drillable rows (directories): the Tab keycap hint plus the
+   drill chevron, revealed while the row holds the shared highlight. */
+.sm-input-trigger-menu-view-trailing {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+}
+
+/* Hint naming the keyboard twin of the chevron — a caption line plus a Tab
+   keycap: Tab drills the highlighted row. Hidden at rest so idle rows stay
+   quiet. */
+.sm-input-trigger-menu-view-drill-hint-text {
+  display: none;
+  color: var(--sm-alias-label-caption);
+  font-size: 10px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.sm-input-trigger-menu-view-drill-hint {
+  display: none;
+  padding: 0 4px;
+  border-radius: var(--sm-radius-xs);
+  background: var(--sm-alias-interactive-bg-hover);
+  color: var(--sm-alias-label-caption);
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.sm-input-trigger-menu-view-item.sm-input-trigger-menu-view-active .sm-input-trigger-menu-view-drill-hint-text,
+.sm-input-trigger-menu-view-item.sm-input-trigger-menu-view-active .sm-input-trigger-menu-view-drill-hint {
+  display: inline-flex;
+}
+
+/* Descent affordance: a quiet chevron that brightens on its own hover,
+   separate from the row pick. */
+.sm-input-trigger-menu-view-drill {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--sm-radius-xs);
+  color: var(--sm-alias-menu-icon);
+}
+
+@media (hover: hover) {
+  .sm-input-trigger-menu-view-drill:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+/* Heading row above a source group: non-interactive small grey text,
+ * padding aligned with items (mirrors ui-primitives Menu .label). */
+.sm-input-trigger-menu-view-group-title {
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* Pending-source skeleton rows: item cell metrics around a breathing bar
+   (deepsuite Skeleton text variant: 2s color pulse; here the single
+   bg-skeleton token pulses through opacity instead of a second color). */
+.sm-input-trigger-menu-view-skeleton-row {
+  display: flex;
+  align-items: center;
+  /* border-box keeps the skeleton row aligned with the compact item buttons. */
+  box-sizing: border-box;
+  min-height: 34px;
+  padding: 6px 8px;
+}
+
+.sm-input-trigger-menu-view-skeleton-bar {
+  height: 18px;
+  border-radius: var(--sm-radius-xs);
+  background: var(--sm-alias-bg-skeleton);
+  animation: sm-input-trigger-menu-view-menu-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+}
+
+@keyframes sm-input-trigger-menu-view-menu-skeleton {
+  0% { opacity: 1; }
+  40% { opacity: 0.6; }
+  80%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-input-trigger-menu-view-skeleton-bar {
+    animation: none;
+  }
+}
+
+/* Breadcrumb header of a drilled source: pinned outside .viewport so the
+   descent stays reversible while the candidate list scrolls under it. The
+   compact shell and crumb padding align its text with item content. */
+.sm-input-trigger-menu-view-crumbs {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px 3px 5px;
+  margin-bottom: 2px;
+  /* l1, not border-inverted (the menu frame's dark-only stroke): the divider
+     needs to survive light mode too; in dark both resolve to white/0.06. */
+  border-bottom: 0.5px solid var(--sm-alias-border-l1);
+}
+/* Crumbs sit outside the listbox and take no keyboard highlight, so unlike
+   .item they carry their own :hover tint with nothing to compete with. */
+.sm-input-trigger-menu-view-crumb {
+  flex: 0 1 auto;
+  max-width: 40%;
+  overflow: hidden;
+  padding: 2px 5px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .sm-input-trigger-menu-view-crumb:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-primary);
+  }
+}
+/* The step the list is already showing reads as a label, not an action. */
+.sm-input-trigger-menu-view-crumb-current {
+  background: transparent;
+  color: var(--sm-alias-label-primary);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .sm-input-trigger-menu-view-crumb-current:hover {
+    background: transparent;
+    color: var(--sm-alias-label-primary);
+    cursor: default;
+  }
+}
+.sm-input-trigger-menu-view-crumb-separator {
+  flex: none;
+  display: inline-flex;
+  color: var(--sm-alias-menu-icon);
+}

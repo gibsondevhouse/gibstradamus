@@ -1,0 +1,182 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-read-aloud/src/client/ReadAloud.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The control sits in the assistant action row beside slot-injected siblings,
+   so its box and glyph follow the same content font-size axis as theirs
+   (ui-chat MessageIconActions, ui-message-feedback). */
+.sm-read-aloud-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: calc(28px + var(--sm-content-font-delta, 0px));
+  height: calc(28px + var(--sm-content-font-delta, 0px));
+  padding: 6px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+}
+
+.sm-read-aloud-action svg {
+  flex: none;
+  width: calc(16px + var(--sm-content-font-delta, 0px));
+  height: calc(16px + var(--sm-content-font-delta, 0px));
+}
+
+@media (hover: hover) {
+  .sm-read-aloud-action:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-read-aloud-action:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* The waveform keeps the business color with and without hover, so a reading
+   in progress is recognizable anywhere in the transcript. */
+.sm-read-aloud-action[data-read-aloud='playing'] {
+  color: var(--sm-alias-state-business-primary);
+}
+
+.sm-read-aloud-loading,
+.sm-read-aloud-playing {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.sm-read-aloud-loading {
+  gap: 2px;
+}
+
+.sm-read-aloud-loading i {
+  width: 2px;
+  height: 5px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.3;
+  animation: sm-read-aloud-loading 1s ease-in-out infinite;
+}
+
+.sm-read-aloud-loading i:nth-child(2) { animation-delay: 0.15s; }
+.sm-read-aloud-loading i:nth-child(3) { animation-delay: 0.3s; }
+.sm-read-aloud-loading i:nth-child(4) { animation-delay: 0.45s; }
+
+.sm-read-aloud-playing {
+  gap: 1.5px;
+}
+
+.sm-read-aloud-playing i {
+  width: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  animation: sm-read-aloud-wave 0.9s ease-in-out infinite;
+}
+
+.sm-read-aloud-playing i:nth-child(1),
+.sm-read-aloud-playing i:nth-child(5) { height: 5px; }
+
+.sm-read-aloud-playing i:nth-child(2),
+.sm-read-aloud-playing i:nth-child(4) { height: 9px; }
+
+.sm-read-aloud-playing i:nth-child(3) { height: 14px; }
+
+.sm-read-aloud-playing i:nth-child(2) { animation-delay: -0.72s; }
+.sm-read-aloud-playing i:nth-child(3) { animation-delay: -0.54s; }
+.sm-read-aloud-playing i:nth-child(4) { animation-delay: -0.36s; }
+.sm-read-aloud-playing i:nth-child(5) { animation-delay: -0.18s; }
+
+@keyframes sm-read-aloud-loading {
+  0%, 60%, 100% { opacity: 0.3; }
+  30% { opacity: 1; }
+}
+
+@keyframes sm-read-aloud-wave {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-read-aloud-loading i,
+  .sm-read-aloud-playing i {
+    animation: none;
+  }
+
+  .sm-read-aloud-loading i {
+    opacity: 0.6;
+  }
+}
+
+/* Bundle detail: availability, the voice preference, cost, and the guide link. */
+.sm-read-aloud-settings {
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.sm-read-aloud-settings p {
+  margin: 0;
+}
+
+.sm-read-aloud-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--sm-alias-label-secondary);
+}
+
+/* The voice row follows the preference rows of the voice-input details: a 100px label column, then the field. */
+.sm-read-aloud-voice {
+  display: grid;
+  grid-template-columns: 100px minmax(120px, 280px) auto;
+  align-items: center;
+  justify-content: start;
+  gap: 12px;
+}
+
+.sm-read-aloud-voice select {
+  min-width: 0;
+  border: 0.5px solid var(--sm-alias-border-l1);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.sm-read-aloud-voice select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.sm-read-aloud-voice-error {
+  grid-column: 2 / -1;
+  color: var(--sm-alias-state-error-primary);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.sm-read-aloud-billing {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-read-aloud-link {
+  justify-self: start;
+  color: var(--sm-alias-link);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .sm-read-aloud-link:hover {
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,202 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/ReviewControls.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Review controls of the changes toolbar. The segmented radio group of the lens and the thread list's filter draws the
+   track and raised indicator of the shared segmented control at the toolbar's 28px control height and 12px text, with
+   each segment's count after its label. */
+.sm-forge-review-controls-segmented {
+  box-sizing: border-box;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  padding: 2px;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+.sm-forge-review-controls-segment {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sm-forge-review-controls-segment[aria-checked='true'] {
+  background: var(--sm-alias-bg-layer-1);
+  box-shadow: var(--sm-elevation-soft);
+  color: var(--sm-alias-label-primary);
+}
+
+@media (hover: hover) {
+  .sm-forge-review-controls-segment:hover:not(:disabled) {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-forge-review-controls-segment:disabled {
+  color: var(--sm-alias-label-tertiary);
+  cursor: default;
+}
+
+.sm-forge-review-controls-segment:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+/* Segments as wide as their labels, sharing what remains equally. */
+.sm-forge-review-controls-segmented[data-sizing='content'] {
+  display: flex;
+}
+
+.sm-forge-review-controls-segmented[data-sizing='content'] > .sm-forge-review-controls-segment {
+  flex: 1 1 auto;
+}
+
+/* The lens above the file tree with hidden copies that measure the width each form needs. */
+.sm-forge-review-controls-lens-fit {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.sm-forge-review-controls-measures {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sm-forge-review-controls-measures > div,
+.sm-forge-review-controls-measures .sm-forge-review-controls-segmented {
+  width: max-content;
+}
+
+/* A count left out of view stays in the segment's accessible name. */
+.sm-forge-review-controls-hidden-count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sm-forge-review-controls-segment-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-forge-review-controls-count {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-forge-review-controls-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 120px;
+}
+
+.sm-forge-review-controls-trigger {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 6px 0 8px;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sm-forge-review-controls-trigger[aria-expanded='true'] {
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+@media (hover: hover) {
+  .sm-forge-review-controls-trigger:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-forge-review-controls-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 4px;
+  color: var(--sm-alias-label-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sm-forge-review-controls-switch-label {
+  user-select: none;
+}
+
+.sm-forge-review-controls-progress {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+  color: var(--sm-alias-label-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-forge-review-controls-progress-form {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* A narrow toolbar shows this form in place of the label. */
+.sm-forge-review-controls-progress-form[data-forge-progress='compact'] {
+  display: none;
+}
+
+/* The ring starts at twelve o’clock and fills clockwise with the viewed share. */
+.sm-forge-review-controls-ring {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  transform: rotate(-90deg);
+}
+
+.sm-forge-review-controls-ring-track,
+.sm-forge-review-controls-ring-fill {
+  fill: none;
+  stroke-width: 2px;
+}
+
+.sm-forge-review-controls-ring-track {
+  stroke: var(--sm-alias-border-l3);
+}
+
+.sm-forge-review-controls-ring-fill {
+  stroke: var(--sm-alias-state-success-primary);
+}

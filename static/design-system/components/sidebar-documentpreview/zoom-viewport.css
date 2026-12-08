@@ -1,0 +1,31 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-documentpreview/src/client/zoom/ZoomViewport.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-sidebar-documentpreview-zoom-viewport-frame {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sm-sidebar-documentpreview-zoom-viewport-scrollport {
+  height: 100%;
+  overflow: auto;
+}
+
+.sm-sidebar-documentpreview-zoom-viewport-surface {
+  max-width: none;
+}
+
+.sm-sidebar-documentpreview-zoom-viewport-reveal-zone {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--document-zoom-reveal-height);
+  pointer-events: none;
+}
+
+.sm-sidebar-documentpreview-zoom-viewport-frame[data-document-zoom-mode="fit-width"] .sm-sidebar-documentpreview-zoom-viewport-surface {
+  width: min(var(--document-zoom-width), 100%);
+}
+
+.sm-sidebar-documentpreview-zoom-viewport-frame[data-document-zoom-mode="fixed"] .sm-sidebar-documentpreview-zoom-viewport-surface {
+  width: calc(var(--document-zoom-width) * var(--document-zoom));
+}

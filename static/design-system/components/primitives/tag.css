@@ -1,0 +1,58 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/Tag.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Capsule geometry is fixed: a tag reads as one size everywhere, and only its
+ * palette varies. Tone colors ride background/border/color so a render site can
+ * still position the tag with its own class without touching the palette. */
+.sm-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  corner-shape: round;
+  padding: 1px 8px;
+  font-size: 11px;
+  line-height: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sm-tag[data-tone='outline'] {
+  border: 0.5px solid var(--sm-alias-border-l4);
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-tag[data-tone='solid'] {
+  background: var(--sm-alias-label-primary);
+  color: var(--sm-alias-bg-layer-3);
+}
+
+.sm-tag[data-tone='neutral'] {
+  background: var(--sm-alias-bg-module-platform);
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-tag[data-tone='quiet'] {
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* Status tones tint their own color for the fill, so a palette change moves
+ * fill and text together and neither needs a second token. The tint is 10%,
+ * except `warning`, which keeps the 12% the plugin inventory's conditional
+ * tag shipped with — matching it is what makes this a pure consolidation. */
+.sm-tag[data-tone='success'] {
+  background: color-mix(in srgb, var(--sm-alias-state-success-primary) 10%, transparent);
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-tag[data-tone='info'] {
+  background: color-mix(in srgb, var(--sm-alias-state-business-primary) 10%, transparent);
+  color: var(--sm-alias-state-business-primary);
+}
+
+.sm-tag[data-tone='warning'] {
+  background: color-mix(in srgb, var(--sm-alias-state-warn-primary) 12%, transparent);
+  color: var(--sm-alias-state-warn-primary);
+}
+
+.sm-tag[data-tone='danger'] {
+  background: color-mix(in srgb, var(--sm-alias-state-error-primary) 10%, transparent);
+  color: var(--sm-alias-state-error-primary);
+}

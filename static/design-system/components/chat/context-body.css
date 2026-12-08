@@ -1,0 +1,171 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/chat/ContextBody.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Expanded context bodies: one code-block surface shared by every form, so the
+   disclosure keeps the Figma 10:2482 geometry whichever form renders inside. */
+
+.sm-chat-context-body-text {
+  margin: 0;
+  color: var(--sm-alias-label-secondary);
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Source fields beneath the text: dimmer than the content they describe. */
+.sm-chat-context-body-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-chat-context-body-field {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sm-chat-context-body-field-key {
+  flex: none;
+  min-width: 96px;
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-chat-context-body-field-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--sm-alias-label-tertiary);
+  overflow-wrap: anywhere;
+}
+
+/* instructions: the reconciled files, above their text. */
+.sm-chat-context-body-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-chat-context-body-file {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sm-chat-context-body-file-path {
+  color: var(--sm-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+.sm-chat-context-body-file-action {
+  color: var(--sm-alias-label-caption);
+}
+
+/* catalog: a replacement notice above one row per published entry. */
+.sm-chat-context-body-catalog-notice {
+  margin: 0 0 6px;
+  color: var(--sm-alias-label-caption);
+}
+
+
+.sm-chat-context-body-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-chat-context-body-entry {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sm-chat-context-body-entry-name {
+  flex: none;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-chat-context-body-entry-description {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* snapshot: one titled block per contributing subsystem. */
+.sm-chat-context-body-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.sm-chat-context-body-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sm-chat-context-body-section-name {
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-chat-context-body-section-text {
+  margin: 0;
+  color: var(--sm-alias-label-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* system update: a notice the message attaches to one source, above that source's text. */
+.sm-chat-context-body-section-notice {
+  margin: 0;
+  color: var(--sm-alias-label-caption);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* relay: who sent this, above what they said. */
+.sm-chat-context-body-relay-sender {
+  margin: 0 0 6px;
+  color: var(--sm-alias-label-caption);
+  overflow-wrap: anywhere;
+}
+
+/* recall: one row per source session, with how much of it survived. */
+.sm-chat-context-body-recalls {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-chat-context-body-recall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sm-chat-context-body-recall-label {
+  color: var(--sm-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+.sm-chat-context-body-recall-counts {
+  flex: none;
+  color: var(--sm-alias-label-caption);
+}

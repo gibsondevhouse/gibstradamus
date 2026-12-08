@@ -1,0 +1,33 @@
+/* Ported from deepseek-harness/packages/client/ui-conversation/src/client/input/editor/ReferenceChip.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Atomic reference metrics stay inside the composer line. */
+
+.sm-conversation-reference-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  max-width: 240px;
+  color: var(--sm-alias-state-business-primary);
+  user-select: none;
+}
+
+.sm-conversation-reference-chip-marker {
+  flex: none;
+  font-weight: 500;
+}
+
+.sm-conversation-reference-chip-icon {
+  flex: none;
+  align-self: center;
+}
+
+.sm-conversation-reference-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-conversation-reference-chip-invalid {
+  color: var(--sm-alias-state-error-primary);
+  text-decoration: line-through;
+  opacity: 0.7;
+}

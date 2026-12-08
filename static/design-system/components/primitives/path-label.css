@@ -1,0 +1,29 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/PathLabel.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Auto margin keeps fitting text at the left. On overflow it becomes zero,
+   so flex-end preserves the filename suffix at the right edge. */
+.sm-path-label-path {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.sm-path-label-path[data-path-clipped] {
+  mask-image: linear-gradient(to right, transparent, black 28px);
+}
+
+.sm-path-label-text {
+  flex: none;
+  margin-right: auto;
+}
+
+.sm-path-label-directory {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-path-label-name {
+  color: var(--sm-alias-label-primary);
+}

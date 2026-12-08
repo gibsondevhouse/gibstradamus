@@ -1,0 +1,50 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/Switch.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The on/off appearance keys off aria-checked rather than a parallel class, so
+ * the visual state cannot disagree with the state assistive technology reads.
+ *
+ * The capsule track and circular thumb opt out of the global superellipse. */
+.sm-switch {
+  box-sizing: border-box;
+  position: relative;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  corner-shape: round;
+  background: var(--sm-alias-border-l3);
+  cursor: pointer;
+}
+
+.sm-switch[aria-checked='true'] {
+  background: var(--sm-alias-brand-primary);
+}
+
+.sm-switch:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.sm-switch:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.sm-switch-thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--sm-alias-label-primary-foreground);
+  transition: transform 120ms ease;
+}
+
+.sm-switch[aria-checked='false'] .sm-switch-thumb {
+  background: var(--sm-alias-switch-thumb);
+}
+
+.sm-switch[aria-checked='true'] .sm-switch-thumb {
+  transform: translateX(16px);
+}

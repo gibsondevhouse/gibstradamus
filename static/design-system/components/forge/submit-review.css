@@ -1,0 +1,27 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/SubmitReview.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Review submission follows the settings dialogs' field and footer spacing. */
+.sm-forge-submit-review-modal { width: min(520px, 100%); max-height: 100%; }
+.sm-forge-submit-review-content { min-height: 0; overflow-y: auto; }
+.sm-forge-submit-review-form { display: flex; flex-direction: column; gap: 16px; min-width: 0; font: var(--sm-font-xs-13); font-family: var(--sm-font-family); }
+.sm-forge-submit-review-count { color: var(--sm-alias-label-secondary); }
+.sm-forge-submit-review-input { min-height: 112px; }
+.sm-forge-submit-review-summary { display: flex; flex-direction: column; gap: 8px; }
+.sm-forge-submit-review-hint { color: var(--sm-alias-label-secondary); }
+.sm-forge-submit-review-decisions { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.sm-forge-submit-review-decisions label { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; color: var(--sm-alias-label-primary); cursor: pointer; }
+.sm-forge-submit-review-decisions input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--sm-alias-button-primary-fill); cursor: inherit; }
+.sm-forge-submit-review-decisions input:focus-visible { outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary)); outline-offset: 2px; }
+.sm-forge-submit-review-decisions label:has(input:disabled) { cursor: default; opacity: 0.5; }
+.sm-forge-submit-review-error { color: var(--sm-alias-state-error-primary); overflow-wrap: anywhere; }
+.sm-forge-submit-review-reconcile { display: flex; flex-wrap: wrap; gap: 8px; }
+.sm-forge-submit-review-discard { margin-inline-end: auto; }
+.sm-forge-submit-review-confirm {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px;
+  border: 0.5px solid var(--sm-alias-border-l3); border-radius: var(--sm-radius-md);
+  /* An elevated surface inside the scrolling dialog body, so anything that scrolls in it takes the l2 thumb pair
+     (see ui-theme styles/scrollbar.css for the rebinding contract). */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  background: var(--sm-alias-bg-layer-2);
+}
+.sm-forge-submit-review-confirm-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }

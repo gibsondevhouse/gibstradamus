@@ -1,0 +1,62 @@
+/* Ported from deepseek-harness/packages/client/locale/src/client/LanguageRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Language row (figma 'Setting-Cell': gap 8, pad 16/0, hairline separator;
+ * the section column removes the separator on its last child). */
+
+.sm-locale-language-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-locale-language-row-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 48px;
+}
+
+/* Narrow settings panel: the 48px gutter separates the label from its control
+   across a wide row and only squeezes the label here. */
+@media (max-width: 767px) {
+  html:not([data-windows-titlebar]):not([data-platform='darwin']) .sm-locale-language-row-row-text {
+    padding-right: 16px;
+  }
+}
+
+.sm-locale-language-row-title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+}
+
+/* Language selector uses the standard control size. */
+.sm-locale-language-row-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-module-platform);
+  font: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-locale-language-row-selector:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-locale-language-row-chevron {
+  flex: none;
+}

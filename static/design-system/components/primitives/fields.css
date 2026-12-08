@@ -1,0 +1,154 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/settings-form/fields.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Settings form fields: label, control, override badge, and hint. */
+
+.sm-fields-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+}
+
+.sm-fields-field + .sm-fields-field {
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-fields-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-fields-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-fields-label-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sm-fields-label-group > .sm-fields-label {
+  flex: 0 1 auto;
+}
+
+.sm-fields-help-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sm-radius-sm);
+  background: none;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+}
+
+.sm-fields-help-button[aria-expanded='true'] {
+  background: var(--sm-alias-bg-layer-4);
+  color: var(--sm-alias-label-secondary);
+}
+
+@media (hover: hover) {
+  .sm-fields-help-button:hover {
+    background: var(--sm-alias-bg-layer-4);
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-fields-help-button:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+.sm-fields-help {
+  padding: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-fields-help > p {
+  margin: 0;
+}
+
+.sm-fields-help > p + p {
+  margin-top: 8px;
+}
+
+.sm-fields-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-fields-reset {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--sm-alias-label-secondary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-fields-reset:hover:not(:disabled) {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+.sm-fields-reset:disabled {
+  cursor: default;
+}
+
+.sm-fields-input {
+  height: 34px;
+  padding: 0 12px;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-layer-3);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-fields-input:focus-visible {
+  outline: none;
+  border-color: var(--sm-alias-state-business-primary);
+}
+
+.sm-fields-input:disabled {
+  color: var(--sm-alias-label-tertiary);
+  cursor: default;
+}
+
+.sm-fields-input[aria-invalid='true'] {
+  border-color: var(--sm-alias-state-error-primary);
+}
+
+.sm-fields-invalid {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-fields-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--sm-alias-label-tertiary);
+}

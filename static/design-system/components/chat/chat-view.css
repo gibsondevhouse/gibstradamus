@@ -1,0 +1,469 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/chat/ChatView.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-chat-view-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+  /* Floating controls query this frame outside the clipped transcript. */
+  container-type: inline-size;
+}
+
+.sm-chat-view {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
+.sm-chat-view-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  /* Never expose horizontal scrollable overflow: the absolutely positioned
+     text-interaction surface adds it transiently, and the changing scroll range
+     makes the transcript jitter while the tail is pinned. */
+  overflow-x: clip;
+  overflow-y: auto;
+  /* Sides = composer clearance + 16px: on narrow viewports the transcript
+     stays exactly 32px narrower than the input card (the shared width rule). */
+  padding: 16px calc(var(--sm-composer-side-clearance) + 16px);
+  /* Inline-size query container: wide markdown tables size their breakout
+     against this box's content width (100cqw in AssistantMarkdown's
+     md-table-wide rule) — the CSS stand-in for deepsuite chat's JS-measured
+     --sm-virtual-list-width. */
+  container-type: inline-size;
+}
+
+.sm-chat-view-scroll {
+  overscroll-behavior-y: none;
+}
+
+.sm-chat-view[data-chat-following-tail] .sm-chat-view-scroll {
+  overflow-anchor: none;
+}
+
+/* Inside a Conversation scrollport the root asks that scrollport for the same
+   two behaviors with ui-conversation's data-conversation-overscroll and
+   data-conversation-scroll-anchor marks, and the transcript grows with it. */
+.sm-chat-view-frame:is([data-conversation-scroll] *),
+.sm-chat-view:is([data-conversation-scroll] *) {
+  flex: 0 0 auto;
+  min-height: auto;
+  height: auto;
+}
+
+.sm-chat-view-scroll:is([data-conversation-scroll] *) {
+  /* A host scrollport still owns vertical overflow; horizontal overflow is
+     clipped for the same reason as the self-scrolled case above. */
+  overflow-x: clip;
+  overflow-y: visible;
+  flex: 0 0 auto;
+  min-height: auto;
+}
+
+/* Message column: shared chat width (ConversationRoot --sm-chat-content-width),
+   centered on the same axis as the input box (which caps at chat + 16px); the
+   scroller itself stays full-bleed. */
+.sm-chat-view-column {
+  position: relative;
+  max-width: var(--sm-chat-content-width);
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The flow slot's display:contents anchor preserves layout but not selector ancestry.
+   `hidden="until-found"` retains a searchable zero-height box; hidden and empty
+   Seats do not contribute spacing. The older-history control precedes the anchor;
+   an ancestor :has() here also invalidates the history on unrelated descendant edits. */
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > :not([hidden]):not(.sm-chat-view-text-interaction):not(.sm-chat-view-flow-item:is(:empty, :has(> [data-slot="conversation.chat.node"]:empty)))
+  ~ :not([hidden]):not(.sm-chat-view-text-interaction):not(.sm-chat-view-flow-item:is(:empty, :has(> [data-slot="conversation.chat.node"]:empty))),
+.sm-chat-view-column > .sm-chat-view-older + [data-slot="conversation.chat.flow"]
+  > :not([hidden]):not(.sm-chat-view-text-interaction):not(.sm-chat-view-flow-item:is(:empty, :has(> [data-slot="conversation.chat.node"]:empty))) {
+  margin-top: var(--sm-chat-flow-gap, 4px);
+}
+
+/* Process rows sit 4px apart; an Assistant response is separated from its
+   neighbours by 12px. */
+.sm-chat-view-flow-item[data-chat-group-part="response"] {
+  --sm-chat-flow-gap: 12px;
+}
+
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > [data-chat-group-part="response"]:not([hidden]):not(:empty)
+  + :not([hidden]):not(.sm-chat-view-flow-item:is(:empty, :has(> [data-slot="conversation.chat.node"]:empty))):not(.sm-chat-view-running):not(:has(> [data-slot="conversation.chat.node"] > [data-chat-steering-batch])) {
+  --sm-chat-flow-gap: 12px;
+}
+
+/* A message bubble below a process row takes the 12px response gap. The
+   listed process rows always render content, so none of them is an empty
+   Seat. */
+.sm-chat-view-flow-item[data-chat-flow-kind="question-reply"],
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > :is([data-chat-group-key], .sm-chat-view-flow-item:is([data-chat-flow-kind="compaction"], [data-chat-flow-kind="manual-compaction"], [data-chat-flow-kind="command"], [data-chat-flow-kind="context"], [data-chat-flow-kind="model-retry"], [data-chat-flow-kind="turn-error"], [data-chat-flow-kind="turn-max-tokens"])):not([hidden])
+  + .sm-chat-view-flow-item[data-chat-flow-kind="user"] {
+  --sm-chat-flow-gap: 12px;
+}
+
+/* Below a message's actions row, whose 28px height separates the two, the
+   next question reply or response takes the 4px process gap. These rules
+   override the 12px set above and by the response rule; in a folded Turn a
+   hidden process group sits between the two rows. */
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > :is([data-chat-flow-kind="user"], [data-chat-flow-kind="steering"], [data-chat-flow-kind="question-reply"]) + .sm-chat-view-flow-item[data-chat-flow-kind="question-reply"],
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > :is([data-chat-flow-kind="user"], [data-chat-flow-kind="steering"], [data-chat-flow-kind="question-reply"]) + [hidden] + .sm-chat-view-flow-item[data-chat-flow-kind="question-reply"],
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > [data-chat-flow-kind="question-reply"] + .sm-chat-view-flow-item[data-chat-group-part="response"],
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > [data-chat-flow-kind="question-reply"] + [hidden] + .sm-chat-view-flow-item[data-chat-group-part="response"] {
+  --sm-chat-flow-gap: 4px;
+}
+
+/* Settled-flow identity boundary. It is neutral until it becomes the natural
+   measurement/mount unit for a virtualizer without changing the column gap. */
+.sm-chat-view-flow-item {
+  min-width: 0;
+}
+
+/* Bottom room: sized by the viewport owner while rows above the reader close,
+   given back only as later content grows into it. */
+.sm-chat-view-turn-spacer {
+  height: 0;
+}
+
+/* While a Turn folds, spacing changes share the closing rows' timing. */
+.sm-chat-view-column[data-chat-motion] > :not([data-chat-motion]),
+.sm-chat-view-column[data-chat-motion] > [data-slot="conversation.chat.flow"] > :not([data-chat-motion]) {
+  transition: margin-top 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sm-chat-view-column[data-input-fold] > :not([data-chat-motion]),
+.sm-chat-view-column[data-input-fold] > [data-slot="conversation.chat.flow"] > :not([data-chat-motion]) {
+  transition: none;
+}
+
+/* A Turn's duration control renders empty until the Turn closes; its gap appears with it in the same
+   frame, so the layout below changes once instead of sliding after the control's own height. */
+.sm-chat-view-column[data-chat-motion] > [data-chat-flow-kind="turn-process"],
+.sm-chat-view-column[data-chat-motion] > [data-slot="conversation.chat.flow"] > [data-chat-flow-kind="turn-process"] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-chat-view-column[data-chat-motion] > :not([data-chat-motion]),
+  .sm-chat-view-column[data-chat-motion] > [data-slot="conversation.chat.flow"] > :not([data-chat-motion]) {
+    transition: none;
+  }
+}
+
+/* The Turn header has 16px clearance from its input and following content. A
+   running Turn's control renders empty until the Turn closes; an echo after it
+   is still an opening input of that Turn, so it keeps the input gap. */
+.sm-chat-view-flow-item[data-chat-flow-kind="turn-process"],
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > [data-chat-flow-kind="turn-process"]:not(:empty, :has(> [data-slot="conversation.chat.node"]:empty)) + :not([hidden]):not(.sm-chat-view-flow-item:is(:empty, :has(> [data-slot="conversation.chat.node"]:empty))):not(.sm-chat-view-running):not(:has(> [data-slot="conversation.chat.node"] > [data-chat-steering-batch])),
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > [data-chat-flow-kind="turn-process"] + :not([hidden]):not(.sm-chat-view-flow-item:is(:empty, :has(> [data-slot="conversation.chat.node"]:empty))):not(.sm-chat-view-running):not([data-submission-echo], [data-pending-steering]):not(:has(> [data-slot="conversation.chat.node"] > [data-chat-steering-batch])) {
+  --sm-chat-flow-gap: 16px;
+}
+
+/* Tail slot: the running status and a completed Turn's actions row both take
+   a 16px offset plus a 28px row. The steering renderer marks the first
+   steering row of each claim that Chat orders after the Turn's process
+   control; that row keeps the slot above it, the way a completed Turn's
+   actions row precedes the next user message, while rows claimed together
+   stay 4px apart and opening inputs keep ordinary spacing. The first waiting
+   echo sits directly below the running status, so admission swaps the two
+   without moving any bubble. Neighbour gap rules exclude the batch start so
+   this slot always applies. */
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > .sm-chat-view-flow-item:has(> [data-slot="conversation.chat.node"] > [data-chat-steering-batch="start"]) {
+  --sm-chat-flow-gap: calc(44px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-chat-view-running + [data-pending-steering] {
+  --sm-chat-flow-gap: 0px;
+}
+
+/* A completed Turn's actions row owns the tail slot; the status can trail it
+   for one frame before the Session stops running, or between queued Turns. */
+.sm-chat-view-flow-item[data-chat-flow-kind="turn-tail"] + .sm-chat-view-running {
+  display: none;
+}
+
+/* Steering rows keep their full layout from insertion. Only the status moves:
+   it enters its new slot below them from one slot higher, independent of how
+   many admitted rows it passes or how tall they are. The start therefore sits
+   below the status's previous position by the admitted rows' height; the
+   fade-in covers that difference, so this entrance approximates the move. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.sm-chat-view-column > [data-slot="conversation.chat.flow"] > .sm-chat-view-flow-item[data-chat-flow-kind="steering"]) + .sm-chat-view-running {
+    animation: sm-chat-view-running-enters-slot 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* An input fold runs the entrance at zero duration. The switch only changes
+     the duration of an entrance its structural change already created, as if
+     the entrance had it from its start: lifting the switch never replays an
+     entrance older than its duration, and setting it completes a running one.
+     The structural rule is wrapped in :where() so this rule outranks it. */
+  .sm-chat-view-column[data-input-fold] .sm-chat-view-running {
+    animation-duration: 0s;
+  }
+}
+
+@keyframes sm-chat-view-running-enters-slot {
+  from {
+    opacity: 0;
+    translate: 0 calc(-44px - var(--sm-content-font-delta, 0px));
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* Empty Seats, including retained empty slot anchors, preserve Turn lookup
+   without contributing height or the sibling gap. */
+.sm-chat-view-flow-item:is(:empty, :has(> [data-slot="conversation.chat.node"]:empty)) {
+  height: 0;
+}
+
+.sm-chat-view-call-row {
+  border-radius: var(--sm-radius-sm);
+}
+
+/* Selection still sets data-selected for details linkage; no outline —
+   tool rows match Think chrome (no selected ring). */
+
+.sm-chat-view-hint {
+  color: var(--sm-alias-label-tertiary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(18px + var(--sm-content-font-delta-secondary, 0px));
+}
+
+.sm-chat-view-running {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  --sm-chat-flow-gap: 12px;
+  --sm-alias-label-shimmer: var(--sm-alias-label-deep-diving-shimmer);
+  color: var(--sm-alias-label-deep-diving);
+  font-size: calc(var(--sm-content-font-size, 14px) - 2px);
+  line-height: calc(22px + var(--sm-content-font-delta, 0px));
+}
+
+/* After the Session stops running and before the Turn's actions row arrives, the status keeps its slot
+   unseen so the tail does not shrink for that interval. */
+.sm-chat-view-running[data-holding] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* The last visible row before the status must contain output, not an input.
+   Hidden and empty seats do not separate a user message from the status, and
+   the steering/Inbox echoes after the status are outside the count. */
+:is(.sm-chat-view-column, [data-slot="conversation.chat.flow"]) > :nth-last-child(2 of :not([hidden]):not([data-pending-steering]):not(.sm-chat-view-flow-item:is(:empty, :has(> [data-slot="conversation.chat.node"]:empty)))):is(
+  .sm-chat-view-flow-item:not([data-chat-flow-kind="user"]):not([data-chat-flow-kind="steering"]):not([data-chat-flow-kind="turn-trigger"]),
+  [data-chat-group-key]
+) ~ .sm-chat-view-running > .sm-chat-view-running-divider {
+  opacity: 1;
+}
+
+/* Drawn inside the 16px offset above the status row, so showing or hiding it
+   never changes the tail slot's height. */
+.sm-chat-view-running-divider {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 0.5px;
+  background: color-mix(in srgb, var(--sm-alias-border-l1) 75%, var(--sm-alias-border-l2));
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sm-chat-view-running-divider {
+    transition: opacity 160ms ease;
+  }
+}
+
+/* Same offset and height as the completed Turn's tail actions row. */
+.sm-chat-view-running-content {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+  margin-top: 4px;
+  height: calc(28px + var(--sm-content-font-delta, 0px));
+}
+
+.sm-chat-view-running-text {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-chat-view-running-icon {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: calc(14px + var(--sm-content-font-delta, 0px));
+  height: calc(14px + var(--sm-content-font-delta, 0px));
+  /* The fixed footprint contains the animation's layout and paint. */
+  contain: strict;
+  overflow: hidden;
+}
+
+.sm-chat-view-running-mark-animated {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+
+.sm-chat-view-running-mark-still {
+  display: initial;
+}
+
+/* DSH animates this slot with a masked sprite of its mascot, which stays
+   with DSH. The still mark shows in every mode; the label's shimmer
+   carries the motion. */
+
+.sm-chat-view-open-error {
+  color: var(--sm-alias-state-error-primary);
+  font-size: var(--sm-content-font-size-secondary, 13px);
+  line-height: calc(18px + var(--sm-content-font-delta-secondary, 0px));
+}
+
+.sm-chat-view-older {
+  overflow-anchor: none;
+  display: flex;
+  justify-content: center;
+}
+
+.sm-chat-view-older button {
+  display: grid;
+  line-height: 18px;
+  white-space: nowrap;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--sm-alias-label-secondary);
+  background: var(--sm-alias-interactive-bg-hover-solid);
+  cursor: pointer;
+}
+
+.sm-chat-view-older button > span {
+  grid-area: 1 / 1;
+}
+
+.sm-chat-view-history-hidden {
+  visibility: hidden;
+}
+
+.sm-chat-view-older button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Floating controls sit outside the clipped transcript. A standalone Chat
+   anchors them to its frame; the shared host supplies the sticky scrollport. */
+/* The aside layer: zero height at the frame's top, sticky in a shared
+   scrollport so its occupant stays put while the transcript scrolls and
+   inherits the scrollport's --sm-composer-height and
+   --sm-conversation-viewport-height. Above the turn rail (7) and the
+   back-to-bottom control (8). It publishes the end gutter, the inline space
+   between the transcript column and the frame's end edge, for the
+   occupant's inline sizes: the percentage resolves against the layer in an
+   element whose containing block is the layer, as it does in the
+   back-to-bottom control's padding below. The Conversation body's end
+   reserve narrows the frame by --sm-chat-end-inset; the layer reaches back
+   across it to the scrollport's end edge, and the gutter counts it. The
+   margin follows the body's --sm-chat-end-reserve-transition, as the
+   scrollport's padding does, so the layer's end edge stays put while the
+   inset animates. */
+.sm-chat-view-aside-slot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 9;
+  height: 0;
+  margin-inline-end: calc(-1 * var(--sm-chat-end-inset, 0px));
+  transition: margin-inline-end var(--sm-chat-end-reserve-transition, 0s);
+  pointer-events: none;
+  --sm-chat-aside-gutter: calc(
+    var(--sm-chat-end-inset, 0px)
+    + max(0px, (100% - var(--sm-chat-end-inset, 0px) - var(--sm-chat-content-width, 100%)) / 2)
+  );
+}
+
+.sm-chat-view-aside-slot:is([data-conversation-scroll] *) {
+  position: sticky;
+}
+
+.sm-chat-view-to-bottom-slot {
+  position: absolute;
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  /* Above transcript sticky chrome (CodeBlock banners 6, the pinned compaction
+     header and turn rail 7) and below the composer seat (9, ui-conversation
+     ConversationRoot), so menus the composer opens upward cover this control.
+     At rest the control sits 16px above the input card. */
+  z-index: 8;
+  height: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: max(
+    calc(var(--sm-composer-side-clearance) + 16px),
+    calc((100% - var(--sm-chat-content-width)) / 2)
+  );
+  pointer-events: none;
+}
+
+.sm-chat-view-to-bottom-slot:is([data-conversation-scroll] *) {
+  position: sticky;
+  /* Clears the sticky composer stack (docks + input card + stats): the live
+     height rides --sm-composer-height (ConversationRoot's seat observer) so
+     the control follows a growing textarea; the fallback covers the first
+     paint before the observer fires. */
+  bottom: calc(var(--sm-composer-height, 152px) + 16px);
+}
+
+.sm-chat-view-to-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-top: -34px;
+  padding: 0;
+  border: 0;
+  --sm-elevation-stroke-color: var(--sm-alias-border-l3);
+  border-radius: 100px;
+  corner-shape: round;
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-button-floating-fill);
+  box-shadow: var(--sm-elevation-panel);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .sm-chat-view-to-bottom:hover {
+    background: var(--sm-alias-button-floating-hover);
+  }
+}
+
+/* Host open-path refusal: same dialog family as the workspace folder error. */
+.sm-chat-view-modal-action {
+  min-width: 72px;
+}
+
+/* Local surfaces do not contribute flex spacing or selected message text. */
+.sm-chat-view-column > .sm-chat-view-text-interaction {
+  position: absolute;
+  /* Remain below the sticky composer while scroll placement catches up. */
+  z-index: 6;
+  visibility: hidden;
+  margin: 0;
+  width: max-content;
+}

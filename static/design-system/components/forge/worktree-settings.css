@@ -1,0 +1,30 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/WorktreeSettings.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The worktree row page: one switch row under the Plugins form's tokens. */
+.sm-forge-worktree-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+}
+
+.sm-forge-worktree-settings-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sm-forge-worktree-settings-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-forge-worktree-settings-description {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-label-secondary);
+}

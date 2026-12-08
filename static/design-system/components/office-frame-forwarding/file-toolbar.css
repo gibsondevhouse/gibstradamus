@@ -1,0 +1,20 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-office-frame-forwarding/src/client/primitives/FileToolbar.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-office-frame-forwarding-file-toolbar-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  color: var(--sm-alias-label-secondary);
+  line-height: 1;
+  background: transparent;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  cursor: pointer;
+}
+
+.sm-office-frame-forwarding-file-toolbar-button svg { width: 15px; height: 15px; }
+@media (hover: hover) { .sm-office-frame-forwarding-file-toolbar-button:hover { color: var(--sm-alias-label-primary); background: var(--sm-alias-interactive-bg-hover); } }
+.sm-office-frame-forwarding-file-toolbar-button:disabled { opacity: .35; cursor: default; }

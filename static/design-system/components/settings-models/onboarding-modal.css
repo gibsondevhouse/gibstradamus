@@ -1,0 +1,34 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-models/src/client/OnboardingModal.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-models-onboarding-modal-dialog {
+  width: min(600px, 100%);
+  max-height: 100%;
+  padding: 0;
+}
+
+.sm-settings-models-onboarding-modal-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 28px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.sm-settings-models-onboarding-modal-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  color: var(--sm-alias-label-primary);
+  outline: none;
+}
+
+.sm-settings-models-onboarding-modal-body {
+  margin-top: 8px;
+}
+
+@media (max-width: 560px) {
+  .sm-settings-models-onboarding-modal-content {
+    padding: 24px;
+  }
+}

@@ -1,0 +1,13 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/ConfigField.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-config-field { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; }
+.sm-config-field + .sm-config-field { border-top: 0.5px solid var(--sm-alias-border-l2); }
+.sm-config-field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sm-config-field-head label { color: var(--sm-alias-label-primary); font-size: 13px; font-weight: 500; }
+.sm-config-field-head button { border: none; background: none; color: var(--sm-alias-label-secondary); font: inherit; cursor: pointer; }
+.sm-config-field input, .sm-config-field select, .sm-config-field textarea {
+  padding: 6px 12px; border: 0.5px solid var(--sm-alias-border-l4); border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-layer-3); color: var(--sm-alias-label-primary); font: inherit;
+}
+.sm-config-field textarea { resize: vertical; }
+.sm-config-field [aria-invalid='true'] { border-color: var(--sm-alias-state-error-primary); }
+.sm-config-field p { margin: 0; color: var(--sm-alias-state-error-primary); font-size: 12px; }

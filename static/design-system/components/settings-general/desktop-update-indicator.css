@@ -1,0 +1,55 @@
+/* Ported from deepseek-harness/packages/client/ui-settings-general/src/client/DesktopUpdateIndicator.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-settings-general-desktop-update-indicator {
+  display: inline-grid;
+  grid-template-columns: 14px max-content;
+  align-items: center;
+  column-gap: 4px;
+  flex: none;
+  height: 28px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--sm-alias-brand-accent) 20%, transparent);
+  border-radius: var(--sm-radius-sm);
+  color: var(--sm-alias-brand-accent);
+  background: color-mix(in srgb, var(--sm-alias-brand-accent) 8%, transparent);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sm-settings-general-desktop-update-indicator-progress {
+  min-inline-size: calc(3ch + 1em);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.sm-settings-general-desktop-update-indicator-icon {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+
+.sm-settings-general-desktop-update-indicator-badge {
+  position: absolute;
+  inset-inline-end: 2px;
+  top: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--sm-alias-brand-accent);
+}
+
+.sm-settings-general-desktop-update-indicator-error-dot { background: currentColor; width: 6px; height: 6px; border-radius: 50%; corner-shape: round; }
+.sm-settings-general-desktop-update-indicator-spinner { animation: sm-settings-general-desktop-update-indicator-spin 1s linear infinite; }
+@keyframes sm-settings-general-desktop-update-indicator-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sm-settings-general-desktop-update-indicator-spinner { animation: none; } }
+
+.sm-settings-general-desktop-update-indicator[aria-disabled="true"] {
+  cursor: default;
+}

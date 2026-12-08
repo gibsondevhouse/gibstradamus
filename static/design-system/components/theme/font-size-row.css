@@ -1,0 +1,175 @@
+/* Ported from deepseek-harness/packages/client/ui-theme/src/client/FontSizeRow.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Font-size row: title + stepper pill, same cell rhythm as the Language and
+ * Enter-behavior rows (gap 8, pad 16/0, hairline separator; the section
+ * column strips the separator on its last child). */
+
+.sm-theme-font-size-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--sm-alias-border-l2);
+}
+
+.sm-theme-font-size-row-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 48px;
+}
+
+@media (max-width: 767px) {
+  /* The wide-row gutter squeezes labels beside steppers in narrow browser panels. */
+  html:not([data-windows-titlebar]):not([data-platform='darwin']) .sm-theme-font-size-row:not(.sm-theme-font-size-row-stacked) .sm-theme-font-size-row-row-text {
+    padding-right: 16px;
+  }
+
+  .sm-theme-font-size-row-stacked {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sm-theme-font-size-row-stacked .sm-theme-font-size-row-row-text {
+    flex: none;
+    padding-right: 0;
+  }
+}
+
+.sm-theme-font-size-row-title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-theme-font-size-row-desc {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* Standard-size stepper with an always-visible arrow column and an external unit label. */
+.sm-theme-font-size-row-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-theme-font-size-row-stepper {
+  position: relative; /* the arrow column anchors to the pill's right edge */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 36px;
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-module-platform);
+}
+
+.sm-theme-font-size-row-value {
+  min-width: 18px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-theme-font-size-row-unit {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--sm-alias-label-secondary);
+}
+
+/* Arrow column: anchored right so the value stays pill-centered whether or
+   not the arrows are showing; revealed on hover/focus-within. Hidden with
+   opacity, not visibility: the buttons stay in tab order and in the
+   accessibility tree, so keyboard focus itself triggers the reveal. */
+.sm-theme-font-size-row-arrows {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .sm-theme-font-size-row-stepper:hover .sm-theme-font-size-row-arrows {
+    opacity: 1;
+  }
+}
+
+.sm-theme-font-size-row-stepper:focus-within .sm-theme-font-size-row-arrows {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .sm-theme-font-size-row-arrows { opacity: 1; }
+}
+
+/* Arrow buttons: small chips carrying a translucent wash of the layer-1
+   surface (white in light, the elevated layer in dark) over the module fill;
+   hover raises the full layer-1 chip. */
+.sm-theme-font-size-row-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: var(--sm-radius-xs);
+  background: color-mix(in srgb, var(--sm-alias-bg-layer-1) 75%, transparent);
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-theme-font-size-row-arrow:hover:not(:disabled) {
+    background: var(--sm-alias-bg-layer-1);
+  }
+}
+
+.sm-theme-font-size-row-arrow:disabled {
+  color: var(--sm-alias-label-caption);
+  cursor: default;
+}
+
+/* Disclosure for the per-role font settings; rotates while open. */
+.sm-theme-font-size-row-expander {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--sm-radius-xs);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-theme-font-size-row-expander:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-theme-font-size-row-expander svg {
+  transition: transform var(--sm-transition-duration-fast) var(--sm-ease-in-out);
+}
+
+.sm-theme-font-size-row-expander[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-theme-font-size-row-expander svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,7 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-documentpreview/src/client/office/OfficeBody.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-sidebar-documentpreview-office-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}

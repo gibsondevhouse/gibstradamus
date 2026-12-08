@@ -1,0 +1,32 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-documentpreview/src/client/markdown/MarkdownBody.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The owner supplies scrolling; Markdown uses prose whitespace inside its source-oriented container. */
+.sm-sidebar-documentpreview-markdown-body-document {
+  min-width: 0;
+  padding: 10px 12px;
+  font-family: var(--sm-font, inherit);
+  white-space: normal;
+}
+
+/* Leading YAML frontmatter: a bordered metadata box above the body, never heading text. */
+.sm-sidebar-documentpreview-markdown-body-frontmatter {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: var(--sm-radius-md);
+  background: var(--sm-alias-bg-layer-1);
+  font: var(--sm-font-markdown-small);
+  color: var(--sm-alias-label-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A document without frontmatter content leaves the box empty. */
+.sm-sidebar-documentpreview-markdown-body-frontmatter:empty {
+  display: none;
+}
+
+.sm-sidebar-documentpreview-markdown-body-frontmatter-source {
+  margin: 0;
+  font-family: var(--sm-font-family-code);
+  white-space: inherit;
+}

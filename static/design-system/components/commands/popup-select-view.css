@@ -1,0 +1,148 @@
+/* Ported from deepseek-harness/packages/client/ui-commands/src/client/PopupSelectView.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* popupSelect uses the same compact translucent card as the shared Menu. */
+
+.sm-commands-popup-select-view-card {
+  /* The overlay anchor is a zero-height strip on the composer card's top
+     edge; entries float themselves above it (same rule as MenuView). */
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  z-index: 100;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  min-width: min(220px, 100%);
+  /* Never wider than the composer card (the overlay anchor's width): long
+     rows truncate instead of pushing the card past the composer's edge. */
+  max-width: 100%;
+  /* Height cap: the 320px design maximum, clamped at runtime to the space
+   * above the composer (inline max-height set in PopupSelectView.tsx). */
+  max-height: 320px;
+  overflow: hidden;
+  /* Elevated surface: the scrollbar thumb takes the l2 elevation tokens
+     (see ui-theme styles/scrollbar.css for the rebinding contract). */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  border: 0;
+  --sm-elevation-stroke-color: var(--sm-alias-border-l1);
+  box-shadow: var(--sm-elevation-prominent);
+  outline: none;
+}
+
+.sm-commands-popup-select-view-viewport {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sm-commands-popup-select-view-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: var(--sm-radius-md);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-commands-popup-select-view-row-active {
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+.sm-commands-popup-select-view-label {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.sm-commands-popup-select-view-label-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-commands-popup-select-view-badge {
+  flex: none;
+  align-self: flex-start;
+  margin-top: -1px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 8px;
+  line-height: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.sm-commands-popup-select-view-detail {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--sm-alias-label-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-commands-popup-select-view-check {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-commands-popup-select-view-check svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sm-commands-popup-select-view-status {
+  padding: 7px 8px;
+  font-size: 12px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-commands-popup-select-view-search {
+  margin: 2px 0 3px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: var(--sm-radius-md);
+  background: transparent;
+  font-size: 12px;
+  color: var(--sm-alias-label-primary);
+  outline: none;
+}
+
+.sm-commands-popup-select-view-search::placeholder {
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-commands-popup-select-view-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  font-size: 11px;
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-commands-popup-select-view-error-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-commands-popup-select-view-retry {
+  padding: 2px 7px;
+  border: 0.5px solid var(--sm-alias-border-inverted);
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  font-size: 11px;
+  color: var(--sm-alias-label-primary);
+  cursor: pointer;
+}

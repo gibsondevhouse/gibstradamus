@@ -1,0 +1,64 @@
+/* Ported from deepseek-harness/packages/client/ui-connector-account/src/client/ConnectorAccount.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-connector-account-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sm-connector-account-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.sm-connector-account-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.sm-connector-account-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-connector-account-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sm-connector-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.sm-connector-account-detail,
+.sm-connector-account-hint,
+.sm-connector-account-failure {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-connector-account-detail {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-connector-account-hint {
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-connector-account-failure {
+  color: var(--sm-alias-state-error-primary);
+}

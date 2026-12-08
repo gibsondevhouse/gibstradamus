@@ -1,0 +1,84 @@
+/* Ported from deepseek-harness/packages/client/remote-connection/src/client/PairingRequests.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-remote-connection-pairing-requests-section {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sm-remote-connection-pairing-requests-source-ip,
+.sm-remote-connection-pairing-requests-error {
+  margin: 0;
+}
+
+.sm-remote-connection-pairing-requests-label,
+.sm-remote-connection-pairing-requests-source-ip {
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-remote-connection-pairing-requests-error {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-remote-connection-pairing-requests-request {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: var(--sm-radius-md);
+}
+
+.sm-remote-connection-pairing-requests-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sm-remote-connection-pairing-requests-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sm-remote-connection-pairing-requests-code {
+  font-family: var(--sm-font-family-code);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-remote-connection-pairing-requests-source-ip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  overflow-wrap: anywhere;
+}
+
+.sm-remote-connection-pairing-requests-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-remote-connection-pairing-requests-actions {
+  flex: none;
+}
+
+.sm-remote-connection-pairing-requests-empty {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+@container (max-width: 480px) {
+  .sm-remote-connection-pairing-requests-request {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

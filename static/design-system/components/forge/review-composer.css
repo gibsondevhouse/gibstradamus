@@ -1,0 +1,32 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/ReviewComposer.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Inline review forms use the same field, action, and badge treatments as settings and conversation controls. */
+.sm-forge-review-composer { box-sizing: border-box; width: calc(100% - 20px); max-width: 680px; margin: 10px; padding: 12px; border: 0.5px solid var(--sm-alias-border-l3); border-radius: var(--sm-radius-lg); background: var(--sm-alias-bg-layer-2); color: var(--sm-alias-label-primary); font: var(--sm-font-xs-13); font-family: var(--sm-font-family); white-space: normal; }
+.sm-forge-review-composer:focus-within { border-color: var(--sm-alias-border-l4); }
+/* Side by side, a comment fills its side's cell under the code instead of the row's width. */
+[data-forge-comments] > .sm-forge-review-composer { width: auto; max-width: none; margin: 0; }
+.sm-forge-review-composer-title { margin-bottom: 12px; color: var(--sm-alias-label-secondary); overflow-wrap: anywhere; }
+/* Fixed-size textarea layout stays local during typing; native resizing can still change its outer height. */
+.sm-forge-review-composer-input { display: block; box-sizing: border-box; width: 100%; height: 88px; min-height: 88px; contain: strict; padding: 10px 12px; resize: vertical; border: 0.5px solid var(--sm-alias-border-l4); border-radius: var(--sm-radius-md); outline: none; background: var(--sm-alias-bg-layer-3); color: var(--sm-alias-label-primary); font: inherit; }
+.sm-forge-review-composer-input::placeholder { color: var(--sm-alias-label-dimmed); }
+.sm-forge-review-composer-input:focus { border-color: var(--sm-alias-state-business-primary); }
+.sm-forge-review-composer .sm-forge-review-composer-input { padding: 0; border: 0; border-radius: 0; background: transparent; }
+.sm-forge-review-composer-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 10px; margin-top: 10px; border-top: 0.5px solid var(--sm-alias-border-l2); }
+.sm-forge-review-composer-cancel { margin-inline-end: auto; }
+.sm-forge-review-composer-error { margin-top: 8px; color: var(--sm-alias-state-error-primary); overflow-wrap: anywhere; }
+.sm-forge-review-composer-git-action { display: inline-flex; flex: none; align-items: stretch; }
+.sm-forge-review-composer-git-main { border-start-end-radius: 0; border-end-end-radius: 0; }
+.sm-forge-review-composer-git-arrow { width: 30px; padding: 0; border-start-start-radius: 0; border-end-start-radius: 0; border-inline-start: 0.5px solid color-mix(in srgb, var(--sm-alias-label-primary-foreground) 25%, transparent); }
+.sm-forge-review-composer-gutter { position: relative; }
+.sm-forge-review-composer-line { display: block; width: 100%; height: 100%; padding: 0; color: inherit; text-align: inherit; cursor: pointer; border: 0; border-radius: 0; background: transparent; font: inherit; user-select: none; touch-action: pan-y; }
+.sm-forge-review-composer-selected { background: var(--sm-alias-interactive-bg-hover); outline: 1px solid var(--sm-alias-border-l2); outline-offset: -1px; }
+@media (hover: hover) { .sm-forge-review-composer-line:hover { color: var(--sm-alias-state-business-primary); } }
+@media (pointer: coarse) { .sm-forge-review-composer-input { font-size: 16px; } .sm-forge-review-composer-line { min-height: 28px; } }
+
+/* The plus starts just inside the number's padding and covers the sign column, or the empty lane side-by-side cells keep instead, so the line number and the code stay clickable. */
+.sm-forge-review-composer-add, .sm-forge-review-composer-hover-add { position: absolute; z-index: 1; inset-inline-start: calc(100% - 4px); top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--sm-radius-xs); background: var(--sm-alias-button-primary-fill); color: var(--sm-alias-label-primary-foreground); font: inherit; cursor: pointer; user-select: none; }
+/* Unified rows that show both numbers move the left plus past the right number too; it paints over that number's padding. The plus inherits the code font because the number width is measured in `ch`. */
+[data-review]:not([data-split]):not([data-single-side]) [data-review-side="L"] .sm-forge-review-composer-add,
+[data-review]:not([data-split]):not([data-single-side]) [data-review-side="L"] .sm-forge-review-composer-hover-add { inset-inline-start: calc(100% + var(--forge-number-width, 3.5em) - 4px); }
+/* The mouse shortcut appears only for the hovered side of a row: a split cell or a unified line. */
+.sm-forge-review-composer-hover-add { display: none; }
+@media (hover: hover) { [data-diff-side]:hover .sm-forge-review-composer-hover-add, [data-diff-line]:hover .sm-forge-review-composer-hover-add { display: inline-flex; } }

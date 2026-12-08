@@ -1,0 +1,137 @@
+/* Ported from deepseek-harness/packages/client/ui-sidebar-documentpreview/src/client/office/FontNotice.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-sidebar-documentpreview-font-notice-anchor {
+  display: inline-flex;
+  flex: none;
+}
+
+.sm-sidebar-documentpreview-font-notice-anchor .sm-sidebar-documentpreview-font-notice-warning {
+  color: var(--sm-alias-state-warn-label);
+}
+
+@media (hover: hover) {
+  .sm-sidebar-documentpreview-font-notice-anchor .sm-sidebar-documentpreview-font-notice-warning:hover {
+    color: var(--sm-alias-state-warn-label);
+  }
+}
+
+.sm-sidebar-documentpreview-font-notice-anchor .sm-sidebar-documentpreview-font-notice-warning[aria-expanded='true'] {
+  background: var(--sm-alias-state-warn-tertiary);
+}
+
+@media (hover: hover) {
+  .sm-sidebar-documentpreview-font-notice-anchor .sm-sidebar-documentpreview-font-notice-warning:hover {
+    background: var(--sm-alias-state-warn-tertiary);
+  }
+}
+
+.sm-sidebar-documentpreview-font-notice-panel {
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  position: fixed;
+  z-index: 100;
+  box-sizing: border-box;
+  width: min(340px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 16px;
+  overflow: auto;
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-bg-layer-2);
+  border: 0;
+  border-radius: var(--sm-radius-lg);
+  box-shadow: var(--sm-elevation-prominent);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: calc(100% - 24px);
+  position-area: none;
+  top: max(12px, calc(anchor(bottom) + 8px));
+  bottom: 12px;
+  left: max(12px, anchor(left));
+  right: 12px;
+  position-try-fallbacks: --sm-fonts-window, --sm-fonts-opposite, --sm-fonts-wide-opposite, --sm-fonts-tall, --sm-fonts-viewport;
+  align-self: start;
+  justify-self: start;
+  height: fit-content;
+  min-height: 0;
+  margin: 0;
+}
+
+.sm-sidebar-documentpreview-font-notice-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sm-sidebar-documentpreview-font-notice-panel-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sm-sidebar-documentpreview-font-notice-description {
+  margin: 8px 0 16px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-sidebar-documentpreview-font-notice-count {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-sidebar-documentpreview-font-notice-fonts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.sm-sidebar-documentpreview-font-notice-fonts li {
+  padding: 8px 0;
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+@position-try --sm-fonts-window {
+  position-area: none;
+  top: max(12px, calc(anchor(bottom) + 8px));
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  margin: 0;
+  align-self: safe start;
+  justify-self: safe end;
+}
+
+@position-try --sm-fonts-opposite {
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: max(12px, calc(anchor(top) + 8px));
+  align-self: end;
+}
+
+@position-try --sm-fonts-wide-opposite {
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: max(12px, calc(anchor(top) + 8px));
+  left: 12px;
+  right: 12px;
+  align-self: end;
+  justify-self: safe end;
+}
+
+@position-try --sm-fonts-tall {
+  position-area: none;
+  top: max(12px, var(--sm-frame-overlay-top, 12px));
+  bottom: 12px;
+  left: max(12px, anchor(left));
+  right: 12px;
+  margin: 0;
+  align-self: safe start;
+  justify-self: start;
+}
+
+@position-try --sm-fonts-viewport {
+  position-area: none;
+  inset: max(12px, var(--sm-frame-overlay-top, 12px)) 12px 12px;
+  margin: 0;
+  align-self: safe start;
+  justify-self: safe end;
+}

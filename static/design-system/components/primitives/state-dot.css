@@ -1,0 +1,101 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/StateDot.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Solid states keep the 10px layout slot but paint one 6px currentColor core. */
+.sm-state-dot {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+
+.sm-state-dot::after {
+  content: '';
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  corner-shape: round;
+  background: currentColor;
+}
+
+.sm-state-dot[data-state='done'] {
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-state-dot[data-state='warning'] {
+  color: var(--sm-alias-state-warn-primary);
+}
+
+.sm-state-dot[data-state='error'] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+/* Idle is the absence of activity and uses the theme's neutral state step. */
+.sm-state-dot[data-state='idle'] {
+  color: var(--sm-alias-state-idle-primary);
+}
+
+/* Ongoing is the sole non-dot state: a quiet full ring sits behind a centered
+ * breathing arc while the complete glyph rotates continuously. Both animations
+ * share one 1.5s period so pinning their start times aligns them together. */
+.sm-state-dot-spinner {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-state-dot-spinner-motion {
+  transform-origin: center;
+  animation: sm-state-dot-spin 1.5s linear infinite;
+}
+
+.sm-state-dot-spinner-track,
+.sm-state-dot-spinner-arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sm-state-dot-spinner-track {
+  opacity: 0.25;
+}
+
+.sm-state-dot-spinner-arc {
+  stroke-dasharray: 12 150;
+  animation: sm-state-dot-dash 1.5s ease-in-out infinite;
+}
+
+@keyframes sm-state-dot-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sm-state-dot-dash {
+  0% {
+    stroke-dasharray: 12 150;
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: 24 150;
+    stroke-dashoffset: -6;
+  }
+
+  100% {
+    stroke-dasharray: 12 150;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-state-dot-spinner-motion,
+  .sm-state-dot-spinner-arc {
+    animation: none;
+  }
+
+  .sm-state-dot-spinner-arc {
+    stroke-dasharray: 18 150;
+    stroke-dashoffset: -3;
+  }
+}
+
+.sm-state-dot-step { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 50%; corner-shape: round; border: 1.5px solid var(--sm-alias-label-tertiary); color: var(--sm-alias-label-primary-foreground); }
+.sm-state-dot-step[data-state='done'] { border-color: var(--sm-alias-state-success-primary); background: var(--sm-alias-state-success-primary); }
+.sm-state-dot-step[data-state='error'] { border-color: var(--sm-alias-state-error-primary); background: var(--sm-alias-state-error-primary); }
+.sm-state-dot-step[data-state='warning'] { border-color: var(--sm-alias-state-warn-primary); }

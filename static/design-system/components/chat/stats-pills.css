@@ -1,0 +1,64 @@
+/* Ported from deepseek-harness/packages/client/ui-chat/src/client/chat/StatsPills.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Composer statistics use compact controls; their click-open panels share
+   stat-dialog.module.css. */
+
+/* Entry root and dialog anchor: shrink-wraps its pill so the panel clamp
+   measures the pill. */
+.sm-chat-stats-pills-anchor {
+  display: inline-flex;
+  min-width: 0;
+  font-size: calc(var(--sm-content-font-size-secondary, 13px) - 1px);
+  line-height: calc(20px + var(--sm-content-font-delta-secondary, 0px));
+}
+
+.sm-chat-stats-pills-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 1px 8px;
+  border: none;
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+.sm-chat-stats-pills-pill svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* Only the button form (a pill with dialog rows to open) invites interaction;
+   the static span form keeps the resting tertiary reading. */
+button.sm-chat-stats-pills-pill {
+  cursor: pointer;
+}
+
+button.sm-chat-stats-pills-pill[aria-expanded='true'] {
+  background: var(--sm-alias-interactive-bg-hover);
+  color: var(--sm-alias-label-secondary);
+}
+
+@media (hover: hover) {
+  button.sm-chat-stats-pills-pill:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-chat-stats-pills-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sm-chat-stats-pills-sep {
+  color: var(--sm-alias-separator-primary);
+  margin: 0 6px;
+}

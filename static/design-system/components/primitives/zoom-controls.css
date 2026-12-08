@@ -1,0 +1,55 @@
+/* Ported from deepseek-harness/packages/client/ui-primitives/src/client/ZoomControls.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Zero specificity lets an owner className move the toolbar regardless of stylesheet order. */
+:where(.sm-zoom-controls-panel) {
+  bottom: 14px;
+}
+
+.sm-zoom-controls-panel {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 50%;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  /* TODO: replace this border and the literal shadow with `border: 0` and `--sm-elevation-panel`
+   * (docs/web-styling.md#component-rules), with visual review of the document preview. */
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: var(--sm-radius-lg);
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-bg-layer-1);
+  box-shadow: 0 8px 24px light-dark(#0000001a, #00000060), 0 2px 5px light-dark(#00000009, #00000035);
+  font-size: 12px;
+  line-height: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px) scale(0.98);
+  transition: opacity 160ms ease-in, transform 160ms cubic-bezier(0.4, 0, 1, 1);
+  will-change: opacity, transform;
+}
+
+.sm-zoom-controls-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity 140ms ease-out, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sm-zoom-controls-control-anchor { display: flex; }
+.sm-zoom-controls-zoom-button { width: 28px; padding: 0; flex: none; }
+.sm-zoom-controls-percent { display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 58px; padding-inline: 6px; font-variant-numeric: tabular-nums; }
+.sm-zoom-controls-zoom-menu { min-width: 112px; }
+
+@media (hover: none), (pointer: coarse) {
+  .sm-zoom-controls-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-zoom-controls-panel,
+  .sm-zoom-controls-visible { transition-duration: 0.01ms; }
+}

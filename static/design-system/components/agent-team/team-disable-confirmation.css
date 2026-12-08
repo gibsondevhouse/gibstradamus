@@ -1,0 +1,32 @@
+/* Ported from deepseek-harness/packages/client/ui-agent-team/src/client/TeamDisableConfirmation.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+.sm-agent-team-team-disable-confirmation-dialog {
+  width: min(440px, 100%);
+  max-height: 100%;
+}
+
+.sm-agent-team-team-disable-confirmation-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sm-agent-team-team-disable-confirmation-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--sm-alias-label-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.sm-agent-team-team-disable-confirmation-copy p {
+  margin: 0;
+}
+
+.sm-agent-team-team-disable-confirmation-copy p + p {
+  margin-top: 12px;
+}
+
+.sm-agent-team-team-disable-confirmation-error {
+  color: var(--sm-alias-state-error-primary);
+  overflow-wrap: anywhere;
+}

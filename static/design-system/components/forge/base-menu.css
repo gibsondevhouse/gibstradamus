@@ -1,0 +1,143 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/BaseMenu.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The head and base branch triggers in the local changes header and their searchable menus. */
+/* Both triggers shorten together in a narrow pane, so neither name disappears before the other. */
+.sm-forge-base-menu-anchor,
+.sm-forge-base-menu-head-anchor {
+  flex: 0 1 auto;
+  min-width: 3.5em;
+}
+
+.sm-forge-base-menu-anchor {
+  max-width: min(60%, 320px);
+}
+
+.sm-forge-base-menu-head-anchor {
+  max-width: min(46%, 260px);
+}
+
+.sm-forge-base-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 26px;
+  padding: 0 6px 0 8px;
+  border: 0.5px solid var(--sm-alias-border-l2);
+  border-radius: var(--sm-radius-sm);
+  background: transparent;
+  color: var(--sm-alias-label-primary);
+  font: inherit;
+  font-family: var(--sm-font-family-code);
+  cursor: pointer;
+}
+
+.sm-forge-base-menu-trigger[aria-expanded='true'] {
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+@media (hover: hover) {
+  .sm-forge-base-menu-trigger:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-forge-base-menu-trigger:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+.sm-forge-base-menu-trigger svg {
+  flex: none;
+}
+
+.sm-forge-base-menu-trigger-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-base-menu-missing .sm-forge-base-menu-trigger-name {
+  color: var(--sm-alias-label-secondary);
+  text-decoration: line-through;
+}
+
+.sm-forge-base-menu-warning {
+  color: var(--sm-alias-state-warn-primary);
+}
+
+.sm-forge-base-menu-menu {
+  width: min(380px, calc(100vw - 24px));
+}
+
+.sm-forge-base-menu {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  color: var(--sm-alias-label-primary);
+  font-size: 12px;
+}
+
+.sm-forge-base-menu-rows {
+  max-height: 320px;
+  overflow: auto;
+  padding: 0 4px 4px;
+}
+
+.sm-forge-base-menu-label {
+  padding: 6px 8px 4px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.sm-forge-base-menu-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sm-forge-base-menu-name {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--sm-font-family-code);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-forge-base-menu-tag {
+  flex: none;
+  padding: 0 5px;
+  border-radius: var(--sm-radius-xs);
+  background: var(--sm-alias-interactive-bg-hover);
+  color: var(--sm-alias-label-secondary);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.sm-forge-base-menu-check {
+  flex: none;
+  margin-left: auto;
+  color: var(--sm-alias-state-business-primary);
+}
+
+.sm-forge-base-menu-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  color: var(--sm-alias-label-secondary);
+}
+
+.sm-forge-base-menu-note {
+  padding: 8px 12px;
+  border-top: 0.5px solid var(--sm-alias-border-l3);
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+  line-height: 16px;
+}

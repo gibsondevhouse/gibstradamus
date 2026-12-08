@@ -1,0 +1,367 @@
+/* Ported from deepseek-harness/packages/extensions/ui-cordis/src/client/CordisPanel.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Sidebar-foot Cordis action and the fixed list it opens above the footer. */
+
+.sm-cordis-panel-layer {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 42px;
+  margin: 8px 0 0;
+}
+
+.sm-cordis-panel-footer-buttons {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.sm-cordis-panel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% + 4px);
+  height: 42px;
+  margin: 0 -2px;
+  padding: 0 10px 0 8px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--sm-alias-label-primary);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+@media (hover: hover) {
+  .sm-cordis-panel-badge:hover {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-cordis-panel-badge[data-active] {
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+.sm-cordis-panel-badge-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-cordis-panel-badge-count {
+  flex: none;
+  margin-left: auto;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-cordis-panel-layer.sm-cordis-panel-rail {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+}
+
+.sm-cordis-panel-rail .sm-cordis-panel-badge {
+  justify-content: center;
+  gap: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.sm-cordis-panel-rail .sm-cordis-panel-footer-buttons {
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Fixed so the sidebar's overflow clip cannot cut the 420px surface; the
+   left/bottom offsets are measured from the trigger before paint. */
+.sm-cordis-panel {
+  position: fixed;
+  isolation: isolate;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 420px;
+  max-width: calc(100vw - 24px);
+  max-height: 60vh;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  --sm-elevation-stroke-color: var(--sm-alias-border-l1);
+  box-shadow: var(--sm-elevation-prominent);
+  /* Only `.body` scrolls; the header remains fixed above it. */
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+}
+
+.sm-cordis-panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--sm-specific-menu);
+  backdrop-filter: var(--sm-menu-backdrop-filter);
+  content: '';
+  pointer-events: none;
+}
+
+.sm-cordis-panel-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+
+.sm-cordis-panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 12px 12px;
+}
+
+.sm-cordis-panel-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-cordis-panel-note,
+.sm-cordis-panel-read-error {
+  margin: 4px 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-label-tertiary);
+}
+
+.sm-cordis-panel-read-error {
+  color: var(--sm-alias-state-error-primary);
+}
+
+/* Session headings replace per-row ownership markers. */
+.sm-cordis-panel-group {
+  margin: 8px 0 8px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--sm-alias-label-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sm-cordis-panel-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-cordis-panel-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 12px 10px;
+  border: 0.5px solid var(--sm-alias-border-l4);
+  border-radius: 12px;
+}
+
+.sm-cordis-panel-row[data-cordis-awaiting] {
+  border-color: var(--sm-alias-state-business-primary);
+}
+
+.sm-cordis-panel-row-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-cordis-panel-row-id {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+  font-family: var(--sm-font-family-code);
+  font-size: 11px;
+  line-height: 20px;
+}
+
+.sm-cordis-panel-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--sm-alias-label-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-cordis-panel-row-status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  font-size: 11px;
+  line-height: 20px;
+  color: var(--sm-alias-label-caption);
+}
+
+.sm-cordis-panel-row-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.sm-cordis-panel-version-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sm-alias-label-caption);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.sm-cordis-panel-version-picker select {
+  min-width: 0;
+  flex: 1;
+  height: 26px;
+  padding: 0 8px;
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  font: inherit;
+}
+
+.sm-cordis-panel-row-purpose {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-label-tertiary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-cordis-panel-row-error {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-cordis-panel-row-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sm-cordis-panel-transition {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--sm-alias-label-caption);
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.sm-cordis-panel-transition-actions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.sm-cordis-panel-transition-actions button {
+  padding: 2px 8px;
+  border: 0.5px solid var(--sm-alias-border-l3);
+  border-radius: 999px;
+  corner-shape: round;
+  background: transparent;
+  color: var(--sm-alias-label-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-cordis-panel-transition-actions button:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+}
+
+.sm-cordis-panel-transition-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.sm-cordis-panel-active-version {
+  color: var(--sm-alias-label-caption);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+/* Matches GoalBar's action controls: compact circular icons whose visible copy
+   lives in a tooltip and accessible name. */
+.sm-cordis-panel-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  corner-shape: round;
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sm-cordis-panel-action-button:hover:not(:disabled) {
+    background: var(--sm-alias-interactive-bg-hover);
+    color: var(--sm-alias-label-secondary);
+  }
+}
+
+.sm-cordis-panel-action-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.sm-cordis-panel-double-check {
+  position: relative;
+  display: inline-block;
+  width: 17px;
+  height: 14px;
+}
+
+.sm-cordis-panel-double-check svg {
+  position: absolute;
+  top: 1px;
+}
+
+.sm-cordis-panel-double-check svg:first-child {
+  left: 0;
+  opacity: 0.7;
+}
+
+.sm-cordis-panel-double-check svg:last-child {
+  left: 5px;
+}

@@ -1,0 +1,209 @@
+/* Ported from deepseek-harness/packages/experimental/client-ui-forge/src/client/ChangeRequestOverview.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* Overview rows of an expanded change request card and the menus they open. */
+
+/* A row that anchors its menu keeps the card's row grid. */
+.sm-forge-change-request-overview-row-anchor {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+/* Overlapping reviewer avatars at the end of the review row. */
+.sm-forge-change-request-overview-avatars {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sm-forge-change-request-overview-avatars > .sm-forge-change-request-overview-avatar + .sm-forge-change-request-overview-avatar {
+  margin-left: -5px;
+}
+
+.sm-forge-change-request-overview-avatars > .sm-forge-change-request-overview-avatar {
+  box-shadow: 0 0 0 1.5px var(--forge-card-surface, var(--sm-alias-bg-layer-1));
+}
+
+.sm-forge-change-request-overview-more-count {
+  margin-left: 4px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-forge-change-request-overview-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--sm-alias-interactive-bg-active);
+  color: var(--sm-alias-label-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  object-fit: cover;
+}
+
+/* The update action named at the end of the merge row. */
+.sm-forge-change-request-overview-action {
+  color: var(--sm-alias-link);
+  white-space: nowrap;
+}
+
+.sm-forge-change-request-overview-menu {
+  width: min(300px, calc(100vw - 24px));
+  max-height: min(420px, calc(100vh - 48px));
+}
+
+.sm-forge-change-request-overview-menu-label {
+  padding: 6px 8px 2px;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.sm-forge-change-request-overview-menu-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  color: var(--sm-alias-label-secondary);
+  font-size: 12px;
+}
+
+.sm-forge-change-request-overview-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.sm-forge-change-request-overview-check-time {
+  flex: none;
+  margin-left: auto;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A reviewer is information, not a choice, so it sits in the menu's row geometry without a hover. */
+.sm-forge-change-request-overview-reviewer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.sm-forge-change-request-overview-who {
+  display: inline-flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 6px;
+  min-width: min(6ch, 100%);
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-forge-change-request-overview-kind {
+  flex: none;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* The outcome, then a note when it was given on an older commit, on one line. */
+.sm-forge-change-request-overview-outcome {
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--sm-alias-label-secondary);
+  white-space: nowrap;
+}
+
+.sm-forge-change-request-overview-outcome [data-tone='success'] {
+  color: var(--sm-alias-state-success-primary);
+}
+
+.sm-forge-change-request-overview-outcome [data-tone='error'] {
+  color: var(--sm-alias-state-error-primary);
+}
+
+.sm-forge-change-request-overview-outcome [data-tone='pending'] {
+  color: var(--sm-alias-state-warn-label);
+}
+
+.sm-forge-change-request-overview-older {
+  color: var(--sm-alias-label-tertiary);
+  font-size: 11px;
+}
+
+.sm-forge-change-request-overview-older::before {
+  content: '· ';
+}
+
+.sm-forge-change-request-overview-menu-search {
+  padding: 4px 4px 6px;
+}
+
+.sm-forge-change-request-overview-menu-search > .sm-input-wrap {
+  display: flex;
+  width: 100%;
+}
+
+.sm-forge-change-request-overview-menu-status > button {
+  flex: none;
+  margin-left: auto;
+}
+
+.sm-forge-change-request-overview-menu-rows {
+  max-height: 280px;
+  overflow: auto;
+}
+
+.sm-forge-change-request-overview-candidate {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sm-forge-change-request-overview-badge {
+  flex: none;
+  padding: 0 5px;
+  border-radius: var(--sm-radius-xs);
+  background: var(--sm-alias-interactive-bg-hover);
+  color: var(--sm-alias-label-secondary);
+  font-size: 11px;
+  line-height: 17px;
+}
+
+/* An issue the change request closes, named by its number; a closed one takes the merged tone. */
+.sm-forge-change-request-overview-issue {
+  border-radius: var(--sm-radius-xs);
+  color: var(--sm-alias-link);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.sm-forge-change-request-overview-issue[data-state='closed'] {
+  color: var(--sm-alias-state-done-primary);
+}
+
+@media (hover: hover) {
+  .sm-forge-change-request-overview-issue:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.sm-forge-change-request-overview-issue:focus-visible {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: 1px;
+}

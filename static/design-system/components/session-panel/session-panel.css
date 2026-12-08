@@ -1,0 +1,558 @@
+/* Ported from deepseek-harness/packages/client/ui-session-panel/src/client/SessionPanel.module.css (MIT, see design-system/NOTICE.md) by port/port.py. */
+/* The panel floats in the Chat View's aside layer, a zero-height box across
+   the top of the Chat frame that passes pointer events through. The layer
+   inherits the scrollport's --sm-conversation-viewport-height and
+   --sm-composer-height and publishes --sm-chat-aside-gutter, the inline
+   space between the transcript column and the frame's end edge. */
+
+/* The docked panel's inline metrics: 40px clear of the transcript column,
+   past its width handle, 8px from the end edge, and at least 300px wide. The
+   panel's width, the dock probe, and the reserve it asks the Conversation
+   body for all derive from them, so the gutter that docks the panel is
+   exactly the one that holds its minimum width. */
+[data-conversation-content],
+.sm-session-panel,
+.sm-session-panel-dock-probe {
+  --panel-clear: 40px;
+  --panel-edge: 8px;
+  --panel-min-width: 300px;
+}
+
+/* Whether the Conversation body's largest end reserve covers the docked
+   panel's gutter: 1px when it does, otherwise 0. The body's maximum is not
+   inherited and changes on every resize, so this step derives on the body
+   itself, and as a registered length it reaches the dock probe only when the
+   decision flips. */
+@property --sm-session-panel-reserve-room {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+[data-conversation-content] {
+  --sm-session-panel-reserve-room: clamp(
+    0px,
+    calc((var(--sm-chat-end-reserve-max, 0px) - var(--panel-clear) - var(--panel-edge) - var(--panel-min-width)) * 10000000 + 1px),
+    1px
+  );
+}
+
+/* The dock probe lives in the aside, not the message flow. Crossing its
+   threshold must not change the inherited style of every message. */
+[data-slot='conversation.chat.flow'] {
+  --sm-session-panel-reserve-room: initial;
+}
+
+/* While the docking preference is on, the dock probe carries a mark, and
+   the panel asks the Conversation body to keep the gutter that docks it:
+   the three metrics above, 348px. Where the gutter is narrower, the body
+   moves the transcript and the composer into the start gutter for it
+   (ui-conversation's end reserve) and makes no room when the start gutter
+   cannot give it. */
+[data-conversation-content]:has(.sm-session-panel-dock-probe[data-session-panel-reserve]) {
+  --sm-chat-end-reserve: calc(var(--panel-clear) + var(--panel-edge) + var(--panel-min-width));
+}
+
+.sm-session-panel {
+  position: absolute;
+  top: 12px;
+  right: var(--panel-edge);
+  box-sizing: border-box;
+  width: clamp(
+    var(--panel-min-width),
+    calc(var(--sm-chat-aside-gutter, 0px) - var(--panel-clear) - var(--panel-edge)),
+    360px
+  );
+  /* Stops above the composer stack, whose seat fades and takes presses across the body's full width. */
+  max-height: calc(var(--sm-conversation-viewport-height, 100dvh) - var(--sm-composer-height, 152px) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* The bar has a place of its own: the content keeps its width whether or not
+     the panel scrolls, and the end inset stays 8px. A transparent end border
+     over the panel's own background holds the bar 2px from the edge, as the
+     sidebar does, and the track margin keeps the thumb out of the rounded corners. */
+  scrollbar-gutter: stable;
+  --sm-scrollbar-thumb: var(--sm-alias-scrollbar-bg-l2);
+  --sm-scrollbar-thumb-hover: var(--sm-alias-scrollbar-hover-l2);
+  --sm-scrollbar-track-margin: 12px;
+  padding: 6px calc(8px - 2px - var(--sm-scrollbar-width)) 6px 8px;
+  border: 0;
+  border-right: 2px solid transparent;
+  /* The standard menu tier: a compact summary surface, not an enclosing panel. */
+  border-radius: var(--sm-radius-lg);
+  color: var(--sm-alias-label-primary);
+  background: var(--sm-alias-bg-layer-1);
+  box-shadow: var(--sm-elevation-panel);
+  pointer-events: auto;
+}
+
+/* A press that shows or hides the panel plays its entrance or exit: it
+   slides from or to the scrollport's end edge, across its own edge inset,
+   and fades. A longer slide would put the panel past that edge and give the
+   Conversation body a sideways scroll range, whose bar lifts the composer
+   while it shows. A panel that shows or hides for its room, as on a switch
+   to another Session or a resized window, carries no mark and does so at
+   once. A leaving panel takes no presses. */
+.sm-session-panel[data-session-panel-motion='enter'] {
+  animation: sm-session-panel-enter 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sm-session-panel[data-session-panel-motion='exit'] {
+  animation: sm-session-panel-exit 160ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+/* While the entrance or exit plays, the Conversation body moves the
+   transcript into or out of the panel's room over the same time and curve. */
+[data-conversation-content]:has(.sm-session-panel-dock-probe[data-session-panel-moving]) {
+  --sm-chat-end-reserve-transition: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Over the transcript the panel is narrower than docked, so it covers less of
+   the transcript, and takes the prominent elevation. */
+.sm-session-panel[data-session-panel='overlay'] {
+  width: min(280px, calc(100% - 2 * var(--panel-edge)));
+  box-shadow: var(--sm-elevation-prominent);
+}
+
+/* The dock probe tells the plugin whether the docked panel has room without
+   a pixel measurement: it is 1px wide while the gutter holds the panel's
+   minimum width, or while the Conversation body's largest end reserve covers
+   that gutter, and 0 otherwise, a width under 0 being used as 0. A size
+   observer on it therefore reports only when the docking decision flips,
+   not while the window resizes on one side of it or the transcript grows.
+   The second term does not depend on whether the body is making room, so
+   the room the transcript makes never changes the decision that asked for
+   it; it is the step the body takes its end inset from, so the probe has
+   room exactly where the body makes it. It has no height and takes no
+   pointer events. */
+.sm-session-panel-dock-probe {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: max(
+    calc(var(--sm-chat-aside-gutter, 0px) - var(--panel-clear) - var(--panel-edge) - var(--panel-min-width) + 1px),
+    var(--sm-session-panel-reserve-room)
+  );
+  max-width: 1px;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sm-session-panel-section {
+  position: relative;
+  padding: 4px 0 6px;
+  /* What its title row offers: nothing, unless the reader can move the section (see the rule before `.head`). */
+  --section-head-cursor: auto;
+  --section-grip-opacity: 0;
+  --section-trailing-visibility: visible;
+}
+
+/* Reordering. The dragged section dims, and the section the pointer is over
+   shows a 2px line on the edge the dragged one would land at: on the
+   hairline between two sections, or 1px outside the first and last. */
+.sm-session-panel-section[data-dragging] {
+  opacity: 0.5;
+}
+
+.sm-session-panel-section[data-drop-target]::after {
+  position: absolute;
+  right: 6px;
+  left: 6px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--sm-alias-state-business-primary);
+  content: '';
+  pointer-events: none;
+}
+
+.sm-session-panel-section[data-drop-target='before']::after {
+  top: -1px;
+}
+
+.sm-session-panel-section[data-drop-target='after']::after {
+  bottom: -2px;
+}
+
+/* The copy of a title row that follows the pointer during a drag. */
+.sm-session-panel-drag-preview {
+  border-radius: var(--sm-radius-sm);
+  background: var(--sm-alias-bg-layer-1);
+}
+
+/* Only the body outlet counts, not the title's actions. A winner may be
+   plain text; an empty item is not content, but a direct error marker is.
+   A shared section forwards its row outlet as its only element. */
+.sm-session-panel-section:not(:has(> .sm-session-panel-body > [data-slot] > :not([data-slot-item]:empty))),
+.sm-session-panel-section:has(> .sm-session-panel-body > [data-slot] > * > [data-slot]:only-child:empty),
+.sm-session-panel-section:has(> .sm-session-panel-body > [data-slot] > * > [data-slot]:only-child > [data-slot-item]:empty):not(:has(> .sm-session-panel-body > [data-slot] > * > [data-slot] > :not([data-slot-item]:empty))) {
+  display: none;
+}
+
+.sm-session-panel-section:nth-child(n + 2 of .sm-session-panel-section:has(> .sm-session-panel-body > [data-slot] > :not([data-slot-item]:empty)):not(
+  :has(> .sm-session-panel-body > [data-slot] > * > [data-slot]:only-child:empty),
+  :has(> .sm-session-panel-body > [data-slot] > * > [data-slot]:only-child > [data-slot-item]:empty):not(:has(> .sm-session-panel-body > [data-slot] > * > [data-slot] > :not([data-slot-item]:empty)))
+)) {
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--sm-alias-border-l2);
+}
+
+/* The box a title row's drag handle is placed in; the row of a section the reader can move shows the grab cursor. */
+.sm-session-panel-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  padding: 0 6px;
+  cursor: var(--section-head-cursor);
+}
+
+/* A drag changes the order only with another shown, movable section before
+   or after this one. Environment's title never has a handle. */
+.sm-session-panel-section:nth-child(n + 2 of .sm-session-panel-section:has(> .sm-session-panel-head > .sm-session-panel-grip):has(> .sm-session-panel-body > [data-slot] > :not([data-slot-item]:empty)):not(
+  :has(> .sm-session-panel-body > [data-slot] > * > [data-slot]:only-child:empty),
+  :has(> .sm-session-panel-body > [data-slot] > * > [data-slot]:only-child > [data-slot-item]:empty):not(:has(> .sm-session-panel-body > [data-slot] > * > [data-slot] > :not([data-slot-item]:empty)))
+)),
+.sm-session-panel-section:nth-last-child(n + 2 of .sm-session-panel-section:has(> .sm-session-panel-head > .sm-session-panel-grip):has(> .sm-session-panel-body > [data-slot] > :not([data-slot-item]:empty)):not(
+  :has(> .sm-session-panel-body > [data-slot] > * > [data-slot]:only-child:empty),
+  :has(> .sm-session-panel-body > [data-slot] > * > [data-slot]:only-child > [data-slot-item]:empty):not(:has(> .sm-session-panel-body > [data-slot] > * > [data-slot] > :not([data-slot-item]:empty)))
+)) {
+  --section-head-cursor: grab;
+  --section-grip-opacity: 1;
+  --section-trailing-visibility: hidden;
+}
+
+/* Secondary ink at medium weight: apart from the primary rows below and the tertiary counts beside it. */
+.sm-session-panel-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-secondary);
+  font: var(--sm-font-xxs-12);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Takes what the title leaves and clips first, so long progress never squeezes the title. */
+.sm-session-panel-actions {
+  display: inline-flex;
+  flex: 1 1000 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sm-session-panel-actions:has(> [data-slot]:empty) {
+  display: none;
+}
+
+/* The drag handle lies over the end of a draggable title row, in the column
+   of the rows' More buttons: a 24px box whose center is 14px from the row's
+   end. It is a mark, not a control: the whole title row is the drag source,
+   and the mark passes pointer events through to it and, at rest, to the
+   trailing content under it. It takes no room in the row, so the title's
+   trailing content runs to the row's end as it does without the handle. The
+   row's end shows one of the two: the trailing content at rest, and the
+   handle in its place while the pointer is over the title row and during a
+   drag. The hidden content keeps its box, so the title does not move. */
+.sm-session-panel-grip {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--sm-alias-label-tertiary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sm-session-panel-section[data-dragging] .sm-session-panel-grip {
+  opacity: 1;
+}
+
+.sm-session-panel-section[data-dragging] > .sm-session-panel-head > .sm-session-panel-actions {
+  visibility: hidden;
+}
+
+@media (hover: hover) {
+  .sm-session-panel-head:hover > .sm-session-panel-grip {
+    opacity: var(--section-grip-opacity);
+  }
+
+  .sm-session-panel-head:hover:has(> .sm-session-panel-grip) > .sm-session-panel-actions {
+    visibility: var(--section-trailing-visibility);
+  }
+}
+
+@keyframes sm-session-panel-enter {
+  from { opacity: 0; transform: translateX(var(--panel-edge)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes sm-session-panel-exit {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(var(--panel-edge)); }
+}
+
+/* Rows. The rows of every section share one look without sharing a
+   component: each contributor writes its row's markup and marks the parts,
+   and these rules lay them out.
+
+   [data-session-panel-row]        the row: one 28px line
+     [data-row-part='body']        the icon and the text; a <button> body is
+                                   the row's action, and its press area
+                                   covers the whole row
+       [data-row-part='icon']      a 16px glyph in the row ink
+       [data-row-part='content']   one line of text, clipped with an ellipsis
+       [data-row-part='lines']     in a two-line row, wraps the content and
+                                   the detail
+         [data-row-part='detail']  a second line in smaller tertiary type
+     [data-row-part='trailing']    a value or control after the text
+     [data-row-part='menu']        row actions, such as a More button
+
+   The icon's center sits 14px from the row's start and the menu's 14px from
+   its end, the columns the other panel rows align to. A row with an action
+   or a menu highlights as a whole; the trailing part and the menu sit above
+   the action's press area. A menu part that renders nothing counts as
+   absent: it takes no room and does not make the row highlight. A rule for
+   a part has the specificity of one class, so a row's own class adjusts it.
+
+   The fold control renders inside the `conversation.session.panel.fold`
+   Factory, which a section of another package calls, so `.panel` can lie
+   outside this package's style scope. The control therefore carries its own
+   class, `.fold`, and each rule it needs names it beside the `.panel` form
+   at the same specificity. */
+.sm-session-panel :where([data-session-panel-row]),
+.sm-session-panel-fold {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0 6px;
+  border-radius: var(--sm-radius-sm);
+  color: var(--sm-alias-label-primary);
+  font: var(--sm-font-xs-13);
+}
+
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='body']),
+.sm-session-panel-fold > :where([data-row-part='body']) {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 28px;
+}
+
+.sm-session-panel :where([data-session-panel-row] > button[data-row-part='body']),
+.sm-session-panel-fold > :where(button[data-row-part='body']) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sm-session-panel :where([data-session-panel-row] > button[data-row-part='body'])::after,
+.sm-session-panel-fold > :where(button[data-row-part='body'])::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.sm-session-panel :where([data-session-panel-row] > button[data-row-part='body']:focus-visible),
+.sm-session-panel-fold > :where(button[data-row-part='body']:focus-visible) {
+  outline: none;
+}
+
+.sm-session-panel :where([data-session-panel-row]:has(> button[data-row-part='body']:focus-visible)),
+.sm-session-panel-fold:where(:has(> button[data-row-part='body']:focus-visible)) {
+  outline: var(--sm-focus-ring-width) solid var(--sm-focus-ring-color, var(--sm-alias-state-business-primary));
+  outline-offset: -2px;
+}
+
+.sm-session-panel :where([data-session-panel-row] [data-row-part='icon']),
+.sm-session-panel-fold :where([data-row-part='icon']) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.sm-session-panel :where([data-session-panel-row] [data-row-part='icon']) svg {
+  width: 16px;
+  height: 16px;
+}
+
+.sm-session-panel :where([data-session-panel-row] [data-row-part='content']),
+.sm-session-panel-fold :where([data-row-part='content']) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A detail line under the content: the row grows by its 17px line and 4px
+   insets, and the icon keeps the first line's 20px box, so its center stays
+   level with that line. */
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='body']:has([data-row-part='detail'])) {
+  align-items: flex-start;
+  height: auto;
+  padding: 4px 0;
+}
+
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='body']:has([data-row-part='detail']) > [data-row-part='icon']) {
+  height: 20px;
+}
+
+.sm-session-panel :where([data-session-panel-row] [data-row-part='lines']) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sm-session-panel :where([data-session-panel-row] [data-row-part='detail']) {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sm-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='trailing'], [data-session-panel-row] > [data-row-part='menu']) {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='trailing']) {
+  color: var(--sm-alias-label-tertiary);
+}
+
+/* A 16px column, so the action's 24px target reaches past it without moving the glyph. */
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='menu']) {
+  justify-content: center;
+  width: 16px;
+}
+
+/* A shared menu button renders nothing while its target has no menu entries. */
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='menu']:is(:empty, :has(> [data-slot-factory]:only-child:empty))) {
+  display: none;
+}
+
+/* Row actions share the row's highlight: the glyph darkens on hover, without a fill. */
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='menu']) button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sm-radius-xs);
+  background: transparent;
+  color: var(--sm-alias-label-tertiary);
+  cursor: pointer;
+}
+
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='menu']) button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .sm-session-panel :where([data-session-panel-row]:hover:is(
+    :has(> button[data-row-part='body']),
+    :has(> [data-row-part='menu']:not(:empty)):not(:has(> [data-row-part='menu'] > [data-slot-factory]:only-child:empty))
+  )),
+  .sm-session-panel-fold:where(:hover) {
+    background: var(--sm-alias-interactive-bg-hover);
+  }
+
+  .sm-session-panel :where([data-session-panel-row] > [data-row-part='menu']) {
+    opacity: 0;
+  }
+
+  .sm-session-panel :where([data-session-panel-row]:hover > [data-row-part='menu'], [data-session-panel-row]:focus-within > [data-row-part='menu']) {
+    opacity: 1;
+  }
+
+  .sm-session-panel :where([data-session-panel-row] > [data-row-part='menu']) button:hover {
+    color: var(--sm-alias-label-primary);
+  }
+}
+
+/* An open menu keeps its row highlighted and its trigger visible after the
+   pointer leaves for the menu. Only the menu part counts: a body button that
+   discloses something else carries aria-expanded too, and its row highlights
+   on hover alone. */
+.sm-session-panel :where([data-session-panel-row]:has(> [data-row-part='menu'] [aria-expanded='true'])) {
+  background: var(--sm-alias-interactive-bg-hover);
+}
+
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='menu']:has([aria-expanded='true'])) {
+  opacity: 1;
+}
+
+.sm-session-panel :where([data-session-panel-row] > [data-row-part='menu']) button[aria-expanded='true'] {
+  color: var(--sm-alias-label-primary);
+}
+
+.sm-session-panel :where([data-session-panel-row]:has(> button[data-row-part='body']:active)),
+.sm-session-panel-fold:where(:has(> button[data-row-part='body']:active)) {
+  background: var(--sm-alias-interactive-bg-active);
+}
+
+/* A list's fold control (data-session-panel-row='fold'): the last row of a
+   list or of one of its groups, which shows the rows held back or folds them
+   again. It is quieter than a data row: the type of the counts beside the
+   section titles, with a 14px chevron in the icon column and the text where
+   the row names start. These rules follow the row rules they adjust, since
+   every rule for a part has the same specificity. */
+.sm-session-panel-fold {
+  color: var(--sm-alias-label-tertiary);
+  font: var(--sm-font-xxs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-session-panel-fold :where([data-row-part='icon']) svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sm-session-panel-fold:where(:has(> button:focus-visible)) {
+  color: var(--sm-alias-label-secondary);
+}
+
+@media (hover: hover) {
+  .sm-session-panel-fold:where(:hover) {
+    color: var(--sm-alias-label-secondary);
+  }
+}
