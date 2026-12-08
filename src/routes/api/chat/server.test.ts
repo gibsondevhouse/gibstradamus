@@ -123,7 +123,9 @@ describe('POST /api/chat', () => {
 					model: 'test-model',
 					promptTokens: 9,
 					evalTokens: 5,
-					totalDurationMs: 2
+					totalDurationMs: 2,
+					// From the first thinking token to the first reply token.
+					thinkingMs: expect.any(Number)
 				}
 			}
 		]);

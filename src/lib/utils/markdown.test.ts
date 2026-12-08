@@ -50,3 +50,29 @@ describe('splitMarkdownSegments', () => {
 		}
 	});
 });
+
+describe('task lists', () => {
+	it('renders items as state dots with their status, not checkboxes', () => {
+		const [segment] = splitMarkdownSegments(
+			'- [x] Buy oats\n- [ ] Fix the bike'
+		);
+		expect(segment.kind).toBe('html');
+		if (segment.kind !== 'html') return;
+		expect(segment.html).not.toContain('<input');
+		expect(segment.html).toContain('class="md-task-item" data-checked=""');
+		expect(segment.html).toContain(
+			'data-state="done" role="img" aria-label="Done"'
+		);
+		expect(segment.html).toContain(
+			'data-state="idle" role="img" aria-label="Not done"'
+		);
+		expect(segment.html).toContain('Fix the bike');
+	});
+
+	it('leaves ordinary lists alone', () => {
+		const [segment] = splitMarkdownSegments('- plain item');
+		expect(segment.kind === 'html' && segment.html).toContain(
+			'<li>plain item</li>'
+		);
+	});
+});

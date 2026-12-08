@@ -5,14 +5,21 @@ import { splitMarkdownSegments } from '#lib/utils/markdown';
 interface Props {
 	content: string;
 	isStreaming?: boolean;
+	/** compact: the design system's tighter variant, used for thinking. */
+	variant?: 'default' | 'compact';
 }
 
-let { content, isStreaming = false }: Props = $props();
+let { content, isStreaming = false, variant = 'default' }: Props = $props();
 
 const segments = $derived(splitMarkdownSegments(content));
 </script>
 
-<div class="sm-markdown-text-markdown" data-text-interaction-source="">
+<div
+	class="sm-markdown-text-markdown"
+	class:sm-markdown-text-compact={variant === 'compact'}
+	data-markdown-variant={variant === 'compact' ? 'compact' : undefined}
+	data-text-interaction-source=""
+>
 	{#each segments as segment, index (index)}
 		{#if segment.kind === 'code'}
 			<CodeBlock
@@ -26,3 +33,34 @@ const segments = $derived(splitMarkdownSegments(content));
 		{/if}
 	{/each}
 </div>
+
+<style>
+	/* Task lists: the to-do panel's state dots in place of bullets, centred on
+	   the first line of each item. */
+	.sm-markdown-text-markdown :global(ul:has(> li.md-task-item)) {
+		padding-inline-start: 0;
+		list-style: none;
+	}
+
+	.sm-markdown-text-markdown :global(li.md-task-item) {
+		position: relative;
+		padding-inline-start: 22px;
+	}
+
+	.sm-markdown-text-markdown :global(li.md-task-item::marker) {
+		content: none;
+	}
+
+	.sm-markdown-text-markdown :global(.md-task-mark) {
+		position: absolute;
+		left: 2px;
+		/* Half the line height, less half the dot. */
+		top: calc(0.5lh - 5px);
+		width: 10px;
+		height: 10px;
+	}
+
+	.sm-markdown-text-markdown :global(li.md-task-item[data-checked]) {
+		color: var(--sm-alias-label-secondary);
+	}
+</style>

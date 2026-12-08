@@ -5,6 +5,8 @@ export interface ChatTurnStats {
 	promptTokens?: number;
 	evalTokens?: number;
 	totalDurationMs?: number;
+	/** From the first thinking token to the first reply token. */
+	thinkingMs?: number;
 }
 
 export interface ChatMessage {

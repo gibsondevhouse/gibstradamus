@@ -125,6 +125,13 @@ export const POST: RequestHandler = async ({ request }) => {
 			let stats: ChatTurnStats | undefined;
 			let error: string | undefined;
 			let finished = false;
+			let thinkingStart: number | undefined;
+			let thinkingMs: number | undefined;
+			const closeThinking = () => {
+				if (thinkingStart !== undefined && thinkingMs === undefined) {
+					thinkingMs = Date.now() - thinkingStart;
+				}
+			};
 
 			send({
 				type: 'session',
@@ -151,19 +158,23 @@ export const POST: RequestHandler = async ({ request }) => {
 
 					const thinkingDelta = chunk.message?.thinking;
 					if (thinkingDelta) {
+						thinkingStart ??= Date.now();
 						thinking += thinkingDelta;
 						send({ type: 'thinking', delta: thinkingDelta });
 					}
 
 					const contentDelta = chunk.message?.content;
 					if (contentDelta) {
+						closeThinking();
 						content += contentDelta;
 						send({ type: 'content', delta: contentDelta });
 					}
 
 					if (chunk.done) {
 						finished = true;
+						closeThinking();
 						stats = {
+							thinkingMs,
 							model: chunk.model || model,
 							promptTokens: chunk.prompt_eval_count,
 							evalTokens: chunk.eval_count,

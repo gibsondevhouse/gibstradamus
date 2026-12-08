@@ -42,6 +42,18 @@ function createMarkdownInstance(): Marked {
 			html(token: Tokens.HTML | Tokens.Tag): string {
 				return escapeHtml(token.text);
 			},
+			// Task lists use the to-do panel's language: a done or idle state
+			// dot with its status as the accessible name, not a disabled
+			// browser checkbox.
+			checkbox(token: Tokens.Checkbox): string {
+				const label = token.checked ? 'Done' : 'Not done';
+				return `<span class="sm-state-dot md-task-mark" data-state="${token.checked ? 'done' : 'idle'}" role="img" aria-label="${label}"></span>`;
+			},
+			listitem(item: Tokens.ListItem): string {
+				const body = this.parser.parse(item.tokens);
+				if (!item.task) return `<li>${body}</li>\n`;
+				return `<li class="md-task-item"${item.checked ? ' data-checked=""' : ''}>${body}</li>\n`;
+			},
 			link(token: Tokens.Link): string {
 				const label = this.parser.parseInline(token.tokens);
 				const safe = isSafeHref(token.href);
@@ -91,6 +103,10 @@ export function sanitizeRenderedHtml(html: string): string {
 	return DOMPurify.sanitize(html, {
 		ADD_TAGS: ['svg', 'use'],
 		ADD_ATTR: [
+			'role',
+			'aria-label',
+			'data-state',
+			'data-checked',
 			'href',
 			'target',
 			'rel',

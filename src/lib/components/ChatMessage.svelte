@@ -2,6 +2,11 @@
 import MarkdownContent from '#lib/components/MarkdownContent.svelte';
 import type { ChatMessage } from '#lib/types';
 import { formatMessageTime } from '#lib/utils/time';
+import {
+	describeTurnError,
+	formatDuration,
+	thinkingSummary
+} from '#lib/utils/turn';
 
 interface Props {
 	message: ChatMessage;
@@ -19,11 +24,46 @@ const isStreaming = $derived(message.status === 'streaming');
 const hasThinking = $derived(
 	Boolean(message.thinking && message.thinking.trim().length > 0)
 );
-const thinkingSummary = $derived.by(() => {
-	if (!message.thinking) return '';
-	const singleLine = message.thinking.replace(/\s+/g, ' ').trim();
-	return singleLine.length > 140 ? `${singleLine.slice(0, 140)}…` : singleLine;
+/** The model is still reasoning: thinking has arrived, the reply has not. */
+const isThinking = $derived(isStreaming && hasThinking && !message.content);
+const summary = $derived(thinkingSummary(message.thinking ?? '', isThinking));
+// The server reports how long the model thought once the turn ends; until
+// then, time it here so the row can say so as soon as the reply starts.
+let thinkingStartedAt: number | undefined;
+let localThinkingMs = $state<number | undefined>(undefined);
+$effect(() => {
+	if (isThinking) {
+		thinkingStartedAt ??= Date.now();
+	} else if (thinkingStartedAt !== undefined && localThinkingMs === undefined) {
+		localThinkingMs = Date.now() - thinkingStartedAt;
+	}
 });
+const thinkingTitle = $derived.by(() => {
+	if (isThinking) return 'Thinking';
+	const ms = message.stats?.thinkingMs ?? localThinkingMs;
+	return ms ? `Thought for ${formatDuration(ms)}` : 'Thought';
+});
+const failure = $derived(
+	message.status === 'error' ? describeTurnError(message.error ?? '') : null
+);
+
+// The running row's clock: whole seconds since this turn started.
+let elapsedSeconds = $state(0);
+$effect(() => {
+	if (!isStreaming) return;
+	const started = message.createdAt;
+	const tick = () => {
+		elapsedSeconds = Math.max(0, Math.floor((Date.now() - started) / 1000));
+	};
+	tick();
+	const timer = setInterval(tick, 1000);
+	return () => clearInterval(timer);
+});
+const runningLabel = $derived(
+	elapsedSeconds >= 2
+		? `Working for ${formatDuration(elapsedSeconds * 1000)}`
+		: 'Working'
+);
 
 async function handleCopy() {
 	const textToCopy = message.content || message.thinking || '';
@@ -80,30 +120,32 @@ async function handleCopy() {
 		</div>
 	</div>
 {:else}
-	<div
-		class="sm-chat-view-flow-item"
-		data-chat-group-part="response"
-		data-chat-flow-kind="assistant-step"
-		data-chat-node-key={message.id}
-	>
-		<div class="sm-chat-assistant-markdown">
-			<div class="sm-chat-assistant-markdown-body">
-				{#if hasThinking}
+	{#if hasThinking}
+		<div
+			class="sm-chat-view-flow-item"
+			data-chat-flow-kind="assistant-step"
+			data-chat-group-part="reasoning"
+			data-chat-node-key={`${message.id}-reasoning`}
+		>
+			<div class="sm-chat-assistant-markdown">
+				<div class="sm-chat-assistant-markdown-body">
 					<div class="sm-chat-assistant-markdown-reasoning">
 						<div
 							class="sm-chat-reasoning-row"
 							data-variant="think"
-							data-state={isStreaming && !message.content ? 'running' : 'ok'}
+							data-state={isThinking ? 'running' : 'ok'}
 							data-preview={thinkingOpen ? undefined : ''}
+							data-expanded={thinkingOpen ? '' : undefined}
 						>
-							<div class="sm-disclosure-row">
+							<div class="sm-disclosure-row" data-open={thinkingOpen ? '' : undefined}>
 								<div class="sm-disclosure-row-header" data-disclosure-header="">
 									<button
 										type="button"
-										class="sm-disclosure-row-row sm-chat-reasoning-row-row"
+										class="sm-disclosure-row-row sm-chat-reasoning-row-row reasoning-toggle"
 										data-disclosure-row=""
 										data-expandable=""
 										aria-expanded={thinkingOpen}
+										aria-controls={`${message.id}-thinking`}
 										onclick={() => (thinkingOpen = !thinkingOpen)}
 									>
 										<span class="sm-disclosure-row-leading sm-chat-reasoning-row-leading">
@@ -127,10 +169,12 @@ async function handleCopy() {
 										</span>
 										<span class="sm-text-shimmer">
 											<span class="sm-text-shimmer-content">
-												<span class="sm-text-shimmer-text sm-disclosure-row-title sm-chat-reasoning-row-title">
-													{isStreaming && !message.content ? 'Thinking' : 'Thought'}
+												<span
+													class="sm-text-shimmer-text sm-disclosure-row-title sm-chat-reasoning-row-title reasoning-title"
+												>
+													{thinkingTitle}
 												</span>
-												{#if !thinkingOpen && thinkingSummary}
+												{#if !thinkingOpen && summary}
 													<span
 														class="sm-chat-reasoning-row-separator"
 														data-shimmer-decoration=""
@@ -138,7 +182,7 @@ async function handleCopy() {
 													></span>
 													<span class="sm-chat-reasoning-row-summary">
 														<span class="sm-chat-reasoning-row-summary-text">
-															{thinkingSummary}
+															{summary}
 														</span>
 													</span>
 												{/if}
@@ -147,38 +191,104 @@ async function handleCopy() {
 									</button>
 								</div>
 								{#if thinkingOpen}
-									<div class="sm-chat-reasoning-row-body">
-										<p class="thinking-plain">{message.thinking}</p>
+									<div
+										id={`${message.id}-thinking`}
+										class="sm-chat-reasoning-row-think-body thinking-body"
+										data-text-interaction-source=""
+									>
+										<MarkdownContent
+											content={message.thinking ?? ''}
+											variant="compact"
+											isStreaming={isThinking}
+										/>
 									</div>
 								{/if}
 							</div>
 						</div>
 					</div>
-				{/if}
+				</div>
+			</div>
+		</div>
+	{/if}
 
-				{#if message.content}
+	{#if message.content}
+		<div
+			class="sm-chat-view-flow-item"
+			data-chat-group-part="response"
+			data-chat-flow-kind="assistant-step"
+			data-chat-node-key={message.id}
+		>
+			<div class="sm-chat-assistant-markdown">
+				<div class="sm-chat-assistant-markdown-body">
 					<MarkdownContent content={message.content} {isStreaming} />
-				{:else if isStreaming && !hasThinking}
-					<div class="sm-chat-assistant-markdown-streaming-status">
-						<span class="sm-conversation-input-bar-pending" aria-hidden="true"></span>
-						<span>Thinking…</span>
-					</div>
-				{/if}
+				</div>
+			</div>
+		</div>
+	{/if}
 
-				{#if message.status === 'stopped'}
-					<span class="sm-chat-assistant-markdown-stopped">Stopped</span>
-				{/if}
-
-				{#if message.status === 'error' && message.error}
-					<div class="sm-conversation-input-bar-notice" role="alert">
-						{message.error}
-					</div>
+	{#if failure}
+		<div
+			class="sm-chat-view-flow-item turn-error-item"
+			data-chat-flow-kind="turn-error"
+			data-chat-node-key={`${message.id}-error`}
+		>
+			<div class="sm-chat-message-item-turn-error-row" role="alert">
+				<span
+					class="sm-state-dot sm-chat-message-item-turn-error-dot"
+					data-state="error"
+					style="width: 10px; height: 10px"
+					aria-hidden="true"
+				></span>
+				<div class="sm-chat-message-item-turn-error-copy">
+					<span class="sm-chat-message-item-turn-error-title">{failure.title}</span>
+					<span class="sm-chat-message-item-turn-error-message">{failure.message}</span>
+				</div>
+				{#if failure.detail}
+					<code class="sm-chat-message-item-turn-error-code error-detail" title={failure.detail}>
+						{failure.detail}
+					</code>
 				{/if}
 			</div>
 		</div>
-	</div>
+	{/if}
 
-	{#if !isStreaming}
+	{#if isStreaming}
+		<div class="sm-chat-view-running" data-chat-running="">
+			<span
+				class="sm-chat-accessibility-visually-hidden"
+				role="status"
+				aria-live="polite"
+				aria-atomic="true"
+			>
+				Working
+			</span>
+			<span class="sm-chat-view-running-divider" aria-hidden="true"></span>
+			<span class="sm-chat-view-running-content" aria-hidden="true">
+				<span class="sm-chat-view-running-icon">
+					<svg
+						class="sm-icon sm-chat-view-running-mark-still"
+						width="14"
+						height="14"
+						aria-hidden="true"
+					>
+						<use href="#sm-icon-sparkle-regular" />
+					</svg>
+				</span>
+				<span class="sm-text-shimmer sm-chat-view-running-text" data-shimmer="true">
+					<span class="sm-text-shimmer-content">
+						<span class="sm-text-shimmer-text">{runningLabel}</span>
+					</span>
+					<span class="sm-text-shimmer-decoration" inert>
+						<span class="sm-text-shimmer-sweep">
+							<span class="sm-text-shimmer-content sm-text-shimmer-highlight">
+								<span class="sm-text-shimmer-text" data-shimmer-text={runningLabel}></span>
+							</span>
+						</span>
+					</span>
+				</span>
+			</span>
+		</div>
+	{:else}
 		<div
 			class="sm-chat-view-flow-item"
 			data-chat-flow-kind="turn-tail"
@@ -186,9 +296,14 @@ async function handleCopy() {
 		>
 			<div
 				class="sm-chat-turn-tail-node-view"
-				data-actions-reveal={isLatest ? 'always' : 'hover'}
+				data-actions-reveal={isLatest || message.status === 'stopped'
+					? 'always'
+					: 'hover'}
 			>
-				<div class="sm-chat-message-icon-actions sm-chat-turn-tail-node-view-actions" data-clock="end">
+				<div
+					class="sm-chat-message-icon-actions sm-chat-turn-tail-node-view-actions"
+					data-clock="end"
+				>
 					{#if message.content}
 						<button
 							type="button"
@@ -206,49 +321,83 @@ async function handleCopy() {
 							</svg>
 						</button>
 					{/if}
-					<span class="sm-chat-message-icon-actions-end-info">
+					<span class="sm-chat-message-icon-actions-end-info tail-info">
+						{#if message.status === 'stopped'}
+							<span class="sm-chat-message-icon-actions-time-end">Stopped</span>
+						{/if}
 						{#if message.stats?.evalTokens}
-							<span class="sm-chat-message-icon-actions-time-end">
-								{message.stats.evalTokens} tok
+							<span
+								class="sm-chat-message-icon-actions-time-end"
+								title={`${message.stats.evalTokens} tokens from ${message.stats.model}`}
+							>
+								{message.stats.evalTokens.toLocaleString('en-US')} tokens
 							</span>
 						{/if}
-						<span class="sm-chat-message-icon-actions-time-end">
-							{message.status === 'stopped' ? 'Stopped' : formattedTime}
-						</span>
+						<span class="sm-chat-message-icon-actions-time-end">{formattedTime}</span>
 					</span>
 				</div>
+				<span class="sm-chat-accessibility-visually-hidden" role="status">
+					{copied ? 'Copied' : ''}
+				</span>
 			</div>
 		</div>
 	{/if}
 {/if}
 
 <style>
-	.sm-disclosure-row-row {
+	/* The disclosure row as a real button: drop the UA chrome, keep the row. */
+	.reasoning-toggle {
 		width: 100%;
 		border: 0;
+		padding: 0;
 		background: transparent;
+		font: inherit;
 		text-align: left;
 	}
 
-	.sm-chat-reasoning-row-body {
-		padding: 6px 0 6px 22px;
-		color: var(--sm-alias-label-tertiary);
-		font-size: 13px;
-		line-height: 20px;
+	.reasoning-title {
+		font-variant-numeric: tabular-nums;
 	}
 
-	.thinking-plain {
-		margin: 0;
-		white-space: pre-wrap;
+	/* Open, the row shows its chevron at rest: it is the way back. */
+	.sm-chat-reasoning-row[data-expanded] .sm-disclosure-row-icon-idle {
+		opacity: 0;
+	}
+
+	.sm-chat-reasoning-row[data-expanded] .sm-disclosure-row-chevron-hover {
+		opacity: 1;
+	}
+
+	/* Thinking reads one tier under the reply, as the row's summary does. */
+	.thinking-body {
+		color: var(--sm-alias-label-secondary);
+		font-size: var(--sm-content-font-size-secondary, 13px);
+		line-height: calc(20px + var(--sm-content-font-delta-secondary, 0px));
 		overflow-wrap: anywhere;
 	}
 
-	.sm-chat-assistant-markdown-streaming-status {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		color: var(--sm-alias-label-tertiary);
-		font-size: 13px;
-		line-height: 20px;
+	.thinking-body :global(.sm-markdown-text-markdown) {
+		font-size: inherit;
+		line-height: inherit;
+		color: inherit;
+	}
+
+	/* A failure closes the turn, so it takes the response gap, not the row gap. */
+	.turn-error-item {
+		--sm-chat-flow-gap: 12px;
+	}
+
+	/* The raw cause sits under the message, so a long one never squeezes it. */
+	.error-detail {
+		grid-column: 2;
+		min-width: 0;
+		line-height: inherit;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.tail-info {
+		font-variant-numeric: tabular-nums;
 	}
 </style>
