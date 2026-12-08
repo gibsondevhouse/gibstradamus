@@ -16,7 +16,8 @@
 		"lint": "biome check .",
 		"format": "biome format --write .",
 		"test": "vitest run",
-		"gate": "pnpm lint && pnpm check && pnpm test && pnpm build"
+		"test:e2e": "playwright test",
+		"gate": "pnpm lint && pnpm check && pnpm test && pnpm build && pnpm test:e2e"
 	},
 	"dependencies": {
 		"dompurify": "^3.5.1",
@@ -26,6 +27,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.10",
+		"@playwright/test": "^1.65.2",
 		"@sveltejs/adapter-node": "^6.0.7",
 		"@sveltejs/kit": "^3.5.2",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",

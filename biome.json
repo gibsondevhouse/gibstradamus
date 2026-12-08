@@ -6,7 +6,7 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["src/**", "*.config.*", "package.json"]
+		"includes": ["src/**", "e2e/**", "*.config.*", "package.json"]
 	},
 	"formatter": {
 		"enabled": true,

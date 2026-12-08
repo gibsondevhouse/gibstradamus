@@ -18,13 +18,16 @@ A single-user, local-only AI chat app. SvelteKit (Svelte 5 runes) and strict Typ
 - `src/lib/utils/`: NDJSON parser, markdown pipeline, Shiki, time formatting.
 - `static/design-system/`: vendored copy of Skill Monger from `gdh-dev/apps/desktop/ui/design-system/`. Do not edit it by hand; use its classes. Its CSS is loaded once, by the import in `src/routes/+layout.svelte`, which the build bundles into one hashed, compressed file; do not add a `<link>` to it. Its two scripts load deferred from `src/app.html`.
 - Tests sit next to the code as `*.test.ts` (Vitest, node environment).
+- `e2e/`: Playwright browser tests (`*.e2e.ts`) against the built app and `e2e/fake-ollama.mjs`, a stand-in Ollama with fixed replies. They use the installed Chrome and a throwaway database in `.e2e-data/`.
+- `DESIGN.md`: how this app uses the design system. Read it before adding UI.
 
 ## Run and verify
 
 ```
 pnpm install
 pnpm dev
-pnpm gate        # lint, typecheck, test, build: the check command
+pnpm test:e2e    # browser tests only (builds first; ports 4319 and 4320)
+pnpm gate        # lint, typecheck, unit tests, build, browser tests: the check command
 ```
 
 ## Done means checked
@@ -51,11 +54,13 @@ pnpm gate        # lint, typecheck, test, build: the check command
 13. **A silent reply ends.** If Ollama sends nothing for `OLLAMA_IDLE_TIMEOUT` seconds the request is aborted and the reply is saved as an error. Enforced by `src/routes/api/chat/server.test.ts`.
 14. **The transcript is not a live region; one announcer is.** A finished reply is spoken once through the polite status region in `ChatView.svelte` (`toAnnouncement`), failures through `role="alert"`, and "Working" once per turn. Never put `aria-live` or `role="log"` on streaming text. Every message has a visually hidden heading, and every control has a name. `toAnnouncement` is enforced by `src/lib/utils/turn.test.ts`; the rest is checked by hand with the keyboard and a screen reader.
 15. **A streaming reply does not redo finished work.** Tokens are applied once per frame (`coalesceEvents`), and settled markdown blocks are rendered once and kept (`createStreamingMarkdown`); the finished reply gets one exact render. The streamed result must match a full render at every step. Enforced by `src/lib/utils/markdown.test.ts` and `src/lib/chat/batch.test.ts`.
+16. **Every change request carries a JSON body.** Use `sendJson` (`src/lib/chat/api.ts`) for POST, PATCH and DELETE. A built SvelteKit app refuses those without a content type, so a bodiless request works under `pnpm dev` and returns 403 under `pnpm start`. Enforced by `src/lib/chat/api.test.ts` and by `e2e/chat.e2e.ts`, which runs the built app.
+17. **What works in dev must be proven in the build.** A change to sending, saving, stopping, retrying, renaming or deleting gets a browser test in `e2e/`. Enforced by `pnpm gate`.
 
 ## Decisions already made
 
 - Local-only, single user. No accounts, no hosting.
-- Test class A (the gdh-dev testing standard): unit tests on logic, route tests on `/api/chat`, negative tests per boundary; Playwright E2E on the send path is still owed.
+- Test class A (the gdh-dev testing standard): unit tests on logic, route tests on the API, negative tests per boundary, and Playwright browser tests on send, reload, retry, stop, search and delete.
 - Biome for lint and format, not ESLint and Prettier.
 - Skill Monger design system, dark only. The sidebar follows its app frame and workspace browser (280px, 56px rail under 1024px, drawer under 768px).
 - One model: the one in `OLLAMA_MODEL`. There is no model picker, and the server ignores any model the browser names. The composer shows how full the context window is (`contextUsage`, a bar and a percentage), not the model's name.

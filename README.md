@@ -31,6 +31,8 @@ Optional overrides in `.env` (defaults shown in `.env.example`):
 pnpm gate
 ```
 
+`pnpm gate` runs lint, type checks, unit tests, a build and the browser tests. The browser tests (`pnpm test:e2e`) need Google Chrome installed; they run against a fake Ollama, so they do not need a model.
+
 ## Support and licence
 
 This is a personal, single-user tool with no support promise. Fork it if it's useful. MIT licensed (see `LICENSE`); the design system in `static/design-system/` carries its own MIT notice.
