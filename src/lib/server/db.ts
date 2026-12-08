@@ -1,4 +1,4 @@
-import { mkdirSync } from 'node:fs';
+import { chmodSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -65,7 +65,8 @@ const MIGRATIONS: string[] = [
 
 export function openDatabase(path: string): DatabaseSync {
 	if (path !== ':memory:') {
-		mkdirSync(dirname(path), { recursive: true });
+		// Every conversation is stored here in plain text: owner-only access.
+		mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
 	}
 	const db = new DatabaseSync(path);
 	db.exec('PRAGMA foreign_keys = ON;');
@@ -73,6 +74,16 @@ export function openDatabase(path: string): DatabaseSync {
 		db.exec('PRAGMA journal_mode = WAL;');
 	}
 	migrate(db);
+	if (path !== ':memory:') {
+		for (const file of [path, `${path}-wal`, `${path}-shm`]) {
+			try {
+				chmodSync(file, 0o600);
+			} catch {
+				// The WAL files appear on first write; SQLite gives them the
+				// database's own mode, so a missing one here is fine.
+			}
+		}
+	}
 	return db;
 }
 

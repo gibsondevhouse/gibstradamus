@@ -1,5 +1,6 @@
 <script lang="ts">
 import { tick, untrack } from 'svelte';
+import { sendJson } from '#lib/chat/api';
 import { appState, streamingSessions } from '#lib/chat/app-state.svelte';
 import { coalesceEvents } from '#lib/chat/batch';
 import { contextUsage } from '#lib/chat/context';
@@ -40,8 +41,11 @@ let sessionId = $state<string | null>(session?.id ?? null);
 let messages = $state<ChatMessageType[]>(session?.messages ?? []);
 let draft = $state('');
 let isStreaming = $state(false);
-let ollamaOk = $state(false);
-let ollamaError = $state<string | undefined>(undefined);
+// What this view has learned about Ollama since the page loaded (a health
+// check, or a reply that worked or failed). Until then the load's status holds.
+let health = $state<{ ok: boolean; error?: string } | null>(null);
+const ollamaOk = $derived((health ?? status).ok);
+const ollamaError = $derived((health ?? status).error);
 let recheckingHealth = $state(false);
 
 let bodyEl = $state<HTMLElement | undefined>();
@@ -71,11 +75,6 @@ let idCounter = 0;
 
 $effect(() => {
 	appState.currentSessionId = sessionId;
-});
-
-$effect(() => {
-	ollamaOk = status.ok;
-	ollamaError = status.error;
 });
 
 /**
@@ -177,24 +176,36 @@ async function refreshHealth() {
 	try {
 		const res = await fetch('/api/health');
 		const next = (await res.json()) as OllamaStatus;
-		ollamaOk = next.ok;
-		ollamaError = next.error;
+		health = { ok: next.ok, error: next.error };
 	} catch {
-		ollamaOk = false;
+		health = { ok: false, error: ollamaError };
 	} finally {
 		recheckingHealth = false;
 	}
 }
 
+// Stop pressed before the server has taken the turn. Aborting then would
+// leave a turn the server may or may not have saved, with no session to come
+// back to; instead the request is aborted the moment the server answers.
+let stopPending = false;
+let turnAccepted = false;
+
 async function handleStop() {
 	if (activeController) {
-		activeController.abort();
+		if (turnAccepted) {
+			activeController.abort();
+		} else {
+			stopPending = true;
+			// A server that never answers must still be stoppable.
+			const controller = activeController;
+			setTimeout(() => controller.abort(), 3000);
+		}
 		return;
 	}
 	// The reply was started by an earlier view; ask the server to end it.
 	if (replyingElsewhere && sessionId) {
 		try {
-			await fetch(`/api/sessions/${sessionId}/stop`, { method: 'POST' });
+			await sendJson('POST', `/api/sessions/${sessionId}/stop`);
 		} catch {
 			// The reply finishes on its own; polling picks it up either way.
 		}
@@ -205,9 +216,7 @@ async function handleStop() {
 /** Asks the model to name a brand-new session; best effort, never blocks. */
 async function requestTitle(id: string) {
 	try {
-		await fetch(`/api/sessions/${id}/title`, {
-			method: 'POST'
-		});
+		await sendJson('POST', `/api/sessions/${id}/title`);
 	} catch {
 		// The first-message title stays.
 	}
@@ -277,6 +286,8 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 	let streamedId: string | null = sessionId;
 	// The server has taken the turn and will save it, whatever happens next.
 	let accepted = false;
+	stopPending = false;
+	turnAccepted = false;
 
 	// Events waiting for the next frame, applied together by flush().
 	let queued: ChatStreamEvent[] = [];
@@ -291,21 +302,21 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 			events.reduce((next, event) => applyStreamEvent(next, event), msg)
 		);
 		if (events.some((e) => e.type === 'thinking' || e.type === 'content')) {
-			ollamaOk = true;
+			health = { ok: true };
 			void scrollToBottom();
 		}
 	};
 
 	try {
-		const response = await fetch('/api/chat', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
+		const response = await sendJson(
+			'POST',
+			'/api/chat',
+			{
 				...('prompt' in turn ? { message: turn.prompt } : { regenerate: true }),
 				sessionId: sessionId ?? undefined
-			}),
-			signal: controller.signal
-		});
+			},
+			controller.signal
+		);
 
 		if (!response.ok || !response.body) {
 			let errorMessage = `Request failed (${response.status})`;
@@ -336,10 +347,14 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 					replaceState(`/s/${streamedId}`, {});
 				}
 				void invalidate('app:sessions');
+				turnAccepted = true;
+				if (stopPending) controller.abort();
 				continue;
 			}
 			if (event.type === 'error') {
-				ollamaOk = !/not reachable/i.test(event.error);
+				if (/not reachable/i.test(event.error)) {
+					health = { ok: false, error: event.error };
+				}
 			}
 			queued.push(event);
 			if (event.type === 'thinking' || event.type === 'content') {
@@ -595,6 +610,8 @@ const pendingReply: ChatMessageType = {
 	.session-title {
 		margin: 0;
 		font: inherit;
+		/* The crumb caps a trail's segments at 220px; a lone title may use the row. */
+		max-width: min(64ch, 100%);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;

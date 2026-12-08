@@ -1,5 +1,6 @@
 <script lang="ts">
 import { tick } from 'svelte';
+import { sendJson } from '#lib/chat/api';
 import { appState, streamingSessions } from '#lib/chat/app-state.svelte';
 import type { SearchResult, SessionSummary } from '#lib/types';
 import { splitSnippet } from '#lib/utils/snippet';
@@ -208,11 +209,7 @@ async function commitRename() {
 	}
 	renameSaving = true;
 	try {
-		const response = await fetch(`/api/sessions/${id}`, {
-			method: 'PATCH',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ title })
-		});
+		const response = await sendJson('PATCH', `/api/sessions/${id}`, { title });
 		if (!response.ok) {
 			const data = (await response.json().catch(() => ({}))) as {
 				error?: string;
@@ -271,7 +268,7 @@ async function confirmDelete() {
 	deleting = true;
 	deleteError = null;
 	try {
-		const response = await fetch(`/api/sessions/${id}`, { method: 'DELETE' });
+		const response = await sendJson('DELETE', `/api/sessions/${id}`);
 		if (!response.ok && response.status !== 404) {
 			deleteError = 'Could not delete this session. Try again.';
 			return;

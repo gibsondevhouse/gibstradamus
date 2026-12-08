@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T23:37:07Z",
+  "title": "Design System: gibstradamus",
+  "extensions": {
+    "colorMeta": {
+      "graphite-canvas": {
+        "role": "neutral",
+        "displayName": "Graphite Canvas",
+        "canonical": "var(--sm-alias-bg-base)",
+        "tonalRamp": [
+          "rgb(15, 17, 21)",
+          "rgb(21, 21, 23)",
+          "rgb(27, 27, 28)",
+          "rgb(35, 35, 36)",
+          "rgb(44, 44, 46)",
+          "rgb(53, 54, 56)",
+          "rgb(67, 69, 74)",
+          "rgb(97, 102, 107)"
+        ]
+      },
+      "sidebar-coal": {
+        "role": "neutral",
+        "displayName": "Sidebar Coal",
+        "canonical": "var(--sm-specific-sidebar-fill)",
+        "tonalRamp": [
+          "rgb(15, 17, 21)",
+          "rgb(21, 21, 23)",
+          "rgb(27, 27, 28)",
+          "rgb(35, 35, 36)",
+          "rgb(44, 44, 46)",
+          "rgb(53, 54, 56)",
+          "rgb(67, 69, 74)",
+          "rgb(97, 102, 107)"
+        ]
+      },
+      "layer-2": {
+        "role": "neutral",
+        "displayName": "Layer 2",
+        "canonical": "var(--sm-alias-bg-layer-2)",
+        "tonalRamp": [
+          "rgb(15, 17, 21)",
+          "rgb(21, 21, 23)",
+          "rgb(27, 27, 28)",
+          "rgb(35, 35, 36)",
+          "rgb(44, 44, 46)",
+          "rgb(53, 54, 56)",
+          "rgb(67, 69, 74)",
+          "rgb(97, 102, 107)"
+        ]
+      },
+      "layer-3": {
+        "role": "neutral",
+        "displayName": "Layer 3",
+        "canonical": "var(--sm-alias-button-floating-hover)",
+        "tonalRamp": [
+          "rgb(15, 17, 21)",
+          "rgb(21, 21, 23)",
+          "rgb(27, 27, 28)",
+          "rgb(35, 35, 36)",
+          "rgb(44, 44, 46)",
+          "rgb(53, 54, 56)",
+          "rgb(67, 69, 74)",
+          "rgb(97, 102, 107)"
+        ]
+      },
+      "elevated-fill": {
+        "role": "neutral",
+        "displayName": "Elevated Fill",
+        "canonical": "var(--sm-alias-button-elevated-fill)",
+        "tonalRamp": [
+          "rgb(15, 17, 21)",
+          "rgb(21, 21, 23)",
+          "rgb(27, 27, 28)",
+          "rgb(35, 35, 36)",
+          "rgb(44, 44, 46)",
+          "rgb(53, 54, 56)",
+          "rgb(67, 69, 74)",
+          "rgb(97, 102, 107)"
+        ]
+      },
+      "label-primary": {
+        "role": "neutral",
+        "displayName": "Ash Label, primary",
+        "canonical": "var(--sm-alias-label-primary)",
+        "tonalRamp": [
+          "rgb(97, 102, 107)",
+          "rgb(129, 133, 140)",
+          "rgb(151, 157, 166)",
+          "rgb(173, 178, 184)",
+          "rgb(207, 211, 214)",
+          "rgb(225, 229, 238)",
+          "rgb(235, 238, 242)",
+          "rgb(249, 250, 251)"
+        ]
+      },
+      "label-secondary": {
+        "role": "neutral",
+        "displayName": "Ash Label, secondary",
+        "canonical": "var(--sm-alias-label-secondary)",
+        "tonalRamp": [
+          "rgb(97, 102, 107)",
+          "rgb(129, 133, 140)",
+          "rgb(151, 157, 166)",
+          "rgb(173, 178, 184)",
+          "rgb(207, 211, 214)",
+          "rgb(225, 229, 238)",
+          "rgb(235, 238, 242)",
+          "rgb(249, 250, 251)"
+        ]
+      },
+      "label-tertiary": {
+        "role": "neutral",
+        "displayName": "Ash Label, tertiary",
+        "canonical": "var(--sm-alias-label-tertiary)",
+        "tonalRamp": [
+          "rgb(97, 102, 107)",
+          "rgb(129, 133, 140)",
+          "rgb(151, 157, 166)",
+          "rgb(173, 178, 184)",
+          "rgb(207, 211, 214)",
+          "rgb(225, 229, 238)",
+          "rgb(235, 238, 242)",
+          "rgb(249, 250, 251)"
+        ]
+      },
+      "label-caption": {
+        "role": "neutral",
+        "displayName": "Ash Label, caption",
+        "canonical": "var(--sm-alias-label-caption)",
+        "tonalRamp": [
+          "rgb(97, 102, 107)",
+          "rgb(129, 133, 140)",
+          "rgb(151, 157, 166)",
+          "rgb(173, 178, 184)",
+          "rgb(207, 211, 214)",
+          "rgb(225, 229, 238)",
+          "rgb(235, 238, 242)",
+          "rgb(249, 250, 251)"
+        ]
+      },
+      "ink-on-accent": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "var(--sm-alias-label-on-accent)",
+        "tonalRamp": [
+          "rgb(15, 17, 21)",
+          "rgb(21, 21, 23)",
+          "rgb(27, 27, 28)",
+          "rgb(35, 35, 36)",
+          "rgb(44, 44, 46)",
+          "rgb(53, 54, 56)",
+          "rgb(67, 69, 74)",
+          "rgb(97, 102, 107)"
+        ]
+      },
+      "hairline-l1": {
+        "role": "neutral",
+        "displayName": "Hairline l1",
+        "canonical": "var(--sm-alias-border-l1)"
+      },
+      "hairline-l2": {
+        "role": "neutral",
+        "displayName": "Hairline l2",
+        "canonical": "var(--sm-alias-border-l2)"
+      },
+      "hairline-l3": {
+        "role": "neutral",
+        "displayName": "Hairline l3",
+        "canonical": "var(--sm-alias-border-l3)"
+      },
+      "hairline-l4": {
+        "role": "neutral",
+        "displayName": "Hairline l4",
+        "canonical": "var(--sm-alias-border-l4)"
+      },
+      "hover-wash": {
+        "role": "neutral",
+        "displayName": "Hover Wash",
+        "canonical": "var(--sm-alias-interactive-bg-hover)"
+      },
+      "active-wash": {
+        "role": "neutral",
+        "displayName": "Active Wash",
+        "canonical": "var(--sm-alias-interactive-bg-active)"
+      },
+      "rose-400": {
+        "role": "primary",
+        "displayName": "Rose Signal",
+        "canonical": "var(--sm-alias-state-business-primary)",
+        "tonalRamp": [
+          "rgb(62, 42, 51)",
+          "rgb(85, 55, 69)",
+          "rgb(124, 48, 89)",
+          "rgb(158, 74, 117)",
+          "rgb(198, 69, 140)",
+          "rgb(233, 134, 183)",
+          "rgb(242, 182, 209)",
+          "rgb(250, 230, 239)"
+        ]
+      },
+      "rose-500": {
+        "role": "primary",
+        "displayName": "Rose Press",
+        "canonical": "var(--sm-alias-button-info-hover)",
+        "tonalRamp": [
+          "rgb(62, 42, 51)",
+          "rgb(85, 55, 69)",
+          "rgb(124, 48, 89)",
+          "rgb(158, 74, 117)",
+          "rgb(198, 69, 140)",
+          "rgb(233, 134, 183)",
+          "rgb(242, 182, 209)",
+          "rgb(250, 230, 239)"
+        ]
+      },
+      "rose-800": {
+        "role": "primary",
+        "displayName": "Rose Shadow",
+        "canonical": "var(--sm-alias-state-business-tertiary)",
+        "tonalRamp": [
+          "rgb(62, 42, 51)",
+          "rgb(85, 55, 69)",
+          "rgb(124, 48, 89)",
+          "rgb(158, 74, 117)",
+          "rgb(198, 69, 140)",
+          "rgb(233, 134, 183)",
+          "rgb(242, 182, 209)",
+          "rgb(250, 230, 239)"
+        ]
+      },
+      "running-ink": {
+        "role": "primary",
+        "displayName": "Running Ink",
+        "canonical": "var(--sm-alias-label-deep-diving)",
+        "tonalRamp": [
+          "rgb(62, 42, 51)",
+          "rgb(85, 55, 69)",
+          "rgb(124, 48, 89)",
+          "rgb(158, 74, 117)",
+          "rgb(198, 69, 140)",
+          "rgb(233, 134, 183)",
+          "rgb(242, 182, 209)",
+          "rgb(250, 230, 239)"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Success",
+        "canonical": "var(--sm-alias-state-success-primary)",
+        "tonalRamp": [
+          "rgb(35, 60, 44)",
+          "oklch(40% 0.1 150)",
+          "oklch(52% 0.15 150)",
+          "rgb(34, 197, 94)",
+          "rgb(78, 209, 126)",
+          "oklch(84% 0.12 150)",
+          "oklch(91% 0.07 150)",
+          "rgb(230, 250, 237)"
+        ]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Warning",
+        "canonical": "var(--sm-alias-state-warn-primary)",
+        "tonalRamp": [
+          "rgb(39, 36, 31)",
+          "oklch(42% 0.08 70)",
+          "oklch(56% 0.12 70)",
+          "rgb(221, 134, 41)",
+          "rgb(245, 158, 11)",
+          "rgb(247, 173, 49)",
+          "oklch(90% 0.08 80)",
+          "rgb(254, 245, 231)"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Error",
+        "canonical": "var(--sm-alias-state-error-primary)",
+        "tonalRamp": [
+          "rgb(87, 12, 12)",
+          "oklch(42% 0.17 27)",
+          "rgb(236, 19, 19)",
+          "rgb(239, 68, 68)",
+          "rgb(242, 90, 90)",
+          "oklch(80% 0.1 22)",
+          "rgb(254, 226, 226)",
+          "rgb(254, 242, 242)"
+        ]
+      },
+      "idle": {
+        "role": "neutral",
+        "displayName": "Idle",
+        "canonical": "var(--sm-alias-state-idle-primary)"
+      },
+      "menu-material": {
+        "role": "neutral",
+        "displayName": "Menu Glass",
+        "canonical": "var(--sm-menu-surface-fill)"
+      },
+      "mask": {
+        "role": "neutral",
+        "displayName": "Mask",
+        "canonical": "var(--sm-alias-bg-mask-1)"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The name on the empty new-session screen; the only text above 18px."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "The app name in the sidebar brand row. A mark, not a text style."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The delete dialog's heading."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "The session title in the conversation header (the page h1)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Session rows, the user bubble, buttons, dialog copy."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Reply markdown."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Reasoning row, thinking text, failed-turn row, menu items, search field."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Small buttons, status pill, context percentage, snippets, reply metadata."
+      },
+      "section-label": {
+        "displayName": "Section Label",
+        "purpose": "Date headings in the session list."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code cards and inline code."
+      }
+    },
+    "shadows": [
+      {
+        "name": "elevation-stroke",
+        "value": "0 0 0 0.5px var(--sm-elevation-stroke-color)",
+        "purpose": "The hairline alone."
+      },
+      {
+        "name": "elevation-panel",
+        "value": "0 0 0 0.5px var(--sm-elevation-stroke-color), 0 3px 8px 0 rgba(0, 0, 0, 0.03), 0 0 16px 0 rgba(0, 0, 0, 0.02)",
+        "purpose": "The Back to bottom button and the skip link."
+      },
+      {
+        "name": "elevation-prominent",
+        "value": "0 0 0 0.5px var(--sm-elevation-stroke-color), 0 3px 8px 0 rgba(0, 0, 0, 0.04), 0 0 20px 0 rgba(0, 0, 0, 0.05)",
+        "purpose": "The row menu and the delete dialog."
+      },
+      {
+        "name": "elevation-soft",
+        "value": "0 0 0 0.5px var(--sm-elevation-stroke-color), 0 4px 16px 0 rgba(0, 0, 0, 0.03), 0 0 24px 0 rgba(0, 0, 0, 0.03)",
+        "purpose": "The composer card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-fast",
+        "value": "100ms",
+        "purpose": "Colour changes: send disc, reasoning row."
+      },
+      {
+        "name": "duration-hover",
+        "value": "120ms",
+        "purpose": "Hover fills; the system default."
+      },
+      {
+        "name": "duration-surface",
+        "value": "180ms",
+        "purpose": "The search field opening on the Sessions header."
+      },
+      {
+        "name": "duration-base",
+        "value": "200ms",
+        "purpose": "The delete dialog entering."
+      },
+      {
+        "name": "duration-slow",
+        "value": "300ms",
+        "purpose": "Sidebar collapse, rail and drawer."
+      },
+      {
+        "name": "ease",
+        "value": "ease",
+        "purpose": "Hovers and small state changes."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Frame and surface moves."
+      },
+      {
+        "name": "menu-enter",
+        "value": "40ms",
+        "purpose": "Row menu content fading in."
+      },
+      {
+        "name": "menu-dismiss",
+        "value": "80ms",
+        "purpose": "Row menu content fading out."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "drawer",
+        "value": "768px"
+      },
+      {
+        "name": "rail",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Send Disc",
+      "kind": "button",
+      "refersTo": "send-disc",
+      "description": "The composer's send control and the only rose fill in the app; holds a stop glyph while a reply runs.",
+      "html": "<button class=\"ds-send-disc\" aria-label=\"Send message\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" aria-hidden=\"true\"><path d=\"M6.97211 1.94476C7.55785 1.35914 8.50767 1.35919 9.09343 1.94476L13.921 6.77228L13.2138 7.47939L8.38632 2.65187C8.19108 2.45682 7.87443 2.45677 7.67922 2.65187L2.74397 7.58711L2.03687 6.88L6.97211 1.94476Z\" fill=\"currentColor\"></path><path d=\"M7.97571 14.5732L8.02421 2.34139\" stroke=\"currentColor\"></path></svg></button>",
+      "css": ".ds-send-disc { display: grid; place-items: center; width: 32px; height: 32px; border: none; border-radius: 999px; background: var(--sm-alias-button-info-fill, rgb(233,134,183)); color: var(--sm-alias-label-on-accent, rgb(21,21,23)); cursor: pointer; transition: background-color 100ms ease; } @media (hover: hover) { .ds-send-disc:hover:not(:disabled) { background: var(--sm-alias-button-info-hover, rgb(198,69,140)); } } .ds-send-disc:focus-visible { outline: 2px solid var(--sm-alias-state-business-primary, rgb(233,134,183)); outline-offset: 2px; } .ds-send-disc:disabled { opacity: 0.4; cursor: default; } @media (prefers-reduced-motion: reduce) { .ds-send-disc { transition: none; } }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Every text action: Cancel, Delete session, Start a new session; the small size is Retry.",
+      "html": "<div class=\"ds-btn-row\"><button class=\"ds-btn-outline\">Cancel</button><button class=\"ds-btn-outline ds-btn-sm\">Retry</button></div>",
+      "css": ".ds-btn-row { display: flex; align-items: center; gap: 8px; } .ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 14px; border: 0.5px solid transparent; border-radius: var(--sm-radius-md, 12px); background: transparent; box-shadow: inset 0 0 0 0.5px var(--sm-alias-border-l3, rgba(255,255,255,0.16)); color: var(--sm-alias-label-primary, rgb(249,250,251)); font-family: var(--sm-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); font-size: 14px; line-height: 22px; cursor: pointer; } .ds-btn-outline.ds-btn-sm { height: 28px; padding: 0 10px; border-radius: var(--sm-radius-sm, 8px); font-size: 12px; line-height: 18px; } @media (hover: hover) { .ds-btn-outline:hover:not(:disabled) { background: var(--sm-alias-interactive-bg-hover, rgba(255,255,255,0.08)); } } .ds-btn-outline:focus-visible { outline: 2px solid var(--sm-alias-state-business-primary, rgb(233,134,183)); outline-offset: 2px; } .ds-btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }"
+    },
+    {
+      "name": "Session Row",
+      "kind": "nav",
+      "refersTo": "session-row",
+      "description": "A 32px row in the Sessions list: title, then a relative time at rest or the more trigger on hover. The open session takes the wash.",
+      "html": "<div class=\"ds-session-list\"><div class=\"ds-session-group\">Today</div><a class=\"ds-session-row ds-session-row-selected\" href=\"#\"><span class=\"ds-session-title\">Local model context limits</span><span class=\"ds-session-time\">2m</span><span class=\"ds-session-more\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"8\" r=\"1\"></circle><circle cx=\"8\" cy=\"8\" r=\"1\"></circle><circle cx=\"13\" cy=\"8\" r=\"1\"></circle></svg></span></a><a class=\"ds-session-row\" href=\"#\"><span class=\"ds-session-title\">Rename a git branch safely</span><span class=\"ds-session-time\">3h</span><span class=\"ds-session-more\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"3\" cy=\"8\" r=\"1\"></circle><circle cx=\"8\" cy=\"8\" r=\"1\"></circle><circle cx=\"13\" cy=\"8\" r=\"1\"></circle></svg></span></a></div>",
+      "css": ".ds-session-list { width: 264px; padding: 6px 8px; background: var(--sm-specific-sidebar-fill, rgb(27,27,28)); font-family: var(--sm-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); } .ds-session-group { padding: 4px 12px 4px 18px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--sm-alias-label-tertiary, rgb(173,178,184)); } .ds-session-row { display: flex; align-items: center; height: 32px; padding: 0 8px 0 15px; border-radius: var(--sm-radius-md, 12px); color: var(--sm-alias-label-primary, rgb(249,250,251)); text-decoration: none; font-size: 14px; line-height: 20px; } .ds-session-title { flex: 1; min-width: 0; margin-right: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-session-time { font-size: 12px; color: var(--sm-alias-label-tertiary, rgb(173,178,184)); font-variant-numeric: tabular-nums; } .ds-session-more { display: none; color: var(--sm-alias-label-tertiary, rgb(173,178,184)); } .ds-session-row-selected { background: var(--sm-alias-interactive-bg-hover, rgba(255,255,255,0.08)); } @media (hover: hover) { .ds-session-row:hover { background: var(--sm-alias-interactive-bg-hover, rgba(255,255,255,0.08)); } .ds-session-row:hover .ds-session-time { display: none; } .ds-session-row:hover .ds-session-more { display: inline-flex; } } .ds-session-row:focus-visible { outline: 2px solid var(--sm-alias-state-business-primary, rgb(233,134,183)); outline-offset: -2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Session search, opened on the Sessions header row in place of the label.",
+      "html": "<label class=\"ds-search-field\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" aria-hidden=\"true\"><path d=\"M6.58727 11.8586C9.55061 11.8586 11.9529 9.45637 11.9529 6.49304C11.9529 3.5297 9.55061 1.12744 6.58727 1.12744C3.62394 1.12744 1.22168 3.5297 1.22168 6.49304C1.22168 9.45637 3.62394 11.8586 6.58727 11.8586Z\" stroke=\"currentColor\"></path><path d=\"M10.2991 10.3933L14.7783 14.8725\" stroke=\"currentColor\"></path></svg><input class=\"ds-search-input\" type=\"text\" placeholder=\"Search sessions\"></label>",
+      "css": ".ds-search-field { display: flex; align-items: center; gap: 6px; width: 248px; height: 32px; padding: 0 8px; border: 0.5px solid var(--sm-alias-border-l4, rgba(255,255,255,0.2)); border-radius: var(--sm-radius-md, 12px); color: var(--sm-alias-label-tertiary, rgb(173,178,184)); } .ds-search-input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: var(--sm-alias-label-primary, rgb(249,250,251)); font-family: var(--sm-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); font-size: 13px; line-height: 18px; } .ds-search-input::placeholder { color: var(--sm-alias-label-tertiary, rgb(173,178,184)); } .ds-search-field:focus-within { outline: 2px solid var(--sm-alias-state-business-primary, rgb(233,134,183)); outline-offset: -2px; }"
+    },
+    {
+      "name": "User Bubble",
+      "kind": "card",
+      "refersTo": "user-bubble",
+      "description": "A message the owner sent: right-aligned, layer 2, 20px radius.",
+      "html": "<div class=\"ds-user-row\"><div class=\"ds-user-bubble\">How much of the context window does a long session use?</div></div>",
+      "css": ".ds-user-row { display: flex; justify-content: flex-end; width: 420px; } .ds-user-bubble { max-width: 70%; padding: 10px 16px; border-radius: var(--sm-radius-xl, 20px); background: var(--sm-specific-bubble, rgb(44,44,46)); color: var(--sm-alias-label-primary, rgb(249,250,251)); font-family: var(--sm-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); font-size: 14px; line-height: 22px; white-space: pre-wrap; }"
+    },
+    {
+      "name": "Composer Card",
+      "kind": "custom",
+      "refersTo": "composer-card",
+      "description": "The message box: a growing text area over a tool row with the Ollama status pill, the context meter and the send disc.",
+      "html": "<div class=\"ds-composer\"><textarea class=\"ds-composer-input\" rows=\"1\" placeholder=\"Message gibstradamus…\" aria-label=\"Message\"></textarea><div class=\"ds-composer-row\"><span class=\"ds-composer-pill\"><span class=\"ds-composer-dot\"></span>Ollama local</span><span class=\"ds-composer-trailing\"><span class=\"ds-composer-meter\"><span class=\"ds-composer-bar\"><span class=\"ds-composer-fill\" style=\"width:38%\"></span></span>38%</span><button class=\"ds-composer-send\" aria-label=\"Send message\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1.3\" aria-hidden=\"true\"><path d=\"M6.97211 1.94476C7.55785 1.35914 8.50767 1.35919 9.09343 1.94476L13.921 6.77228L13.2138 7.47939L8.38632 2.65187C8.19108 2.45682 7.87443 2.45677 7.67922 2.65187L2.74397 7.58711L2.03687 6.88L6.97211 1.94476Z\" fill=\"currentColor\"></path><path d=\"M7.97571 14.5732L8.02421 2.34139\" stroke=\"currentColor\"></path></svg></button></span></div></div>",
+      "css": ".ds-composer { display: flex; flex-direction: column; gap: 12px; width: 440px; padding: 8px 8px 8px; border-radius: var(--sm-radius-panel, 28px); background: var(--sm-specific-input-major, rgb(44,44,46)); box-shadow: 0 0 0 0.5px var(--sm-alias-border-l2, rgba(255,255,255,0.12)), 0 4px 16px rgba(0,0,0,0.03), 0 0 24px rgba(0,0,0,0.03); font-family: var(--sm-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); } .ds-composer:focus-within { outline: 2px solid var(--sm-alias-state-business-primary, rgb(233,134,183)); outline-offset: 1px; } .ds-composer-input { min-height: 36px; padding: 4px 8px 0 14px; border: 0; outline: none; resize: none; background: transparent; color: var(--sm-alias-label-primary, rgb(249,250,251)); font: inherit; font-size: 14px; line-height: 24px; } .ds-composer-input::placeholder { color: var(--sm-alias-label-caption, rgb(129,133,140)); } .ds-composer-row { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 8px; } .ds-composer-pill, .ds-composer-meter { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px; color: var(--sm-alias-label-tertiary, rgb(173,178,184)); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; } .ds-composer-meter { gap: 8px; } .ds-composer-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sm-alias-state-success-primary, rgb(34,197,94)); } .ds-composer-trailing { display: inline-flex; align-items: center; gap: 8px; } .ds-composer-bar { display: flex; width: 56px; height: 4px; border-radius: 999px; overflow: hidden; background: var(--sm-alias-interactive-bg-hover, rgba(255,255,255,0.08)); } .ds-composer-fill { min-width: 2px; border-radius: 999px; background: var(--sm-alias-label-tertiary, rgb(173,178,184)); } .ds-composer-send { display: grid; place-items: center; width: 32px; height: 32px; border: none; border-radius: 999px; background: var(--sm-alias-button-info-fill, rgb(233,134,183)); color: var(--sm-alias-label-on-accent, rgb(21,21,23)); cursor: pointer; transition: background-color 100ms ease; } @media (hover: hover) { .ds-composer-send:hover { background: var(--sm-alias-button-info-hover, rgb(198,69,140)); } } .ds-composer-send:focus-visible { outline: 2px solid var(--sm-alias-state-business-primary, rgb(233,134,183)); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-composer-send { transition: none; } }"
+    },
+    {
+      "name": "Context Meter",
+      "kind": "custom",
+      "description": "How full the context window is: a 56px bar and a percentage. Grey, amber from 80%, red from 95%; bar and number change together.",
+      "html": "<div class=\"ds-meter-stack\"><span class=\"ds-meter\"><span class=\"ds-meter-bar\"><span class=\"ds-meter-fill\" style=\"width:38%\"></span></span><span class=\"ds-meter-num\">38%</span></span><span class=\"ds-meter ds-meter-high\"><span class=\"ds-meter-bar\"><span class=\"ds-meter-fill\" style=\"width:84%\"></span></span><span class=\"ds-meter-num\">84%</span></span><span class=\"ds-meter ds-meter-full\"><span class=\"ds-meter-bar\"><span class=\"ds-meter-fill\" style=\"width:97%\"></span></span><span class=\"ds-meter-num\">97%</span></span></div>",
+      "css": ".ds-meter-stack { display: flex; flex-direction: column; gap: 8px; } .ds-meter { display: inline-flex; align-items: center; gap: 8px; color: var(--sm-alias-label-tertiary, rgb(173,178,184)); font-family: var(--sm-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; } .ds-meter-bar { display: flex; width: 56px; height: 4px; border-radius: 999px; overflow: hidden; background: var(--sm-alias-interactive-bg-hover, rgba(255,255,255,0.08)); } .ds-meter-fill { min-width: 2px; border-radius: 999px; background: currentColor; } .ds-meter-num { min-width: 3ch; text-align: end; } .ds-meter-high { color: var(--sm-alias-state-warn-primary, rgb(245,158,11)); } .ds-meter-full { color: var(--sm-alias-state-error-primary, rgb(242,90,90)); }"
+    },
+    {
+      "name": "Running Status",
+      "kind": "custom",
+      "description": "Holds a reply's action row while it streams: the still sparkle mark and a shimmering clock in running ink.",
+      "html": "<div class=\"ds-running\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke-width=\"1\" aria-hidden=\"true\"><path d=\"M5.875 3C5.875 6.33333 7.54167 8 10.875 8C7.54167 8 5.875 9.66667 5.875 13C5.875 9.66667 4.20833 8 0.875 8C4.20833 8 5.875 6.33333 5.875 3Z\" stroke=\"currentColor\"></path><path d=\"M12.375 1.55823C12.375 3.39156 13.2917 4.30823 15.125 4.30823C13.2917 4.30823 12.375 5.22489 12.375 7.05823C12.375 5.22489 11.4583 4.30823 9.625 4.30823C11.4583 4.30823 12.375 3.39156 12.375 1.55823Z\" stroke=\"currentColor\"></path><path d=\"M12.375 10.4418C12.375 11.7751 13.0417 12.4418 14.375 12.4418C13.0417 12.4418 12.375 13.1084 12.375 14.4418C12.375 13.1084 11.7083 12.4418 10.375 12.4418C11.7083 12.4418 12.375 11.7751 12.375 10.4418Z\" stroke=\"currentColor\"></path></svg><span class=\"ds-running-text\">Working for 32s</span></div>",
+      "css": ".ds-running { display: inline-flex; align-items: center; gap: 6px; height: 28px; color: var(--sm-alias-label-deep-diving, rgb(199,126,170)); font-family: var(--sm-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; } .ds-running-text { background: linear-gradient(105deg, currentColor 0%, currentColor 40%, var(--sm-alias-label-deep-diving-shimmer, rgb(205,190,230)) 50%, currentColor 60%, currentColor 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: ds-running-sweep 1.8s linear infinite; } @keyframes ds-running-sweep { from { background-position: 100% 0; } to { background-position: -150% 0; } } @media (prefers-reduced-motion: reduce) { .ds-running-text { animation: none; -webkit-text-fill-color: currentColor; background: none; } }"
+    },
+    {
+      "name": "Reasoning Row",
+      "kind": "custom",
+      "description": "One quiet line for the model's thinking: title, a dot, a one-line summary. Opens in place to the full text.",
+      "html": "<button class=\"ds-reasoning\"><span class=\"ds-reasoning-title\">Thought for 19s</span><span class=\"ds-reasoning-sep\"></span><span class=\"ds-reasoning-summary\">Comparing the window size against the saved history before answering</span></button>",
+      "css": ".ds-reasoning { display: flex; align-items: center; width: 400px; height: 24px; padding: 0; border: 0; background: transparent; color: var(--sm-alias-label-tertiary, rgb(173,178,184)); font-family: var(--sm-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif); font-size: 13px; line-height: 20px; text-align: left; cursor: pointer; transition: color 100ms ease; } .ds-reasoning-title { flex: none; font-variant-numeric: tabular-nums; } .ds-reasoning-sep { flex: none; width: 2px; height: 2px; margin: 0 8px; border-radius: 1px; background: var(--sm-alias-label-caption, rgb(129,133,140)); } .ds-reasoning-summary { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } @media (hover: hover) { .ds-reasoning:hover { color: var(--sm-alias-label-secondary, rgb(207,211,214)); } } .ds-reasoning:focus-visible { outline: 2px solid var(--sm-alias-state-business-primary, rgb(233,134,183)); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-reasoning { transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Graphite Workbench",
+    "overview": "The North Star is Skill Monger's, inherited unchanged. gibstradamus is one bench of it: a private chat with a local model, two columns on a graphite canvas. A coal sidebar lists sessions; the centre holds one transcript column over a composer card. Surfaces separate by small tonal steps and 0.5px white hairlines, corners follow the system's superellipse scale, and text is the platform sans at 12 to 14px. Nothing glows and nothing is set large; the one headline is the 26px name on the empty new-session screen.\n\nRose is the only colour with a voice. It fills exactly one control, the send disc, and otherwise appears as link ink, the focus ring, and the rose-tinted ink of a reply in progress. Everything else is ash on graphite, with green, amber and red reserved for state.\n\nThe interface stays quiet about its machinery: it never names the model, offers no picker, and shows the context window only as a small bar and a percentage. Conversations are called sessions everywhere.",
+    "keyCharacteristics": [
+      "Dark only, graphite canvas, depth by tone and hairline.",
+      "Two-column frame: 280px sidebar, 56px rail, drawer on narrow windows.",
+      "One transcript column, composer always seated beneath it.",
+      "Rose as a signal; one rose fill on the whole screen.",
+      "System sans at 14px, weights 400 and 500.",
+      "Every hover gated on `(hover: hover)`; every motion has a reduced-motion fallback."
+    ],
+    "rules": [
+      {
+        "name": "The Rose Is a Signal Rule",
+        "body": "Rose marks where attention or action lives: the send disc, links, the focus ring, a reply in progress. It never fills a button, a row, a badge or a surface on a new screen. Destructive and primary actions here are outline buttons, not coloured ones.",
+        "section": "colors"
+      },
+      {
+        "name": "The Graphite Ink Rule",
+        "body": "A glyph on the rose disc is graphite (ink-on-accent), never white.",
+        "section": "colors"
+      },
+      {
+        "name": "The State Speaks Twice Rule",
+        "body": "A state colour never works alone: the meter changes its number's ink as well as its bar, the Ollama dot sits beside the words \"Ollama local\" or \"Ollama offline\", a failed turn pairs its red dot with a title.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Weights Rule",
+        "body": "UI text is 400 or 500. 600 belongs to the brand name, strong markdown text and a failed turn's title.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Anything that counts while you watch (the running clock, \"Thought for 19s\", the context percentage, token counts, times) sets `font-variant-numeric: tabular-nums` so it does not jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heading Keeps Its Row Rule",
+        "body": "A semantic heading (`h1` session title, `h2` \"Sessions\", `h3` date group) takes `font: inherit` and `margin: 0` and wears the design-system part's type. Document structure never changes the visual size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Does the Lifting Rule",
+        "body": "To separate, draw the 0.5px stroke through `--sm-elevation-*`; to lift further, step up a layer. Never add a darker or larger shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build a new screen from `static/design-system/` parts first; check upstream `gdh-dev/DESIGN.md` for a part before writing a rule.",
+      "Do put any local rule in the component's `<style>` block under a class name without the `sm-` prefix, reading `--sm-*` tokens for every colour, radius and elevation.",
+      "Do load the system through the single import in `src/routes/+layout.svelte`; `sm.js` and the icon sprite are loaded once in `src/app.html`.",
+      "Do call conversations \"sessions\" in every label, heading, message and `aria-label`.",
+      "Do gate every hover behaviour behind `@media (hover: hover)` and give every transition or animation a `prefers-reduced-motion` fallback in the same block.",
+      "Do keep the focus ring: 2px rose via `--sm-focus-ring-width` and `--sm-focus-ring-color`, on the container that reads as the control (the row, the composer card).",
+      "Do pair a state colour with words or a number, and set changing numbers in tabular figures.",
+      "Do keep headings semantic (`h1` title, `h2` section, `h3` group) while inheriting the part's type."
+    ],
+    "donts": [
+      "Don't edit anything under `static/design-system/`, and don't remove `NOTICE.md`; don't use DeepSeek's names, marks or typeface anywhere.",
+      "Don't add a light theme or a theme switch; the app is dark only.",
+      "Don't fill anything but the send disc with rose, and don't put white ink on rose.",
+      "Don't show the model's name or offer a model picker; the context meter is the only model readout.",
+      "Don't make the transcript, or any part that streams, a live region; the one announcer speaks finished replies.",
+      "Don't add a type size to the ramp above or set anything larger than the 26px hero headline, and don't use weights other than 400 and 500 outside the cases in The Two Weights Rule.",
+      "Don't add a visible shadow, a thicker border or a coloured edge to lift a surface; step up a layer and draw the hairline.",
+      "Don't invent a class that begins with `sm-`; that prefix belongs to the vendored system."
+    ]
+  }
+}

@@ -356,7 +356,7 @@ async function handleCopy() {
 						{#if message.stats?.evalTokens}
 							<span
 								class="sm-chat-message-icon-actions-time-end"
-								title={`${message.stats.evalTokens} tokens from ${message.stats.model}`}
+								title="Tokens in this reply"
 							>
 								{message.stats.evalTokens.toLocaleString('en-US')} tokens
 							</span>

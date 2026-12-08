@@ -11,3 +11,12 @@ vite.config.ts.timestamp-*
 
 # Local session database
 /.data
+
+# Playwright
+/.e2e-data
+/test-results
+/playwright-report
+
+# Impeccable: keep the DESIGN.md sidecar, not local reports or caches
+/.impeccable/*
+!/.impeccable/design.json

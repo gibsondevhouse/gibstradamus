@@ -3,7 +3,7 @@ import { page } from '$app/state';
 </script>
 
 <svelte:head>
-	<title>Not found · gibstradamus</title>
+	<title>{page.status === 404 ? 'Session not found' : 'Something went wrong'} · gibstradamus</title>
 </svelte:head>
 
 <main class="sm-conversation-root" data-phase="hero">
