@@ -79,3 +79,23 @@ export async function getOllamaStatus(): Promise<OllamaStatus> {
 		};
 	}
 }
+
+/**
+ * The context window Ollama has actually given the configured model, read
+ * from its list of loaded models. Null when the model is not loaded, Ollama
+ * is unreachable, or this Ollama does not report it.
+ */
+export async function getLoadedContext(): Promise<number | null> {
+	const { host, defaultModel } = getOllamaConfig();
+	try {
+		const { models } = await createOllamaClient(host).ps();
+		const loaded = models.find((item) => item.name === defaultModel) as
+			| { context_length?: unknown }
+			| undefined;
+		return typeof loaded?.context_length === 'number'
+			? loaded.context_length
+			: null;
+	} catch {
+		return null;
+	}
+}

@@ -3,6 +3,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import type {
 	ChatMessage,
 	ChatTurnStats,
+	Compaction,
 	SearchResult,
 	SessionDetail,
 	SessionSummary
@@ -139,7 +140,11 @@ export function getSession(db: DatabaseSync, id: string): SessionDetail | null {
 			'SELECT id, role, content, thinking, status, error, stats, created_at FROM messages WHERE session_id = ? ORDER BY seq'
 		)
 		.all(id) as unknown as MessageRow[];
-	return { ...toSummary(row), messages: messages.map(toMessage) };
+	return {
+		...toSummary(row),
+		messages: messages.map(toMessage),
+		compaction: getCompaction(db, id)
+	};
 }
 
 export interface NewMessage {
@@ -192,6 +197,51 @@ export function appendMessage(
 		stats: message.stats,
 		createdAt: now
 	};
+}
+
+/** The latest compaction for a session, or null. */
+export function getCompaction(
+	db: DatabaseSync,
+	sessionId: string
+): Compaction | null {
+	const row = db
+		.prepare(
+			'SELECT after_message_id, summary, message_count, created_at FROM compactions WHERE session_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1'
+		)
+		.get(sessionId) as
+		| {
+				after_message_id: string;
+				summary: string;
+				message_count: number;
+				created_at: number;
+		  }
+		| undefined;
+	if (!row) return null;
+	return {
+		afterMessageId: row.after_message_id,
+		summary: row.summary,
+		messageCount: row.message_count,
+		createdAt: row.created_at
+	};
+}
+
+export function saveCompaction(
+	db: DatabaseSync,
+	sessionId: string,
+	compaction: Omit<Compaction, 'createdAt'>,
+	now = Date.now()
+): Compaction {
+	db.prepare(
+		'INSERT INTO compactions (id, session_id, after_message_id, summary, message_count, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+	).run(
+		randomUUID(),
+		sessionId,
+		compaction.afterMessageId,
+		compaction.summary,
+		compaction.messageCount,
+		now
+	);
+	return { ...compaction, createdAt: now };
 }
 
 /** Removes one message, as when a reply is regenerated. */

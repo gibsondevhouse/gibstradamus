@@ -30,6 +30,15 @@ const server = createServer(async (request, response) => {
 		return;
 	}
 
+	// What Ollama reports as loaded: the model, at the window the tests ask for.
+	if (request.url === '/api/ps') {
+		response.writeHead(200, { 'Content-Type': 'application/json' });
+		response.end(
+			JSON.stringify({ models: [{ name: MODEL, context_length: 8192 }] })
+		);
+		return;
+	}
+
 	// Lets a test see exactly what the app last sent to the model.
 	if (request.url === '/__last-chat') {
 		response.writeHead(200, { 'Content-Type': 'application/json' });
@@ -41,6 +50,24 @@ const server = createServer(async (request, response) => {
 		const body = await readBody(request);
 		if (body.stream !== false) lastChat = body;
 		const prompt = body.messages.at(-1)?.content ?? '';
+
+		if (
+			body.stream === false &&
+			/compacting a conversation/.test(body.messages[0]?.content ?? '')
+		) {
+			response.writeHead(200, { 'Content-Type': 'application/json' });
+			response.end(
+				JSON.stringify({
+					model: MODEL,
+					message: {
+						role: 'assistant',
+						content: 'SUMMARY: they talked about tea.'
+					},
+					done: true
+				})
+			);
+			return;
+		}
 
 		if (body.stream === false) {
 			response.writeHead(200, { 'Content-Type': 'application/json' });
@@ -79,7 +106,11 @@ const server = createServer(async (request, response) => {
 		line({
 			message: { role: 'assistant', content: '' },
 			done: true,
-			prompt_eval_count: 1000 * body.messages.length,
+			// "fill the window" reports a prompt that nearly fills the 8,192 the
+			// tests run with.
+			prompt_eval_count: /fill the window/i.test(prompt)
+				? 8000
+				: 1000 * body.messages.length,
 			eval_count: 24,
 			total_duration: 5_000_000
 		});

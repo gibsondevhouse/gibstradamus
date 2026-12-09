@@ -338,6 +338,11 @@ Use the vendored part first. Every class below is a design-system class (`sm-*`)
 - **Pages** are a title and titled group cards. Text settings are the system's fields (label, 34px input or a taller text area, a hint that becomes the error in error ink). They save when focus leaves them; a quiet "Saving…" then "Saved" sits beside the close button.
 - **Dials** are settings rows with a three-stop segmented control, every control the same 312px so they read as one column; the row's description says what the chosen stop tells the model. Under a narrow panel the control drops below its label.
 - **What the model is told** is a folded read-only block with a token estimate in tabular figures.
+- **Context page:** two read-only rows (the window asked for, and the one loaded, in warning ink with a sentence beside it if they differ), the system's context-meter bar split into Character and notes (the system tint), Messages (the messages tint) and Free, with a swatch row for each, and a two-stop control for what happens when a session is full.
+
+### Full session and compaction
+- **Notice:** when a session is full, the system's composer notice sits above the card on the same axis, solid on layer 2 with an l2 hairline because the transcript scrolls under it. It says what happened and offers an outline "Compact and continue" and a ghost "New session". Sending is disabled while it shows.
+- **Marker:** the system's "Context compacted" row sits in the transcript after the last message the summary covers. It opens in place to show the summary in secondary ink, so the owner can read exactly what the model was given.
 
 ### Empty and error pages
 - **New session hero:** the sparkle mark and the name on one centred line with a small "Local" badge, an Ollama notice beneath it only when Ollama is down, then the composer.

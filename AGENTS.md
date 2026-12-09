@@ -10,9 +10,10 @@ A single-user, local-only AI chat app. SvelteKit (Svelte 5 runes) and strict Typ
 
 - `src/routes/+layout.svelte`: the app frame (sidebar, rail, drawer, shortcuts). `+page.svelte` is a new session; `s/[id]/` opens a saved one. Both render `src/lib/components/ChatView.svelte`.
 - `src/lib/components/Sidebar.svelte`: the Sessions list, search, row menu, rename and delete, and the Settings button at its foot.
-- `src/lib/components/SettingsPanel.svelte`: the settings panel (Character, About you). `src/lib/chat/instructions.ts` turns the settings into the model's standing instructions; `src/lib/server/settings.ts` stores and validates them.
+- `src/lib/components/SettingsPanel.svelte`: the settings panel (Character, About you, Context). `src/lib/chat/instructions.ts` turns the settings into the model's standing instructions; `src/lib/server/settings.ts` stores and validates them.
 - `src/routes/api/chat/+server.ts`: takes one new message, reads history from the database, streams Ollama as NDJSON events, saves both turns.
-- `src/routes/api/sessions/`: list and search (`GET`), rename (`PATCH`), delete (`DELETE`), model title (`POST [id]/title`), stop a running reply (`POST [id]/stop`).
+- `src/routes/api/sessions/`: list and search (`GET`), rename (`PATCH`), delete (`DELETE`), model title (`POST [id]/title`), stop a running reply (`POST [id]/stop`), compact (`POST [id]/compact`).
+- `src/lib/chat/compaction.ts`: where a session is cut and how the summary is asked for and handed back. `src/lib/chat/context.ts` measures how full the window is.
 - `src/lib/chat/`: pure stream logic (`buildPayload`, `applyStreamEvent`) and shared client state. Keep logic here, not in components, so it can be unit tested.
 - `src/lib/server/`: Ollama config and client, request validation, the SQLite database (`db.ts`, migrations) and session queries (`sessions.ts`). Server only.
 - `.data/`: the local session database (gitignored; `GIBSTRADAMUS_DB` moves it).
@@ -59,6 +60,8 @@ pnpm gate        # lint, typecheck, unit tests, build, browser tests: the check 
 17. **What works in dev must be proven in the build.** A change to sending, saving, stopping, retrying, renaming or deleting gets a browser test in `e2e/`. Enforced by `pnpm gate`.
 18. **The character's settings are capped and validated on the server.** Name 40 characters, greeting 120, personality 4,000, notes 8,000; dials and choices come from fixed lists; unknown keys are refused. Enforced by `src/lib/server/settings.test.ts`.
 19. **An untouched character sends nothing.** `composeInstructions` returns an empty string for the defaults, so no system message is added. Enforced by `src/lib/chat/instructions.test.ts` and `src/routes/api/chat/server.test.ts`.
+20. **A full session is never sent.** When the latest reply left less than 5% of the window, `/api/chat` refuses a new message with `code: "session_full"`; the owner compacts or starts a new session. Ollama must never be left to drop old messages silently. Regenerating is still allowed. Enforced by `src/routes/api/chat/server.test.ts` and `e2e/context.e2e.ts`.
+21. **Compaction deletes nothing and a failure changes nothing.** It records a summary and the last message it covers; every message stays stored, shown and searchable, and the model receives the summary plus what follows. The last two exchanges are always kept word for word. Enforced by `src/lib/chat/compaction.test.ts`, `src/routes/api/sessions/sessions.test.ts` and `e2e/context.e2e.ts`.
 
 ## Decisions already made
 
@@ -73,6 +76,8 @@ pnpm gate        # lint, typecheck, unit tests, build, browser tests: the check 
 - Supported browsers are Chromium-based ones: Chrome, Edge and the like. Safari and Firefox are not targets, so Chromium-only CSS (anchor positioning, popover) is fine and no work is owed to make them match.
 - One character, not several. Its name replaces "gibstradamus" in the conversation (empty session, message headings, announcements, the composer's placeholder); the sidebar brand and tab titles stay "gibstradamus".
 - The settings panel's open tab lives in layout state, not `page.state`: reloading data clears `page.state` and would close the panel on every save. Back still closes it through `popstate`.
+- When a session is full the default is to stop and ask; compacting automatically is a setting. The window size is fixed by `OLLAMA_NUM_CTX` and is not a setting.
+- The chat view uses the server's message ids once a turn is accepted, so anything the server refers to by id (a compaction's cut) lines up without a reload.
 - Sessions are stored in `node:sqlite` (built in, no dependency), searched with FTS5.
 - Deleting a session asks first, in a dialog.
 - `main` plus tags; no `dev`/`stable` promotion flow, because nothing deploys.

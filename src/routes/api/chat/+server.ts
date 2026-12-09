@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { json } from '@sveltejs/kit';
+import { messagesAfter, summaryPreamble } from '#lib/chat/compaction';
+import { contextUsage } from '#lib/chat/context';
 import { composeInstructions } from '#lib/chat/instructions';
 import { buildPayload } from '#lib/chat/payload';
 import {
@@ -87,6 +89,21 @@ export const POST: RequestHandler = async ({ request }) => {
 	}
 
 	const { host, defaultModel, numCtx, idleTimeoutMs } = getOllamaConfig();
+
+	// A full session is never sent: Ollama would silently drop its oldest
+	// messages. The owner compacts it or starts a new one. Regenerating is
+	// allowed, because it resends a prompt that already fitted.
+	const compaction = existing?.compaction ?? null;
+	if (!regenerate && contextUsage(saved, numCtx, compaction).level === 'full') {
+		return json(
+			{
+				error:
+					'This session has filled its context window. Compact it or start a new session.',
+				code: 'session_full'
+			},
+			{ status: 409 }
+		);
+	}
 	// One model, chosen by the owner in OLLAMA_MODEL; the browser cannot pick.
 	const model = defaultModel;
 
@@ -107,11 +124,11 @@ export const POST: RequestHandler = async ({ request }) => {
 	let userMessageId: string;
 	if (regenerate && lastReply && lastPrompt) {
 		deleteMessage(db, lastReply.id);
-		history = buildPayload(saved.slice(0, -1));
+		history = buildPayload(messagesAfter(saved.slice(0, -1), compaction));
 		userMessageId = lastPrompt.id;
 	} else {
 		history = buildPayload([
-			...saved,
+			...messagesAfter(saved, compaction),
 			{
 				id: 'pending',
 				role: 'user',
@@ -126,11 +143,17 @@ export const POST: RequestHandler = async ({ request }) => {
 			status: 'done'
 		}).id;
 	}
-	// The character's standing instructions lead every request. An untouched
-	// character has none, so nothing is added.
-	const instructions = composeInstructions(getSettings(db));
-	if (instructions) {
-		history = [{ role: 'system', content: instructions }, ...history];
+	// The character's standing instructions lead every request, then the
+	// summary of anything compacted. An untouched character in an uncompacted
+	// session adds nothing.
+	const system = [
+		composeInstructions(getSettings(db)),
+		compaction ? summaryPreamble(compaction.summary) : ''
+	]
+		.filter(Boolean)
+		.join('\n\n');
+	if (system) {
+		history = [{ role: 'system', content: system }, ...history];
 	}
 	const assistantMessageId = randomUUID();
 

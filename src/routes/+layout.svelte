@@ -236,6 +236,7 @@ function handleKeydown(event: KeyboardEvent) {
 {#if settingsTab}
 	<SettingsPanel
 		settings={data.settings}
+		window={data.status.numCtx}
 		tab={settingsTab}
 		onTab={(tab) => (settingsTab = tab)}
 		onClose={closeSettings}

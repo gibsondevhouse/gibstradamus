@@ -53,8 +53,20 @@ export interface SessionSummary {
 	running: boolean;
 }
 
+/** A summary standing in for the start of a session. */
+export interface Compaction {
+	/** The last message the summary covers; the model gets what follows it. */
+	afterMessageId: string;
+	summary: string;
+	/** How many messages the summary replaced. */
+	messageCount: number;
+	createdAt: number;
+}
+
 export interface SessionDetail extends SessionSummary {
 	messages: ChatMessage[];
+	/** The latest compaction, if this session has been compacted. */
+	compaction: Compaction | null;
 }
 
 export interface SearchResult {

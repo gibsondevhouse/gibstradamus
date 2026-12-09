@@ -67,6 +67,19 @@ const MIGRATIONS: string[] = [
 		key TEXT PRIMARY KEY,
 		value TEXT NOT NULL
 	);
+	`,
+	`
+	-- A summary that stands in for the start of a session once it is full.
+	-- Messages are never deleted by compaction; this only records the cut.
+	CREATE TABLE compactions (
+		id TEXT PRIMARY KEY,
+		session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE,
+		after_message_id TEXT NOT NULL,
+		summary TEXT NOT NULL,
+		message_count INTEGER NOT NULL,
+		created_at INTEGER NOT NULL
+	);
+	CREATE INDEX compactions_by_session ON compactions(session_id, created_at);
 	`
 ];
 

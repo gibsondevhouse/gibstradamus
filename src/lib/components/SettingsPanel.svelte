@@ -1,6 +1,6 @@
 <script lang="ts">
-import type { Snippet } from 'svelte';
 import { sendJson } from '#lib/chat/api';
+import { appState } from '#lib/chat/app-state.svelte';
 import {
 	composeInstructions,
 	estimateTokens,
@@ -18,11 +18,11 @@ interface Props {
 	tab: SettingsTab;
 	onTab: (tab: SettingsTab) => void;
 	onClose: () => void;
-	/** The Context page, which needs the open session and so lives outside. */
-	context?: Snippet;
+	/** The context window every request asks for. */
+	window: number;
 }
 
-let { settings, tab, onTab, onClose, context }: Props = $props();
+let { settings, tab, onTab, onClose, window: windowSize }: Props = $props();
 
 const TABS: { id: SettingsTab; label: string; icon: string }[] = [
 	{ id: 'character', label: 'Character', icon: 'personalization-outline' },
@@ -60,6 +60,64 @@ const preview = $derived(
 	})
 );
 const previewTokens = $derived(estimateTokens(preview));
+
+// ---- Context page ----------------------------------------------------------
+
+// svelte-ignore state_referenced_locally
+let whenFull = $state(settings.whenFull);
+
+function setWhenFull(value: Settings['whenFull']) {
+	if (whenFull === value) return;
+	whenFull = value;
+	void save('whenFull', { whenFull: value });
+}
+
+/** What Ollama has actually loaded, asked for when the page opens. */
+let loaded = $state<
+	| { state: 'checking' }
+	| { state: 'offline' }
+	| { state: 'unloaded' }
+	| { state: 'loaded'; tokens: number }
+>({ state: 'checking' });
+
+$effect(() => {
+	if (tab !== 'context') return;
+	let cancelled = false;
+	loaded = { state: 'checking' };
+	fetch('/api/health')
+		.then((response) => response.json())
+		.then((body: { ok?: boolean; loadedContext?: number | null }) => {
+			if (cancelled) return;
+			if (!body.ok) loaded = { state: 'offline' };
+			else if (typeof body.loadedContext === 'number') {
+				loaded = { state: 'loaded', tokens: body.loadedContext };
+			} else loaded = { state: 'unloaded' };
+		})
+		.catch(() => {
+			if (!cancelled) loaded = { state: 'offline' };
+		});
+	return () => {
+		cancelled = true;
+	};
+});
+
+const number = (value: number) => value.toLocaleString('en-US');
+
+/** Where the open session's window goes. */
+const breakdown = $derived.by(() => {
+	const used = Math.min(appState.context?.used ?? 0, windowSize);
+	// The character rides in every prompt, so it is part of what was used;
+	// before the first reply nothing has been measured and it is all there is.
+	const character = Math.min(
+		estimateTokens(composeInstructions(settings)),
+		used || windowSize
+	);
+	const messages = Math.max(0, used - character);
+	const free = Math.max(0, windowSize - Math.max(used, character));
+	const share = (tokens: number) =>
+		`${Math.max(0, Math.min(100, (tokens / windowSize) * 100))}%`;
+	return { character, messages, free, share };
+});
 
 let dialog = $state<HTMLDialogElement | undefined>();
 $effect(() => {
@@ -153,7 +211,7 @@ function traitEffect(trait: TraitName): string {
 			</h1>
 			<nav class="sm-settings-general-settings-root-nav" aria-label="Settings pages">
 				<div class="sm-settings-general-settings-root-nav-list">
-					{#each TABS.filter((item) => item.id !== 'context' || context) as item (item.id)}
+					{#each TABS as item (item.id)}
 						<button
 							type="button"
 							class="sm-settings-general-settings-root-nav-cell"
@@ -428,8 +486,180 @@ function traitEffect(trait: TraitName): string {
 							</div>
 						</section>
 					</div>
-				{:else if context}
-					{@render context()}
+				{:else}
+					<div class="sm-settings-general-general-section">
+						<h2 class="sm-settings-general-general-section-title">Context</h2>
+
+						<section
+							class="sm-settings-general-general-section-group"
+							aria-labelledby="group-window"
+						>
+							<h3 id="group-window" class="sm-settings-general-general-section-group-title">
+								This window
+							</h3>
+							<div class="sm-settings-general-general-section-card">
+								<div class="sm-action-cards-settings-row">
+									<div>
+										<div class="sm-action-cards-settings-row-title">Asked for</div>
+										<div class="sm-action-cards-settings-row-description">
+											How much the model can hold at once. Set by OLLAMA_NUM_CTX,
+											not here.
+										</div>
+									</div>
+									<span class="figure">{number(windowSize)} tokens</span>
+								</div>
+								<div class="sm-action-cards-settings-row last-row">
+									<div>
+										<div class="sm-action-cards-settings-row-title">Loaded right now</div>
+										<div class="sm-action-cards-settings-row-description">
+											{#if loaded.state === 'loaded' && loaded.tokens !== windowSize}
+												Ollama gave the model a different window than the app asked for.
+											{:else}
+												What Ollama reports for the model in memory.
+											{/if}
+										</div>
+									</div>
+									<span
+										class="figure"
+										class:figure-warn={loaded.state === 'loaded' &&
+											loaded.tokens !== windowSize}
+										role="status"
+									>
+										{#if loaded.state === 'checking'}
+											Checking…
+										{:else if loaded.state === 'offline'}
+											Ollama is offline
+										{:else if loaded.state === 'unloaded'}
+											Not loaded yet
+										{:else}
+											{number(loaded.tokens)} tokens
+										{/if}
+									</span>
+								</div>
+							</div>
+						</section>
+
+						<section
+							class="sm-settings-general-general-section-group"
+							aria-labelledby="group-usage"
+						>
+							<h3 id="group-usage" class="sm-settings-general-general-section-group-title">
+								Where it goes in the open session
+							</h3>
+							<div class="sm-settings-general-general-section-card usage-card">
+								<div class="sm-conversation-context-meter-bar" aria-hidden="true">
+									{#if breakdown.character > 0}
+										<span
+											class="sm-conversation-context-meter-segment sm-conversation-context-meter-color-system"
+											style:width={breakdown.share(breakdown.character)}
+										></span>
+									{/if}
+									{#if breakdown.messages > 0}
+										<span
+											class="sm-conversation-context-meter-segment sm-conversation-context-meter-color-messages"
+											style:width={breakdown.share(breakdown.messages)}
+										></span>
+									{/if}
+								</div>
+								<dl class="sm-conversation-context-meter-rows usage-rows">
+									<div class="sm-conversation-context-meter-row">
+										<dt>
+											<span
+												class="sm-conversation-context-meter-swatch sm-conversation-context-meter-color-system"
+											></span>Character and notes
+										</dt>
+										<dd>
+											{breakdown.character > 0
+												? `about ${number(breakdown.character)}`
+												: 'none'}
+										</dd>
+									</div>
+									<div class="sm-conversation-context-meter-row">
+										<dt>
+											<span
+												class="sm-conversation-context-meter-swatch sm-conversation-context-meter-color-messages"
+											></span>Messages
+										</dt>
+										<dd>{number(breakdown.messages)}</dd>
+									</div>
+									<div class="sm-conversation-context-meter-row">
+										<dt><span class="sm-conversation-context-meter-swatch free-swatch"></span>Free</dt>
+										<dd>{number(breakdown.free)}</dd>
+									</div>
+								</dl>
+								<p class="sm-fields-hint usage-note">
+									Counted when a reply finishes. A new session shows only the character.
+								</p>
+							</div>
+						</section>
+
+						<section
+							class="sm-settings-general-general-section-group"
+							aria-labelledby="group-full"
+						>
+							<h3 id="group-full" class="sm-settings-general-general-section-group-title">
+								When a session is full
+							</h3>
+							<div class="sm-settings-general-general-section-card">
+								<div class="sm-action-cards-settings-row trait-row">
+									<div class="trait-copy">
+										<div class="sm-action-cards-settings-row-title" id="when-full-label">
+											What happens
+										</div>
+										<div class="sm-action-cards-settings-row-description">
+											{#if errors.whenFull}
+												{errors.whenFull}
+											{:else if whenFull === 'ask'}
+												Sending pauses and you choose: compact and continue, or start a
+												new session.
+											{:else}
+												The session is compacted, then your message is sent. Expect a
+												pause when it happens.
+											{/if}
+										</div>
+									</div>
+									<div
+										class="sm-segmented-control"
+										role="radiogroup"
+										aria-labelledby="when-full-label"
+										style:--sm-segment-count="2"
+										style:--sm-segment-index={whenFull === 'ask' ? 0 : 1}
+									>
+										<span aria-hidden="true" class="sm-segmented-control-indicator"></span>
+										{#each [['ask', 'Stop and ask'], ['compact', 'Compact'] ] as const as [value, label] (value)}
+											<button
+												type="button"
+												role="radio"
+												class="sm-segmented-control-tab"
+												aria-checked={whenFull === value}
+												tabindex={whenFull === value ? 0 : -1}
+												onclick={() => setWhenFull(value)}
+												onkeydown={(event) => {
+													if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+														event.preventDefault();
+														const next = value === 'ask' ? 'compact' : 'ask';
+														setWhenFull(next);
+														const group = event.currentTarget.parentElement;
+														group
+															?.querySelectorAll<HTMLButtonElement>('button')
+															[next === 'ask' ? 0 : 1]?.focus();
+													}
+												}}
+											>
+												{label}
+											</button>
+										{/each}
+									</div>
+								</div>
+							</div>
+							<p class="sm-fields-hint group-note">
+								Full means the last reply left less than 5% of the window. Compacting
+								asks the model to summarize everything before the last two exchanges.
+								Every message stays on screen and searchable; the model gets the
+								summary in place of the older ones.
+							</p>
+						</section>
+					</div>
 				{/if}
 			</div>
 		</div>
@@ -519,6 +749,46 @@ function traitEffect(trait: TraitName): string {
 	   aria-checked; the design system styles aria-selected. */
 	.sm-segmented-control-tab[aria-checked='true'] {
 		color: var(--sm-alias-label-primary);
+	}
+
+	.figure {
+		flex: none;
+		color: var(--sm-alias-label-secondary);
+		font-size: 13px;
+		line-height: 20px;
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+	}
+
+	/* A window that is not what was asked for is said in words beside it,
+	   and marked in the warning ink. */
+	.figure-warn {
+		color: var(--sm-alias-state-warn-primary);
+	}
+
+	.last-row {
+		border-bottom: 0;
+	}
+
+	.usage-card {
+		padding-block: 6px 12px;
+	}
+
+	.usage-rows {
+		font-size: 13px;
+		line-height: 20px;
+	}
+
+	.free-swatch {
+		background: var(--sm-alias-interactive-bg-hover);
+	}
+
+	.usage-note {
+		margin-top: 8px;
+	}
+
+	.group-note {
+		padding-inline: 16px;
 	}
 
 	.told-card {

@@ -5,6 +5,8 @@ interface Props {
 	value: string;
 	isHero: boolean;
 	isStreaming: boolean;
+	/** Sending is paused (a full session, or a compaction in progress). */
+	blocked?: boolean;
 	/** The character's name, for the placeholder. */
 	name: string;
 	/** How full the model's context window is after the latest reply. */
@@ -18,6 +20,7 @@ let {
 	value = $bindable(),
 	isHero,
 	isStreaming,
+	blocked = false,
 	name,
 	context,
 	ollamaOk,
@@ -31,7 +34,7 @@ let isComposing = $state(false);
 const contextText = $derived(
 	`${context.label} of context used: ${context.used.toLocaleString('en-US')} of ${context.window.toLocaleString('en-US')} tokens`
 );
-const canSend = $derived(value.trim().length > 0 && !isStreaming);
+const canSend = $derived(value.trim().length > 0 && !isStreaming && !blocked);
 const placeholderText = $derived(
 	isHero
 		? 'Ask anything… (Enter to send, Shift+Enter for a new line)'

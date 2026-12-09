@@ -7,6 +7,7 @@ import {
 	getSession,
 	listSessions,
 	markRunning,
+	saveCompaction,
 	stopSession
 } from '#lib/server/sessions';
 import { saveSettings } from '#lib/server/settings';
@@ -414,6 +415,84 @@ describe('POST /api/chat', () => {
 		expect(chat.mock.calls[1][0].messages).toEqual([
 			{ role: 'system', content: 'Your name is Ada.\n\nKeep answers brief.' },
 			{ role: 'user', content: 'Hello' }
+		]);
+	});
+
+	it('refuses to send a full session, and says so with a code', async () => {
+		const session = createSession(db, 'Q1');
+		appendMessage(db, session.id, {
+			role: 'user',
+			content: 'Q1',
+			status: 'done'
+		});
+		appendMessage(db, session.id, {
+			role: 'assistant',
+			content: 'A1',
+			status: 'done',
+			// 65,536 is the window in this test's config.
+			stats: { model: 'm', promptTokens: 64000, evalTokens: 500 }
+		});
+
+		const response = await post({ message: 'One more', sessionId: session.id });
+		expect(response.status).toBe(409);
+		expect((await response.json()).code).toBe('session_full');
+		expect(chat).not.toHaveBeenCalled();
+		// Nothing was saved or dropped.
+		expect(getSession(db, session.id)?.messages).toHaveLength(2);
+	});
+
+	it('after a compaction, sends the summary and only the messages after it', async () => {
+		const session = createSession(db, 'Q1');
+		const ids: string[] = [];
+		for (const [role, content] of [
+			['user', 'Q1'],
+			['assistant', 'A1'],
+			['user', 'Q2'],
+			['assistant', 'A2']
+		] as const) {
+			ids.push(
+				appendMessage(db, session.id, {
+					role,
+					content,
+					status: 'done',
+					stats:
+						role === 'assistant'
+							? { model: 'm', promptTokens: 64000, evalTokens: 500 }
+							: undefined
+				}).id
+			);
+		}
+		saveCompaction(
+			db,
+			session.id,
+			{ afterMessageId: ids[1], summary: 'They asked Q1.', messageCount: 2 },
+			Date.now() + 1000
+		);
+		saveSettings(db, { name: 'Ada' });
+		chat.mockResolvedValue(ollamaStream([{ done: true }]));
+
+		const response = await post({ message: 'Q3', sessionId: session.id });
+		expect(response.status).toBe(200);
+		await events(response);
+
+		expect(chat.mock.calls[0][0].messages).toEqual([
+			{
+				role: 'system',
+				content:
+					'Your name is Ada.\n\nSummary of the earlier part of this conversation, which you no longer have word for word:\nThey asked Q1.'
+			},
+			{ role: 'user', content: 'Q2' },
+			{ role: 'assistant', content: 'A2' },
+			{ role: 'user', content: 'Q3' }
+		]);
+		// Every message is still stored.
+		expect(getSession(db, session.id)?.messages.map((m) => m.content)).toEqual([
+			'Q1',
+			'A1',
+			'Q2',
+			'A2',
+			'Q3',
+			''
 		]);
 	});
 

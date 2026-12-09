@@ -29,6 +29,7 @@ Single-user and local-only by design: no accounts, no cloud, no telemetry, no ho
 - Streaming chat with thinking and reply text, stop, retry and regenerate, markdown and highlighted code.
 - One model, set by the owner in `OLLAMA_MODEL`; the interface offers no model choice and does not name the model. The composer shows how full the context window is as a bar and a percentage.
 - A settings panel shapes one character: its name and greeting, four trait dials (warmth, formality, directness, answer length), a written personality, and standing notes about the owner. The panel shows exactly what the model is told and roughly what it costs in tokens.
+- The panel's Context page shows the window asked for and the one Ollama has loaded, where the open session's window goes, and what happens when a session is full: stop and ask (the default) or compact automatically. Compacting has the model summarize everything before the last two exchanges; nothing is deleted.
 - Local-only is enforced in code (loopback `Host` and `Origin` checks, `127.0.0.1` bind); see `AGENTS.md`.
 - Sessions are saved locally and listed in a left sidebar under **Sessions**, with new-session and search controls on that section's header row. A session's title is written by the local model after the first reply, and can be renamed. Search covers titles and message text.
 - Open: anything beyond one person's sessions (sync, sharing, export) is out of scope until the owner asks for it.

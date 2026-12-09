@@ -28,7 +28,7 @@ describe('openDatabase', () => {
 		const { user_version } = db.prepare('PRAGMA user_version').get() as {
 			user_version: number;
 		};
-		expect(user_version).toBe(3);
+		expect(user_version).toBe(4);
 		const triggers = db
 			.prepare("SELECT name FROM sqlite_master WHERE type = 'trigger'")
 			.all()

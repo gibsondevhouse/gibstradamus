@@ -45,4 +45,25 @@ describe('contextUsage', () => {
 			level: 'full'
 		});
 	});
+
+	it('ignores replies measured before a compaction and estimates until the next one', () => {
+		const before: ChatMessage = {
+			...reply(7900, 100),
+			id: 'a1',
+			createdAt: 10
+		};
+		const compaction = {
+			afterMessageId: 'none',
+			summary: 'x'.repeat(400),
+			messageCount: 4,
+			createdAt: 20
+		};
+		const estimated = contextUsage([before], 8192, compaction);
+		expect(estimated.level).toBe('ok');
+		// 400 characters of summary plus the one-character reply still sent.
+		expect(estimated.used).toBe(101);
+
+		const after: ChatMessage = { ...reply(600, 50), id: 'a2', createdAt: 30 };
+		expect(contextUsage([before, after], 8192, compaction).used).toBe(650);
+	});
 });

@@ -6,10 +6,12 @@ import { coalesceEvents } from '#lib/chat/batch';
 import { contextUsage } from '#lib/chat/context';
 import { applyStreamEvent, settleStream } from '#lib/chat/reducer';
 import ChatMessage from '#lib/components/ChatMessage.svelte';
+import CompactionNotice from '#lib/components/CompactionNotice.svelte';
 import Composer from '#lib/components/Composer.svelte';
 import type {
 	ChatMessage as ChatMessageType,
 	ChatStreamEvent,
+	Compaction,
 	SessionDetail,
 	SessionSummary,
 	Settings
@@ -91,11 +93,16 @@ const replyingElsewhere = $derived(Boolean(session?.running) && !isStreaming);
 // when a stream ends would put the stale copy back over the turn just shown.
 // svelte-ignore state_referenced_locally
 let adopted = session;
+// svelte-ignore state_referenced_locally
+let compaction = $state<Compaction | null>(session?.compaction ?? null);
+let compacting = $state(false);
+let compactError = $state<string | null>(null);
 $effect(() => {
 	const saved = session;
 	if (saved && saved !== adopted && !untrack(() => isStreaming)) {
 		adopted = saved;
 		messages = saved.messages;
+		compaction = saved.compaction;
 	}
 });
 
@@ -112,7 +119,19 @@ const summary = $derived<SessionSummary | undefined>(
 		(item) => item.id === sessionId
 	)
 );
-const context = $derived(contextUsage(messages, status.numCtx));
+const context = $derived(contextUsage(messages, status.numCtx, compaction));
+const whenFull = $derived(
+	(page.data.settings as Settings | undefined)?.whenFull ?? 'ask'
+);
+/** Full, and the owner has to choose what happens next. */
+const blockedFull = $derived(
+	context.level === 'full' && !isStreaming && !replyingElsewhere
+);
+
+$effect(() => {
+	// The settings panel's Context page shows the open session's usage.
+	appState.context = context;
+});
 // The character, as the owner has set it up.
 const characterName = $derived(
 	(page.data.settings as Settings | undefined)?.name ?? 'gibstradamus'
@@ -153,6 +172,13 @@ $effect(() => {
 	if (scrollEl && session) {
 		scrollEl.scrollTop = scrollEl.scrollHeight;
 	}
+});
+
+$effect(() => {
+	// When the composer's seat grows (a notice appears above it), keep the
+	// end of the transcript in view rather than under the seat.
+	void composerHeight;
+	void scrollToBottom();
 });
 
 function handleScroll() {
@@ -240,9 +266,49 @@ const unsavedTurns = new Set<string>();
 
 async function handleSend() {
 	const prompt = draft.trim();
-	if (!prompt || isStreaming || replyingElsewhere) return;
+	if (!prompt || isStreaming || replyingElsewhere || compacting) return;
+	if (context.level === 'full') {
+		// A full session is never sent as it is. Compact first when the owner
+		// has chosen that; otherwise the notice above the composer asks.
+		if (whenFull !== 'compact') return;
+		if (!(await compact())) return;
+	}
 	draft = '';
 	await runTurn({ prompt });
+}
+
+/**
+ * Asks the model to summarize everything before the last two exchanges.
+ * Returns whether it worked; a failure leaves the session as it was.
+ */
+async function compact(): Promise<boolean> {
+	if (!sessionId || compacting) return false;
+	compacting = true;
+	compactError = null;
+	announcement = 'Compacting this session.';
+	try {
+		const response = await sendJson(
+			'POST',
+			`/api/sessions/${sessionId}/compact`
+		);
+		const data = (await response.json().catch(() => ({}))) as {
+			compaction?: Compaction;
+			error?: string;
+		};
+		if (!response.ok || !data.compaction) {
+			compactError = data.error ?? 'This session could not be compacted.';
+			announcement = compactError;
+			return false;
+		}
+		compaction = data.compaction;
+		announcement = 'Session compacted.';
+		return true;
+	} catch {
+		compactError = 'Could not reach the app server.';
+		return false;
+	} finally {
+		compacting = false;
+	}
 }
 
 /** Retry after a failure, or Regenerate the latest reply. */
@@ -264,7 +330,10 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 	followTail = true;
 	announcement = '';
 
-	const assistantId = nextId('assistant');
+	// Local ids until the server names the turn; then its ids are used, so
+	// markers the server refers to (a compaction's cut) line up.
+	let assistantId = nextId('assistant');
+	let userLocalId: string | null = null;
 	const assistantMessage: ChatMessageType = {
 		id: assistantId,
 		role: 'assistant',
@@ -275,8 +344,9 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 	};
 
 	if ('prompt' in turn) {
+		userLocalId = nextId('user');
 		const userMessage: ChatMessageType = {
-			id: nextId('user'),
+			id: userLocalId,
 			role: 'user',
 			content: turn.prompt,
 			createdAt: Date.now(),
@@ -354,6 +424,15 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 					sessionId = streamedId;
 					replaceState(`/s/${streamedId}`, {});
 				}
+				const localAssistant = assistantId;
+				messages = messages.map((msg) =>
+					msg.id === localAssistant
+						? { ...msg, id: event.assistantMessageId }
+						: msg.id === userLocalId
+							? { ...msg, id: event.userMessageId }
+							: msg
+				);
+				assistantId = event.assistantMessageId;
 				void invalidate('app:sessions');
 				turnAccepted = true;
 				if (stopPending) controller.abort();
@@ -565,6 +644,9 @@ const pendingReply: ChatMessageType = {
 												? handleRetry
 												: undefined}
 										/>
+										{#if compaction && message.id === compaction.afterMessageId}
+											<CompactionNotice {compaction} />
+										{/if}
 									{/each}
 									{#if replyingElsewhere}
 										<ChatMessage message={pendingReply} isLatest={true} />
@@ -597,7 +679,34 @@ const pendingReply: ChatMessageType = {
 					data-conversation-region="composer"
 				>
 					<div class="sm-conversation-root-composer-stack">
+						{#if compacting}
+							<div class="sm-conversation-input-bar-notice full-notice" role="status">
+								<span>Compacting this session. This can take a while on a long one.</span>
+							</div>
+						{:else if blockedFull && whenFull === 'ask'}
+							<div class="sm-conversation-input-bar-notice full-notice" role="status">
+								<span>
+									{compactError ??
+										'This session has filled its context window. Sending more would make the model forget the start.'}
+								</span>
+								<span class="full-actions">
+									<button
+										type="button"
+										class="sm-button sm-button-outline sm-button-sm"
+										onclick={() => void compact()}
+									>
+										Compact and continue
+									</button>
+									<a class="sm-button sm-button-ghost sm-button-sm" href="/">New session</a>
+								</span>
+							</div>
+						{:else if compactError}
+							<div class="sm-conversation-input-bar-notice full-notice" role="alert">
+								<span>{compactError}</span>
+							</div>
+						{/if}
 						<Composer
+							blocked={compacting || (blockedFull && whenFull === 'ask')}
 							name={characterName}
 							bind:this={composer}
 							bind:value={draft}
@@ -629,6 +738,30 @@ const pendingReply: ChatMessageType = {
 		line-height: calc(22px + var(--sm-content-font-delta, 0px));
 		text-align: center;
 		text-wrap: balance;
+	}
+
+	/* The full-session notice: the system's composer notice with its actions. */
+	.full-notice {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 6px 12px;
+		padding: 6px 8px 6px 12px;
+		/* Centred on the composer's axis, like the card under it. */
+		margin-inline: auto;
+		/* Solid, because the transcript scrolls underneath it. */
+		background: var(--sm-alias-bg-layer-2);
+		box-shadow: inset 0 0 0 0.5px var(--sm-alias-border-l2);
+	}
+
+	.full-actions a {
+		text-decoration: none;
+	}
+
+	.full-actions {
+		display: inline-flex;
+		gap: 4px;
 	}
 
 	.session-title {

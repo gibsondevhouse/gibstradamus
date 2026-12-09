@@ -1,8 +1,11 @@
 import { json } from '@sveltejs/kit';
-import { getOllamaStatus } from '#lib/server/ollama';
+import { getLoadedContext, getOllamaStatus } from '#lib/server/ollama';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {
-	const status = await getOllamaStatus();
-	return json(status, { status: status.ok ? 200 : 503 });
+	const [status, loadedContext] = await Promise.all([
+		getOllamaStatus(),
+		getLoadedContext()
+	]);
+	return json({ ...status, loadedContext }, { status: status.ok ? 200 : 503 });
 };

@@ -29,6 +29,7 @@ vi.mock('#lib/server/ollama', () => ({
 const list = await import('./+server');
 const one = await import('./[id]/+server');
 const title = await import('./[id]/title/+server');
+const compact = await import('./[id]/compact/+server');
 
 // biome-ignore lint/suspicious/noExplicitAny: minimal RequestEvent for handlers
 const event = (init: Record<string, unknown>) => init as any;
@@ -164,5 +165,68 @@ describe('POST /api/sessions/[id]/title', () => {
 		const body = await (await ask(session.id)).json();
 		expect(body.title).toBe('Plan a picnic');
 		expect(getSession(db, session.id)?.titleSource).toBe('first');
+	});
+});
+
+describe('POST /api/sessions/[id]/compact', () => {
+	const run = (id: string) => compact.POST(event({ params: { id } }));
+
+	function longSession() {
+		const session = createSession(db, 'Q1');
+		const ids = ['Q1', 'A1', 'Q2', 'A2', 'Q3', 'A3'].map(
+			(content, index) =>
+				appendMessage(db, session.id, {
+					role: index % 2 === 0 ? 'user' : 'assistant',
+					content,
+					status: 'done'
+				}).id
+		);
+		return { session, ids };
+	}
+
+	it('summarizes everything before the last two exchanges and deletes nothing', async () => {
+		const { session, ids } = longSession();
+		chat.mockResolvedValue({ message: { content: '  They asked Q1.  ' } });
+
+		const response = await run(session.id);
+		expect(response.status).toBe(200);
+		expect((await response.json()).compaction).toMatchObject({
+			afterMessageId: ids[1],
+			summary: 'They asked Q1.',
+			messageCount: 2
+		});
+		expect(chat).toHaveBeenCalledWith(
+			expect.objectContaining({
+				stream: false,
+				options: expect.objectContaining({ num_ctx: 4096 })
+			})
+		);
+		expect(chat.mock.calls[0][0].messages[1].content).toBe(
+			'Conversation:\n\nPerson: Q1\n\nAssistant: A1'
+		);
+		const saved = getSession(db, session.id);
+		expect(saved?.messages).toHaveLength(6);
+		expect(saved?.compaction?.summary).toBe('They asked Q1.');
+		expect(saved?.running).toBe(false);
+	});
+
+	it('refuses when there is nothing before the kept exchanges', async () => {
+		const session = withTurn('Q1', 'A1');
+		expect((await run(session.id)).status).toBe(409);
+		expect(chat).not.toHaveBeenCalled();
+	});
+
+	it('changes nothing when the model fails or returns nothing', async () => {
+		const { session } = longSession();
+		chat.mockRejectedValue(new Error('down'));
+		expect((await run(session.id)).status).toBe(502);
+		chat.mockResolvedValue({ message: { content: '   ' } });
+		expect((await run(session.id)).status).toBe(502);
+		expect(getSession(db, session.id)?.compaction).toBeNull();
+		expect(getSession(db, session.id)?.running).toBe(false);
+	});
+
+	it('returns 404 for an unknown session', async () => {
+		expect((await run(MISSING)).status).toBe(404);
 	});
 });
