@@ -10,6 +10,9 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 /** Prompts containing "fail once" fail the first time they are answered. */
 const failed = new Set();
 
+/** The most recent streaming chat request. */
+let lastChat = null;
+
 function readBody(request) {
 	return new Promise((resolve) => {
 		let text = '';
@@ -27,8 +30,16 @@ const server = createServer(async (request, response) => {
 		return;
 	}
 
+	// Lets a test see exactly what the app last sent to the model.
+	if (request.url === '/__last-chat') {
+		response.writeHead(200, { 'Content-Type': 'application/json' });
+		response.end(JSON.stringify(lastChat));
+		return;
+	}
+
 	if (request.url === '/api/chat' && request.method === 'POST') {
 		const body = await readBody(request);
+		if (body.stream !== false) lastChat = body;
 		const prompt = body.messages.at(-1)?.content ?? '';
 
 		if (body.stream === false) {

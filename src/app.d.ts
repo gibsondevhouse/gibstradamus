@@ -5,7 +5,10 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		// interface PageData {}
-		// interface PageState {}
+		interface PageState {
+			/** The settings panel's open tab; absent when the panel is closed. */
+			settings?: 'character' | 'about' | 'context';
+		}
 		// interface Platform {}
 	}
 }

@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { json } from '@sveltejs/kit';
+import { composeInstructions } from '#lib/chat/instructions';
 import { buildPayload } from '#lib/chat/payload';
 import {
 	MAX_BODY_BYTES,
@@ -19,6 +20,7 @@ import {
 	isRunning,
 	markRunning
 } from '#lib/server/sessions';
+import { getSettings } from '#lib/server/settings';
 import type {
 	ChatPayloadMessage,
 	ChatStreamEvent,
@@ -123,6 +125,12 @@ export const POST: RequestHandler = async ({ request }) => {
 			content: message,
 			status: 'done'
 		}).id;
+	}
+	// The character's standing instructions lead every request. An untouched
+	// character has none, so nothing is added.
+	const instructions = composeInstructions(getSettings(db));
+	if (instructions) {
+		history = [{ role: 'system', content: instructions }, ...history];
 	}
 	const assistantMessageId = randomUUID();
 

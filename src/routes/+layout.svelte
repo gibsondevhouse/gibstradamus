@@ -5,8 +5,11 @@ import '../../static/design-system/skill-monger.css';
 import type { Snippet } from 'svelte';
 import { tick } from 'svelte';
 import { appState } from '#lib/chat/app-state.svelte';
+import SettingsPanel, {
+	type SettingsTab
+} from '#lib/components/SettingsPanel.svelte';
 import Sidebar from '#lib/components/Sidebar.svelte';
-import { afterNavigate } from '$app/navigation';
+import { afterNavigate, pushState } from '$app/navigation';
 import type { LayoutData } from './$types';
 
 let { data, children }: { data: LayoutData; children: Snippet } = $props();
@@ -96,8 +99,45 @@ afterNavigate(() => {
 	closeDrawer();
 });
 
+// The settings panel is a history entry, so Back closes it. The open tab is
+// held here and not in page.state: reloading data (which saving a setting
+// does) clears page.state and would close the panel mid-edit.
+let settingsTab = $state<SettingsTab | null>(null);
+
+function openSettings(tab: SettingsTab = 'character') {
+	if (settingsTab) return;
+	closeDrawer();
+	settingsTab = tab;
+	pushState('', { settings: tab });
+}
+
+function closeSettings() {
+	// Going back fires popstate, which closes the panel.
+	if (settingsTab) history.back();
+}
+
+async function handlePopState() {
+	if (!settingsTab) return;
+	settingsTab = null;
+	// Hand focus back to the control that opened the panel; the router would
+	// otherwise leave it on the page body.
+	await tick();
+	const trigger = sidebarCol?.querySelector<HTMLElement>(
+		'.sm-settings-general-settings-root-trigger'
+	);
+	if (trigger && !drawer) trigger.focus();
+	else document.getElementById('composer-input')?.focus();
+}
+
 function handleKeydown(event: KeyboardEvent) {
 	const mod = event.metaKey || event.ctrlKey;
+	if (mod && !event.shiftKey && !event.altKey && event.key === ',') {
+		event.preventDefault();
+		openSettings();
+		return;
+	}
+	// The panel is modal: the frame's shortcuts wait until it closes.
+	if (settingsTab) return;
 	if (
 		mod &&
 		!event.shiftKey &&
@@ -121,7 +161,11 @@ function handleKeydown(event: KeyboardEvent) {
 }
 </script>
 
-<svelte:window bind:innerWidth={windowWidth} onkeydown={handleKeydown} />
+<svelte:window
+	bind:innerWidth={windowWidth}
+	onkeydown={handleKeydown}
+	onpopstate={handlePopState}
+/>
 
 <a
 	class="skip-link"
@@ -154,6 +198,8 @@ function handleKeydown(event: KeyboardEvent) {
 			onToggle={toggleSidebar}
 			onExpand={openSearch}
 			onNavigate={closeDrawer}
+			onSettings={() => openSettings()}
+			settingsOpen={Boolean(settingsTab)}
 		/>
 	</aside>
 
@@ -186,6 +232,15 @@ function handleKeydown(event: KeyboardEvent) {
 		</div>
 	</div>
 </div>
+
+{#if settingsTab}
+	<SettingsPanel
+		settings={data.settings}
+		tab={settingsTab}
+		onTab={(tab) => (settingsTab = tab)}
+		onClose={closeSettings}
+	/>
+{/if}
 
 <style>
 	/* Off screen until focused, then a floating chip in the system's own parts. */

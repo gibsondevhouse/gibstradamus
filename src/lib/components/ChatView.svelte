@@ -11,7 +11,8 @@ import type {
 	ChatMessage as ChatMessageType,
 	ChatStreamEvent,
 	SessionDetail,
-	SessionSummary
+	SessionSummary,
+	Settings
 } from '#lib/types';
 import { readChatStream } from '#lib/utils/stream';
 import { toAnnouncement } from '#lib/utils/turn';
@@ -112,6 +113,13 @@ const summary = $derived<SessionSummary | undefined>(
 	)
 );
 const context = $derived(contextUsage(messages, status.numCtx));
+// The character, as the owner has set it up.
+const characterName = $derived(
+	(page.data.settings as Settings | undefined)?.name ?? 'gibstradamus'
+);
+const greeting = $derived(
+	(page.data.settings as Settings | undefined)?.greeting ?? ''
+);
 const isHero = $derived(messages.length === 0 && !replyingElsewhere);
 const narrowWidthStyle = $derived(
 	viewportWidth > 0 && viewportWidth < 744
@@ -394,7 +402,7 @@ async function runTurn(turn: { prompt: string } | { regenerate: true }) {
 		isStreaming = false;
 		const finished = messages.find((msg) => msg.id === assistantId);
 		if (finished?.status === 'done' && finished.content) {
-			announcement = `gibstradamus replied: ${toAnnouncement(finished.content)}`;
+			announcement = `${characterName} replied: ${toAnnouncement(finished.content)}`;
 		} else if (finished?.status === 'stopped') {
 			announcement = 'Reply stopped.';
 		}
@@ -506,10 +514,13 @@ const pendingReply: ChatMessageType = {
 										</svg>
 									</span>
 									<span class="sm-conversation-hero-shell-title-group">
-										<span>gibstradamus</span>
+										<span>{characterName}</span>
 										<span class="sm-conversation-hero-shell-preview-badge">Local</span>
 									</span>
 								</div>
+								{#if greeting && (ollamaOk || !ollamaError)}
+									<p class="greeting">{greeting}</p>
+								{/if}
 								{#if !ollamaOk && ollamaError}
 									<div class="sm-conversation-hero-shell-body">
 										<div class="sm-conversation-input-bar-notice" role="status">
@@ -521,6 +532,7 @@ const pendingReply: ChatMessageType = {
 						</div>
 
 						<Composer
+							name={characterName}
 							bind:this={composer}
 							bind:value={draft}
 							isHero={true}
@@ -586,6 +598,7 @@ const pendingReply: ChatMessageType = {
 				>
 					<div class="sm-conversation-root-composer-stack">
 						<Composer
+							name={characterName}
 							bind:this={composer}
 							bind:value={draft}
 							isHero={false}
@@ -607,6 +620,17 @@ const pendingReply: ChatMessageType = {
 
 <style>
 	/* The crumb is the page's heading; keep the crumb's own type, not h1's. */
+	/* The character's greeting: one quiet line under its name. */
+	.greeting {
+		margin: 0;
+		max-width: 48ch;
+		color: var(--sm-alias-label-secondary);
+		font-size: var(--sm-content-font-size, 14px);
+		line-height: calc(22px + var(--sm-content-font-delta, 0px));
+		text-align: center;
+		text-wrap: balance;
+	}
+
 	.session-title {
 		margin: 0;
 		font: inherit;

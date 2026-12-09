@@ -60,6 +60,13 @@ const MIGRATIONS: string[] = [
 	CREATE TRIGGER messages_ad AFTER DELETE ON messages BEGIN
 		DELETE FROM search WHERE ref = old.id AND kind = 'message';
 	END;
+	`,
+	`
+	-- The character's settings: one JSON document under one key.
+	CREATE TABLE settings (
+		key TEXT PRIMARY KEY,
+		value TEXT NOT NULL
+	);
 	`
 ];
 

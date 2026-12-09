@@ -18,10 +18,20 @@ interface Props {
 	onExpand: () => void;
 	/** Called after any navigation, so a drawer can close. */
 	onNavigate: () => void;
+	onSettings: () => void;
+	settingsOpen: boolean;
 }
 
-let { sessions, rail, drawer, onToggle, onExpand, onNavigate }: Props =
-	$props();
+let {
+	sessions,
+	rail,
+	drawer,
+	onToggle,
+	onExpand,
+	onNavigate,
+	onSettings,
+	settingsOpen
+}: Props = $props();
 
 // A clock for the relative times; a minute is the finest step they show.
 let now = $state(Date.now());
@@ -654,6 +664,33 @@ function isRunning(session: SessionSummary): boolean {
 			</div>
 		</div>
 		<span class="sm-sidebar-root-scroll-fade" aria-hidden="true"></span>
+	</div>
+
+	<div class="sm-sidebar-root-foot-area">
+		<div class="sm-sidebar-root-settings-area">
+			<div
+				class="sm-settings-general-settings-root-trigger-row"
+				class:sm-settings-general-settings-root-rail-row={rail}
+			>
+				<button
+					type="button"
+					class="sm-settings-general-settings-root-trigger"
+					class:sm-settings-general-settings-root-rail={rail}
+					aria-label="Settings"
+					aria-keyshortcuts="Meta+Comma Control+Comma"
+					aria-haspopup="dialog"
+					aria-expanded={settingsOpen}
+					onclick={onSettings}
+				>
+					<svg class="sm-icon" width={rail ? 18 : 16} height={rail ? 18 : 16} aria-hidden="true">
+						<use href="#sm-icon-settings-outline-medium" />
+					</svg>
+					{#if !rail}
+						<span class="sm-settings-general-chrome-trigger-label">Settings</span>
+					{/if}
+				</button>
+			</div>
+		</div>
 	</div>
 </div>
 

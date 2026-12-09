@@ -25,6 +25,24 @@ export interface ChatPayloadMessage {
 	content: string;
 }
 
+export type TraitName = 'warmth' | 'formality' | 'directness' | 'length';
+export type TraitLevel = 'low' | 'mid' | 'high';
+
+/** The one character's settings, and how a full session is handled. */
+export interface Settings {
+	/** What the character is called in the conversation. */
+	name: string;
+	/** The line shown on an empty session. */
+	greeting: string;
+	/** Free-text description of who the character is. */
+	personality: string;
+	/** Standing notes about the owner. */
+	about: string;
+	traits: Record<TraitName, TraitLevel>;
+	/** When a session fills the window: stop and ask, or compact by itself. */
+	whenFull: 'ask' | 'compact';
+}
+
 export interface SessionSummary {
 	id: string;
 	title: string;

@@ -333,6 +333,12 @@ Use the vendored part first. Every class below is a design-system class (`sm-*`)
 - **Back to bottom:** a 34px floating round button on layer 2 with panel elevation, shown only when the reader has scrolled away from the tail, seated above the composer at the column's end edge.
 - **Announcing:** the transcript is a labelled region and never a live region. One visually hidden polite status element speaks a finished reply ("gibstradamus replied: ...") or "Reply stopped."; errors are `role="alert"`.
 
+### Settings panel
+- **Frame:** the system's settings root: a centred 824px panel on layer 2 over the mask, a 212px rail of pages, and a close button. Under 768px it fills the window and the rail becomes a strip. It opens from the Settings row at the sidebar's foot (a 36px button in the rail) and with Cmd/Ctrl+comma; Back and Escape close it and focus returns to the row.
+- **Pages** are a title and titled group cards. Text settings are the system's fields (label, 34px input or a taller text area, a hint that becomes the error in error ink). They save when focus leaves them; a quiet "Saving…" then "Saved" sits beside the close button.
+- **Dials** are settings rows with a three-stop segmented control, every control the same 312px so they read as one column; the row's description says what the chosen stop tells the model. Under a narrow panel the control drops below its label.
+- **What the model is told** is a folded read-only block with a token estimate in tabular figures.
+
 ### Empty and error pages
 - **New session hero:** the sparkle mark and the name on one centred line with a small "Local" badge, an Ollama notice beneath it only when Ollama is down, then the composer.
 - **Error page:** a centred column in the conversation root: a 16px/24px title at weight 500 (the dialog-title role), one line of secondary text, and an outline button back to a new session.

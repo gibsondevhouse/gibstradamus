@@ -9,6 +9,7 @@ import {
 	markRunning,
 	stopSession
 } from '#lib/server/sessions';
+import { saveSettings } from '#lib/server/settings';
 import type { ChatStreamEvent } from '#lib/types';
 import { readChatStream } from '#lib/utils/stream';
 
@@ -398,6 +399,22 @@ describe('POST /api/chat', () => {
 			content: 'Start',
 			error: 'Ollama stopped responding.'
 		});
+	});
+
+	it('leads the request with the character once it has been customized', async () => {
+		chat.mockResolvedValue(ollamaStream([{ done: true }]));
+		await events(await post({ message: 'Hi' }));
+		expect(chat.mock.calls[0][0].messages).toEqual([
+			{ role: 'user', content: 'Hi' }
+		]);
+
+		saveSettings(db, { name: 'Ada', traits: { length: 'low' } });
+		chat.mockResolvedValue(ollamaStream([{ done: true }]));
+		await events(await post({ message: 'Hello' }));
+		expect(chat.mock.calls[1][0].messages).toEqual([
+			{ role: 'system', content: 'Your name is Ada.\n\nKeep answers brief.' },
+			{ role: 'user', content: 'Hello' }
+		]);
 	});
 
 	it('returns 404 for a session that does not exist', async () => {

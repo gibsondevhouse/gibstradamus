@@ -1,12 +1,13 @@
 <script lang="ts">
 import MarkdownContent from '#lib/components/MarkdownContent.svelte';
-import type { ChatMessage } from '#lib/types';
+import type { ChatMessage, Settings } from '#lib/types';
 import { formatMessageTime } from '#lib/utils/time';
 import {
 	describeTurnError,
 	formatDuration,
 	thinkingSummary
 } from '#lib/utils/turn';
+import { page } from '$app/state';
 
 interface Props {
 	message: ChatMessage;
@@ -16,6 +17,10 @@ interface Props {
 }
 
 let { message, isLatest = false, onRetry }: Props = $props();
+
+const characterName = $derived(
+	(page.data.settings as Settings | undefined)?.name ?? 'gibstradamus'
+);
 
 let copied = $state(false);
 let thinkingOpen = $state(false);
@@ -223,7 +228,7 @@ async function handleCopy() {
 			data-chat-flow-kind="assistant-step"
 			data-chat-node-key={message.id}
 		>
-			<h2 class="sm-chat-accessibility-visually-hidden">gibstradamus replied</h2>
+			<h2 class="sm-chat-accessibility-visually-hidden">{characterName} replied</h2>
 			<div class="sm-chat-assistant-markdown">
 				<div class="sm-chat-assistant-markdown-body">
 					<MarkdownContent content={message.content} {isStreaming} />

@@ -5,6 +5,8 @@ interface Props {
 	value: string;
 	isHero: boolean;
 	isStreaming: boolean;
+	/** The character's name, for the placeholder. */
+	name: string;
 	/** How full the model's context window is after the latest reply. */
 	context: ContextUsage;
 	ollamaOk: boolean;
@@ -16,6 +18,7 @@ let {
 	value = $bindable(),
 	isHero,
 	isStreaming,
+	name,
 	context,
 	ollamaOk,
 	onSend,
@@ -32,7 +35,7 @@ const canSend = $derived(value.trim().length > 0 && !isStreaming);
 const placeholderText = $derived(
 	isHero
 		? 'Ask anything… (Enter to send, Shift+Enter for a new line)'
-		: 'Message gibstradamus…'
+		: `Message ${name}…`
 );
 
 function resizeTextarea() {

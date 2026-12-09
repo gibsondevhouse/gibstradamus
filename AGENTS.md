@@ -9,7 +9,8 @@ A single-user, local-only AI chat app. SvelteKit (Svelte 5 runes) and strict Typ
 ## Layout
 
 - `src/routes/+layout.svelte`: the app frame (sidebar, rail, drawer, shortcuts). `+page.svelte` is a new session; `s/[id]/` opens a saved one. Both render `src/lib/components/ChatView.svelte`.
-- `src/lib/components/Sidebar.svelte`: the Sessions list, search, row menu, rename and delete.
+- `src/lib/components/Sidebar.svelte`: the Sessions list, search, row menu, rename and delete, and the Settings button at its foot.
+- `src/lib/components/SettingsPanel.svelte`: the settings panel (Character, About you). `src/lib/chat/instructions.ts` turns the settings into the model's standing instructions; `src/lib/server/settings.ts` stores and validates them.
 - `src/routes/api/chat/+server.ts`: takes one new message, reads history from the database, streams Ollama as NDJSON events, saves both turns.
 - `src/routes/api/sessions/`: list and search (`GET`), rename (`PATCH`), delete (`DELETE`), model title (`POST [id]/title`), stop a running reply (`POST [id]/stop`).
 - `src/lib/chat/`: pure stream logic (`buildPayload`, `applyStreamEvent`) and shared client state. Keep logic here, not in components, so it can be unit tested.
@@ -56,6 +57,8 @@ pnpm gate        # lint, typecheck, unit tests, build, browser tests: the check 
 15. **A streaming reply does not redo finished work.** Tokens are applied once per frame (`coalesceEvents`), and settled markdown blocks are rendered once and kept (`createStreamingMarkdown`); the finished reply gets one exact render. The streamed result must match a full render at every step. Enforced by `src/lib/utils/markdown.test.ts` and `src/lib/chat/batch.test.ts`.
 16. **Every change request carries a JSON body.** Use `sendJson` (`src/lib/chat/api.ts`) for POST, PATCH and DELETE. A built SvelteKit app refuses those without a content type, so a bodiless request works under `pnpm dev` and returns 403 under `pnpm start`. Enforced by `src/lib/chat/api.test.ts` and by `e2e/chat.e2e.ts`, which runs the built app.
 17. **What works in dev must be proven in the build.** A change to sending, saving, stopping, retrying, renaming or deleting gets a browser test in `e2e/`. Enforced by `pnpm gate`.
+18. **The character's settings are capped and validated on the server.** Name 40 characters, greeting 120, personality 4,000, notes 8,000; dials and choices come from fixed lists; unknown keys are refused. Enforced by `src/lib/server/settings.test.ts`.
+19. **An untouched character sends nothing.** `composeInstructions` returns an empty string for the defaults, so no system message is added. Enforced by `src/lib/chat/instructions.test.ts` and `src/routes/api/chat/server.test.ts`.
 
 ## Decisions already made
 
@@ -68,6 +71,8 @@ pnpm gate        # lint, typecheck, unit tests, build, browser tests: the check 
 - The chat view measures itself and publishes its sizes as CSS variables. That is how the design system expects a page to work, and the owner wants it kept; it is not a defect to fix.
 - Conversation text is sized from the design system's content-size tokens; sidebar and other chrome keep fixed pixel sizes.
 - Supported browsers are Chromium-based ones: Chrome, Edge and the like. Safari and Firefox are not targets, so Chromium-only CSS (anchor positioning, popover) is fine and no work is owed to make them match.
+- One character, not several. Its name replaces "gibstradamus" in the conversation (empty session, message headings, announcements, the composer's placeholder); the sidebar brand and tab titles stay "gibstradamus".
+- The settings panel's open tab lives in layout state, not `page.state`: reloading data clears `page.state` and would close the panel on every save. Back still closes it through `popstate`.
 - Sessions are stored in `node:sqlite` (built in, no dependency), searched with FTS5.
 - Deleting a session asks first, in a dialog.
 - `main` plus tags; no `dev`/`stable` promotion flow, because nothing deploys.
