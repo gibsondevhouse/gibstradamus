@@ -64,6 +64,9 @@ pnpm gate        # lint, typecheck, unit tests, build, browser tests: the check 
 - Biome for lint and format, not ESLint and Prettier.
 - Skill Monger design system, dark only. The sidebar follows its app frame and workspace browser (280px, 56px rail under 1024px, drawer under 768px).
 - One model: the one in `OLLAMA_MODEL`. There is no model picker, and the server ignores any model the browser names. The composer shows how full the context window is (`contextUsage`, a bar and a percentage), not the model's name.
+- The whole design-system stylesheet is loaded, not a trimmed subset. This repo is the stable base of a larger personal project that will use more of the system; do not trim it for size.
+- The chat view measures itself and publishes its sizes as CSS variables. That is how the design system expects a page to work, and the owner wants it kept; it is not a defect to fix.
+- Conversation text is sized from the design system's content-size tokens; sidebar and other chrome keep fixed pixel sizes.
 - Sessions are stored in `node:sqlite` (built in, no dependency), searched with FTS5.
 - Deleting a session asks first, in a dialog.
 - `main` plus tags; no `dev`/`stable` promotion flow, because nothing deploys.

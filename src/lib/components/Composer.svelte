@@ -197,8 +197,8 @@ function handlePrimaryClick() {
 		gap: 6px;
 		padding: 0 6px;
 		color: var(--sm-alias-label-tertiary);
-		font-size: 12px;
-		line-height: 20px;
+		font-size: calc(var(--sm-content-font-size-secondary, 13px) - 1px);
+		line-height: calc(20px + var(--sm-content-font-delta-secondary, 0px));
 	}
 
 	/* The design system's context meter as an inline readout: its 4px bar and
@@ -209,8 +209,8 @@ function handlePrimaryClick() {
 		gap: 8px;
 		padding: 0 6px;
 		color: var(--sm-alias-label-tertiary);
-		font-size: 12px;
-		line-height: 20px;
+		font-size: calc(var(--sm-content-font-size-secondary, 13px) - 1px);
+		line-height: calc(20px + var(--sm-content-font-delta-secondary, 0px));
 		font-variant-numeric: tabular-nums;
 	}
 

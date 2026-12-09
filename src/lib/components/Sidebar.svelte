@@ -836,6 +836,8 @@ function isRunning(session: SessionSummary): boolean {
 		margin: 0;
 		padding: 12px var(--sm-sidebar-row-padding) 4px
 			calc(var(--sm-sidebar-row-padding) + var(--sm-sidebar-label-gap));
+		/* Sidebar chrome keeps a fixed size, as the design system's sidebar does;
+		   only conversation text follows the content size. */
 		font-size: 12px;
 		line-height: 16px;
 		font-weight: 500;

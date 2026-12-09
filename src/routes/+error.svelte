@@ -31,8 +31,8 @@ import { page } from '$app/state';
 	.error-title {
 		margin: 0;
 		/* The dialog-title role: the ramp has no size between it and the brand. */
-		font-size: 16px;
-		line-height: 24px;
+		font-size: calc(16px + var(--sm-content-font-delta, 0px));
+		line-height: calc(24px + var(--sm-content-font-delta, 0px));
 		font-weight: 500;
 		color: var(--sm-alias-label-primary);
 	}
@@ -40,8 +40,8 @@ import { page } from '$app/state';
 	.error-body {
 		margin: 0 0 8px;
 		max-width: 40ch;
-		font-size: 14px;
-		line-height: 20px;
+		font-size: var(--sm-content-font-size, 14px);
+		line-height: calc(20px + var(--sm-content-font-delta, 0px));
 		color: var(--sm-alias-label-secondary);
 	}
 </style>

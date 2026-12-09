@@ -199,6 +199,7 @@ function handleKeydown(event: KeyboardEvent) {
 		background: var(--sm-alias-button-floating-fill);
 		box-shadow: var(--sm-elevation-panel);
 		color: var(--sm-alias-label-primary);
+		/* Chrome, not conversation text: a fixed size. */
 		font-size: 13px;
 		line-height: 20px;
 		text-decoration: none;

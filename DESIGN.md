@@ -259,6 +259,8 @@ Graphite and ash neutrals, one rose signal, three state colours. Components read
 
 **The Tabular Figures Rule.** Anything that counts while you watch (the running clock, "Thought for 19s", the context percentage, token counts, times) sets `font-variant-numeric: tabular-nums` so it does not jitter.
 
+**The Two Sizes of Text Rule.** Conversation text (messages, the composer's readouts, the error page) is sized from `--sm-content-font-size` and its deltas, so one setting can scale it. Chrome (the sidebar, the skip link) keeps fixed pixel sizes.
+
 **The Heading Keeps Its Row Rule.** A semantic heading (`h1` session title, `h2` "Sessions", `h3` date group) takes `font: inherit` and `margin: 0` and wears the design-system part's type. Document structure never changes the visual size.
 
 ## Layout
