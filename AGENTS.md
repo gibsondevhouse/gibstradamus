@@ -67,6 +67,7 @@ pnpm gate        # lint, typecheck, unit tests, build, browser tests: the check 
 - The whole design-system stylesheet is loaded, not a trimmed subset. This repo is the stable base of a larger personal project that will use more of the system; do not trim it for size.
 - The chat view measures itself and publishes its sizes as CSS variables. That is how the design system expects a page to work, and the owner wants it kept; it is not a defect to fix.
 - Conversation text is sized from the design system's content-size tokens; sidebar and other chrome keep fixed pixel sizes.
+- Supported browsers are Chromium-based ones: Chrome, Edge and the like. Safari and Firefox are not targets, so Chromium-only CSS (anchor positioning, popover) is fine and no work is owed to make them match.
 - Sessions are stored in `node:sqlite` (built in, no dependency), searched with FTS5.
 - Deleting a session asks first, in a dialog.
 - `main` plus tags; no `dev`/`stable` promotion flow, because nothing deploys.

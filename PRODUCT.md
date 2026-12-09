@@ -21,7 +21,7 @@ Single-user and local-only by design: no accounts, no cloud, no telemetry, no ho
 ## Operating Context
 
 - Runs as a SvelteKit app on loopback (`127.0.0.1`) next to a local Ollama (default model `gemma4:e4b-it-qat`, verified at a 131072-token context on the owner's MacBook Air, 16 GB).
-- Used in a desktop browser on the same machine. Phone width should not break, but it is not the main setting.
+- Used in a Chromium-based desktop browser (Chrome, Edge and the like) on the same machine. Safari and Firefox are not targets. Phone width should not break, but it is not the main setting.
 - Conversations are called **sessions**.
 
 ## Capabilities and Constraints
