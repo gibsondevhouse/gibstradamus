@@ -267,7 +267,7 @@ The frame is the system's app frame with two columns: sidebar and centre. The pa
 
 The sidebar stacks a brand row (sparkle mark, name, collapse toggle), then one section: a header row holding the "Sessions" label with the search and new-session icon buttons at its end, then the list. Opening search replaces the label and the new-session button with a full-width 32px field on the same row. Rows are 32px, grouped under date headings; rows carry a 12px leading pad, a 6px label gap and a 3px paint inset from the system's sidebar tokens.
 
-The centre is a header (the session title, and a small "Reconnect Ollama" ghost button only while Ollama is down) over a scrolling body. The transcript is one centred column capped at 880px with at least 16px of side air; the composer card sits beneath it on the same axis, 32px wider. User bubbles align right and stop at about 70% of the column; below a 744px body they may use the width less 64px. Replies run the full column. Rows in the flow sit 4px apart within a turn, 12px after a response and 16px at a turn's tail. An empty session centres the hero (mark, name, composer) in the same seat.
+The centre is a header (the session title, and a small "Reconnect Ollama" ghost button only while Ollama is down) over a scrolling body. The transcript is one centred column 64% of the centre's width, never narrower than 680px or wider than 880px; below a 744px centre the page sets the column to the centre's width less 64px (at least 260px). The composer card sits beneath it on the same axis, 32px wider. User bubbles align right and stop at about 70% of the column. Replies run the full column. Rows in the flow sit 4px apart within a turn, 12px after a response and 16px at a turn's tail. An empty session centres the hero (mark, name, composer) in the same seat.
 
 Rhythm is the system's 2px/4px grid: 4, 6, 8 and 12px inside components, 16 and 24px around them. Controls keep fixed heights: 36px button, 32px row and field, 28px icon button and small button, 24px code-card action.
 
@@ -333,13 +333,13 @@ Use the vendored part first. Every class below is a design-system class (`sm-*`)
 
 ### Empty and error pages
 - **New session hero:** the sparkle mark and the name on one centred line with a small "Local" badge, an Ollama notice beneath it only when Ollama is down, then the composer.
-- **Error page:** a centred column in the conversation root: a short title, one line of secondary text, and an outline button back to a new session.
+- **Error page:** a centred column in the conversation root: a 16px/24px title at weight 500 (the dialog-title role), one line of secondary text, and an outline button back to a new session.
 
 ### Icons
 Inline SVG from the system's sprite (`<svg class="sm-icon"><use href="#sm-icon-..."/></svg>`), drawn in `currentColor`, 14 or 16px in rows and 18px in the rail. The sparkle glyph stands in as the app's mark.
 
 ### Motion
-Short and quiet, all from the system's sheets: 100ms colour changes, 120ms hover fills, 180ms for the search field opening, 200ms for the dialog, 300ms for the sidebar's collapse and the drawer. The only loops are the row spinner (1.5s), the running label's shimmer, and the search skeleton (2s). Each stops or shortens under `prefers-reduced-motion`.
+Short and quiet, all from the system's sheets: 100ms colour changes, 120ms hover fills, 180ms for the search field opening, 200ms for the dialog, 300ms for the sidebar's collapse and the drawer. The only loops are the row spinner (1.5s), the running label's shimmer, and the search skeleton (2s). Each stops or shortens under `prefers-reduced-motion`. The context meter's bar grows over 200ms on the system's quint ease-out.
 
 ## Do's and Don'ts
 

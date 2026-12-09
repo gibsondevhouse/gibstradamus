@@ -222,7 +222,7 @@ function handlePrimaryClick() {
 	.context-fill {
 		min-width: 2px;
 		border-radius: 999px;
-		transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1);
+		transition: width var(--sm-duration-base) var(--sm-ease-out-quint);
 	}
 
 	.context-percent {

@@ -30,8 +30,9 @@ import { page } from '$app/state';
 
 	.error-title {
 		margin: 0;
-		font-size: 18px;
-		line-height: 26px;
+		/* The dialog-title role: the ramp has no size between it and the brand. */
+		font-size: 16px;
+		line-height: 24px;
 		font-weight: 500;
 		color: var(--sm-alias-label-primary);
 	}

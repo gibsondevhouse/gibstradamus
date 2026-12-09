@@ -831,7 +831,7 @@ function isRunning(session: SessionSummary): boolean {
 		margin-left: var(--sm-sidebar-label-gap);
 	}
 
-	/* Date headings: the session panel's 12px/500 section heads, in caption ink. */
+	/* Date headings: the session panel's 12px/500 section heads, in tertiary ink. */
 	.group-label {
 		margin: 0;
 		padding: 12px var(--sm-sidebar-row-padding) 4px
